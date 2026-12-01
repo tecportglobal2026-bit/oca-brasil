@@ -1,0 +1,3458 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_br_account
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 12.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2020-04-07 09:02+0000\n"
+"PO-Revision-Date: 2026-11-26 18:55+0000\n"
+"Last-Translator: Luis Felipe Miléo <mileo@kmee.com.br>\n"
+"Language-Team: \n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: l10n_br_account
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.invoice_form
+msgid "(-) Discount"
+msgstr "(-) Desconto"
+
+#. module: l10n_br_account
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.invoice_form
+msgid "(-) Tax Withholding"
+msgstr "(-) Retenção de impostos"
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/models/account_move_line.py:0
+msgid "(Discount)"
+msgstr "(Desconto)"
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/models/document.py:0
+msgid "- %s: no product matched."
+msgstr "- %s: nenhum produto correspondente."
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/models/document.py:0
+msgid "- %s: no quantity."
+msgstr "- %s: sem quantidade."
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/models/document.py:0
+msgid "- %s: no unit of measure."
+msgstr "- %s: sem unidade de medida."
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/models/document.py:0
+msgid "- %s: no unit price."
+msgstr "- %s: sem preço unitário."
+
+#. module: l10n_br_account
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.invoice_form
+msgid "<span>Fiscal Details</span>"
+msgstr "<span>Detalhes fiscais</span>"
+
+#. module: l10n_br_account
+#: model:ir.model,name:l10n_br_account.model_l10n_br_account_decorator_mixin
+msgid ""
+"A mixin to decorate l10n_br_fiscal_document(.line) easily.\n"
+"    It specially deals with related and compute fields inherited with "
+"_inherits.\n"
+"    "
+msgstr ""
+"Um mixin para decorar l10n_br_fiscal_document(.line) com facilidade.\n"
+"    Trata especialmente os campos relacionados e calculados herdados com "
+"_inherits.\n"
+"    "
+
+#. module: l10n_br_account
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.fiscal_operation_form
+msgid "Account"
+msgstr "Conta"
+
+#. module: l10n_br_account
+#: model:ir.model,name:l10n_br_account.model_account_chart_template
+msgid "Account Chart Template"
+msgstr "Modelo de plano de contas"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_reversal__force_fiscal_operation_journal_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_operation__journal_id
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.fiscal_operation_search
+msgid "Account Journal"
+msgstr "Diário da conta"
+
+#. module: l10n_br_account
+#: model:ir.model,name:l10n_br_account.model_account_move_reversal
+msgid "Account Move Reversal"
+msgstr "Estorno de movimentação de conta"
+
+#. module: l10n_br_account
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.invoice_search
+msgid "Account Number"
+msgstr "Número da conta"
+
+#. module: l10n_br_account
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.invoice_form
+msgid "Accounting"
+msgstr "Contabilidade"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__additional_data
+msgid "Additional Data"
+msgstr "Dados adicionais"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_account_move_line__manual_additional_data
+msgid "Additional data manually entered by user"
+msgstr "Dados adicionais inseridos manualmente pelo usuário"
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/wizards/document_import_wizard.py:0
+msgid "Adjust Importation"
+msgstr "Ajustar importação"
+
+#. module: l10n_br_account
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__account_invoice_report__state_edoc__a_enviar
+msgid "Aguardando envio"
+msgstr "Aguardando envio"
+
+#. module: l10n_br_account
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__account_invoice_report__state_edoc__enviada
+msgid "Aguardando processamento"
+msgstr "Aguardando processamento"
+
+#. module: l10n_br_account
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__account_move__fiscal_operation_type__all
+msgid "All"
+msgstr "Todos"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__allow_csll_irpj
+msgid "Allow Csll Irpj"
+msgstr "Permitir CSLL e IRPJ"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_discount_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_discount_value
+msgid "Amount Discount"
+msgstr "Total do desconto"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_estimate_tax
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_estimate_tax
+msgid "Amount Estimate Tax"
+msgstr "Total estimado de impostos"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_financial_total
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_financial_total
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__financial_total
+msgid "Amount Financial"
+msgstr "Total financeiro"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_financial_total_gross
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_financial_total_gross
+msgid "Amount Financial Gross"
+msgstr "Total financeiro bruto"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__amount_fiscal
+msgid "Amount Fiscal"
+msgstr "Total fiscal"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_price_gross
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_price_gross
+msgid "Amount Gross"
+msgstr "Total bruto"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__amount_tax_included
+msgid "Amount Tax Included"
+msgstr "Total de impostos incluídos"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__amount_tax_not_included
+msgid "Amount Tax Not Included"
+msgstr "Total de impostos não incluídos"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__amount_taxed
+msgid "Amount Taxed"
+msgstr "Total tributado"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_account_bank_statement_line__amount_price_gross
+#: model:ir.model.fields,help:l10n_br_account.field_account_move__amount_price_gross
+msgid "Amount without discount."
+msgstr "Total sem desconto."
+
+#. module: l10n_br_account
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.invoice_form
+msgid "Amounts"
+msgstr "Totais"
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/models/account_move.py:0
+msgid ""
+"Asking the SEFAZ about a document needs the electronic fiscal document "
+"module installed."
+msgstr ""
+"Consultar a SEFAZ sobre um documento exige que o módulo de documento fiscal "
+"eletrônico esteja instalado."
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__authorization_event_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__authorization_event_id
+msgid "Authorization Event"
+msgstr "Evento de autorização"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__authorization_file_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__authorization_file_id
+msgid "Authorization File XML"
+msgstr "Arquivo XML de autorização"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__authorization_date
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__authorization_date
+msgid "Authorization Protocol Date"
+msgstr "Data do protocolo de autorização"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__authorization_protocol
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__authorization_protocol
+msgid "Authorization Protocol Number"
+msgstr "Número do protocolo de autorização"
+
+#. module: l10n_br_account
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__account_invoice_report__state_edoc__autorizada
+msgid "Autorizada"
+msgstr "Autorizada"
+
+#. module: l10n_br_account
+#: model:res.groups,name:l10n_br_account.group_line_fiscal_detail
+msgid "Brazilian Fiscal details (popup) in Account Move Lines"
+msgstr "Detalhes fiscais brasileiros (popup) nas linhas de lançamento contábil"
+
+#. module: l10n_br_account
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.l10n_br_account_partner_form
+msgid "Brazilian Instant Payment Keys (PIX)"
+msgstr "Chave de Pagamento Instantâneo Brasileiro (PIX)"
+
+#. module: l10n_br_account
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.l10n_br_account_tax_form
+msgid "Brazilian Tax"
+msgstr "Impostos brasileiros"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__ind_pres
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__ind_pres
+msgid "Buyer Presence"
+msgstr "Presença do Comprador"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cbs_percent
+msgid "CBS %"
+msgstr "% CBS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cbs_reduction
+msgid "CBS % Reduction"
+msgstr "% de redução da CBS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_cbs_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_cbs_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cbs_base
+msgid "CBS Base"
+msgstr "Base da CBS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cbs_base_type
+msgid "CBS Base Type"
+msgstr "Tipo de base da CBS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cbs_cst_code
+msgid "CBS CST Code"
+msgstr "Código CST da CBS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_cbs_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__cbs_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_cbs_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cbs_value
+msgid "CBS Value"
+msgstr "Valor da CBS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__cest_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cest_id
+msgid "CEST"
+msgstr "CEST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__cfop_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cfop_id
+msgid "CFOP"
+msgstr "CFOP"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__cfop_destination
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cfop_destination
+msgid "CFOP Destination"
+msgstr "Destino do CFOP"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_account_move_line__partner_cfop_id
+msgid ""
+"CFOP as declared by the counterparty in the imported document. It is "
+"preserved as-is for fiscal bookkeeping / SPED (e.g. C197), while cfop_id "
+"reflects the company's own operation after the de-para."
+msgstr ""
+"CFOP conforme declarado pela contraparte no documento importado. É "
+"preservado como está para a escrituração fiscal e o SPED (por exemplo, C197)"
+", enquanto o CFOP do documento reflete a operação da própria empresa depois "
+"do de-para."
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cnae_id
+msgid "CNAE Code"
+msgstr "Código CNAE"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__partner_cnpj_cpf
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__partner_cnpj_cpf
+msgid "CNPJ"
+msgstr "CNPJ"
+
+#. module: l10n_br_account
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.invoice_search
+msgid "CNPJ/CPF"
+msgstr "CNPJ/CPF"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cofins_percent
+msgid "COFINS %"
+msgstr "% COFINS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cofins_reduction
+msgid "COFINS % Reduction"
+msgstr "% de redução da COFINS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_cofins_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_cofins_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cofins_base
+msgid "COFINS Base"
+msgstr "Base da COFINS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cofins_base_id
+msgid "COFINS Base Code"
+msgstr "Código da base da COFINS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cofins_base_type
+msgid "COFINS Base Type"
+msgstr "Tipo de base da COFINS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cofins_cst_code
+msgid "COFINS CST Code"
+msgstr "Código CST da COFINS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cofins_credit_id
+msgid "COFINS Credit Code"
+msgstr "Código de crédito da COFINS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cofins_wh_percent
+msgid "COFINS RET %"
+msgstr "% COFINS RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cofins_wh_reduction
+msgid "COFINS RET % Reduction"
+msgstr "% de redução da COFINS RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cofins_wh_base
+msgid "COFINS RET Base"
+msgstr "Base da COFINS RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cofins_wh_value
+msgid "COFINS RET Value"
+msgstr "Valor da COFINS RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_cofins_wh_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_cofins_wh_base
+msgid "COFINS Ret Base"
+msgstr "Base da COFINS RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_cofins_wh_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_cofins_wh_value
+msgid "COFINS Ret Value"
+msgstr "Valor da COFINS RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cofinsst_percent
+msgid "COFINS ST %"
+msgstr "% COFINS ST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cofinsst_reduction
+msgid "COFINS ST % Reduction"
+msgstr "% de redução da COFINS ST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_cofinsst_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_cofinsst_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cofinsst_base
+msgid "COFINS ST Base"
+msgstr "Base da COFINS ST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cofinsst_base_type
+msgid "COFINS ST Base Type"
+msgstr "Tipo de base da COFINS ST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cofinsst_cst_code
+msgid "COFINS ST CST Code"
+msgstr "Código CST da COFINS ST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_cofinsst_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_cofinsst_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cofinsst_value
+msgid "COFINS ST Value"
+msgstr "Valor da COFINS ST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_cofins_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__cofins_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_cofins_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cofins_value
+msgid "COFINS Value"
+msgstr "Valor da COFINS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cofins_wh_base_type
+msgid "COFINS WH Base Type"
+msgstr "Tipo de base da COFINS RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__csll_percent
+msgid "CSLL %"
+msgstr "% CSLL"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__csll_reduction
+msgid "CSLL % Reduction"
+msgstr "% de redução da CSLL"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_csll_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_csll_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__csll_base
+msgid "CSLL Base"
+msgstr "Base da CSLL"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__csll_wh_percent
+msgid "CSLL RET %"
+msgstr "% CSLL RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__csll_wh_reduction
+msgid "CSLL RET % Reduction"
+msgstr "% de redução da CSLL RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__csll_wh_base
+msgid "CSLL RET Base"
+msgstr "Base da CSLL RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__csll_wh_value
+msgid "CSLL RET Value"
+msgstr "Valor da CSLL RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_csll_wh_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_csll_wh_base
+msgid "CSLL Ret Base"
+msgstr "Base da CSLL RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_csll_wh_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_csll_wh_value
+msgid "CSLL Ret Value"
+msgstr "Valor da CSLL RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_csll_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_csll_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__csll_value
+msgid "CSLL Value"
+msgstr "Valor da CSLL"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cbs_cst_id
+msgid "CST CBS"
+msgstr "CST da CBS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cofins_cst_id
+msgid "CST COFINS"
+msgstr "CST COFINS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cofinsst_cst_id
+msgid "CST COFINS ST"
+msgstr "CST COFINS ST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__ibs_cst_id
+msgid "CST IBS"
+msgstr "CST do IBS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__icms_cst_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icms_cst_id
+msgid "CST ICMS"
+msgstr "CST ICMS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__ipi_cst_id
+msgid "CST IPI"
+msgstr "CST IPI"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__pis_cst_id
+msgid "CST PIS"
+msgstr "CST PIS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__pisst_cst_id
+msgid "CST PIS ST"
+msgstr "CST PIS ST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__cancel_event_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__cancel_event_id
+msgid "Cancel Event"
+msgstr "Evento de cancelamento"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__cancel_file_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__cancel_file_id
+msgid "Cancel File XML"
+msgstr "Arquivo XML de cancelamento"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__cancel_date
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__cancel_date
+msgid "Cancel Protocol Date"
+msgstr "Data do protocolo de cancelamento"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__cancel_protocol_number
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__cancel_protocol_number
+msgid "Cancel Protocol Protocol"
+msgstr "Protocolo de cancelamento"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__cancel_reason
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__cancel_reason
+msgid "Cancel Reason"
+msgstr "Motivo do cancelamento"
+
+#. module: l10n_br_account
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__account_invoice_report__state_edoc__cancelada
+msgid "Cancelada"
+msgstr "Cancelada"
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/models/document.py:0
+msgid "Canceled due to the denial of document %(document_number)s"
+msgstr "Cancelada devido à denegação do documento %(document_number)s"
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/models/account_move.py:0
+msgid "Cannot import in non draft Account Move!"
+msgstr "Só é possível importar em um lançamento contábil provisório!"
+
+#. module: l10n_br_account
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.invoice_tree
+msgid "Check status at the SEFAZ"
+msgstr "Consultar situação na SEFAZ"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__city_taxation_code_id
+msgid "City Taxation Code"
+msgstr "Código de tributação do município"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_account_move_line__city_taxation_code_id
+msgid ""
+"City Taxation Code for Municipal NFS-e or ISS Municipal Taxation Code for "
+"National NFS-e."
+msgstr ""
+"Código de tributação do município para NFS-e municipal ou código de "
+"tributação municipal do ISS para NFS-e nacional."
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__comment_ids
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__comment_ids
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__comment_ids
+msgid "Comments"
+msgstr "Comentários"
+
+#. module: l10n_br_account
+#: model:ir.model,name:l10n_br_account.model_res_company
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document__company_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document_line__company_id
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__account_invoice_report__issuer__company
+msgid "Company"
+msgstr "Empresa"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__proxy_company_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__proxy_company_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__proxy_company_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document__proxy_company_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document_line__proxy_company_id
+msgid "Company (proxy)"
+msgstr "Empresa (proxy)"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__company_l10n_br_ie_code_st
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__company_l10n_br_ie_code_st
+msgid "Company ST State Tax Number"
+msgstr "Inscrição estadual do substituto tributário da empresa"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__partner_company_type
+msgid "Company Type"
+msgstr "Tipo de empresa"
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/models/account_move.py:0
+msgid "Company mismatch!"
+msgstr "Empresa divergente!"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__ind_final
+msgid "Consumidor final"
+msgstr "Consumidor final"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__correction_event_ids
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__correction_event_ids
+msgid "Correction Events"
+msgstr "Eventos de correção"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__correction_reason
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__correction_reason
+msgid "Correction Reason"
+msgstr "Motivo da correção"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cst_code_prefix_like
+msgid "Cst Code Prefix Like"
+msgstr "Prefixo do código CST (LIKE)"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__customer_additional_data
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__customer_additional_data
+msgid "Customer Additional Data"
+msgstr "Dados adicionais do cliente"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_account_bank_statement_line__manual_customer_additional_data
+#: model:ir.model.fields,help:l10n_br_account.field_account_move__manual_customer_additional_data
+msgid "Customer Additional data manually entered by user"
+msgstr "Dados adicionais do cliente inseridos manualmente pelo usuário"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_ii_customhouse_charges
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_ii_customhouse_charges
+msgid "Customhouse Charges"
+msgstr "Despesas aduaneiras"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__date_in_out
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__date_in_out
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document__date_in_out
+msgid "Date IN/OUT"
+msgstr "Data de Entrada/Saída"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_operation__deductible_taxes
+msgid "Deductible Taxes"
+msgstr "Impostos dedutíveis"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_account_bank_statement_line__delivery_costs
+#: model:ir.model.fields,help:l10n_br_account.field_account_move__delivery_costs
+#: model:ir.model.fields,help:l10n_br_account.field_account_move_line__delivery_costs
+msgid ""
+"Define if costs of Insurance, Freight and Other Costs should be informed by "
+"Line or by Total."
+msgstr ""
+"Defina se os valores de seguro, frete e outros custos devem ser informados "
+"por linha ou pelo total."
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__delivery_costs
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__delivery_costs
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__delivery_costs
+msgid "Delivery Costs"
+msgstr "Custos de Entrega"
+
+#. module: l10n_br_account
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__account_invoice_report__state_edoc__denegada
+msgid "Denegada"
+msgstr "Denegada"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__ii_customhouse_charges
+msgid "Despesas Aduaneiras"
+msgstr "Despesas aduaneiras"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__discount
+msgid "Discount (%)"
+msgstr "Desconto (%)"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__discount_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__discount_value
+msgid "Discount Value"
+msgstr "Valor do desconto"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__document_date
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__document_date
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document__document_date
+msgid "Document Date"
+msgstr "Data do Documento"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__key_check_digit
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__key_check_digit
+msgid "Document Key Check Digit"
+msgstr "Dígito verificador da chave do documento"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__key_random_code
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__key_random_code
+msgid "Document Key Random Code"
+msgstr "Código numérico da chave do documento"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__fiscal_line_ids
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__fiscal_line_ids
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document__fiscal_line_ids
+msgid "Document Lines"
+msgstr "Linhas do documento"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__file_report_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__file_report_id
+msgid "Document Report"
+msgstr "Relatório do documento"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__document_serie_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__document_serie_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__document_serie_id
+msgid "Document Serie"
+msgstr "Série do documento"
+
+#. module: l10n_br_account
+#: model:ir.actions.act_window,name:l10n_br_account.wizard_document_status_act_multi
+msgid "Document Status"
+msgstr "Situação do documento"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__document_type
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__document_type
+msgid "Document Type Code"
+msgstr "Código do tipo de documento"
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/models/account_move.py:0
+msgid ""
+"Document without Fiscal Operation! \n"
+" Force one!"
+msgstr ""
+"Documento sem operação fiscal! \n"
+" Informe uma!"
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/models/account_move.py:0
+msgid ""
+"Document without Return Fiscal Operation! \n"
+" Force one!"
+msgstr ""
+"Documento sem operação fiscal de devolução! \n"
+" Informe uma!"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__document_electronic
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__document_electronic
+msgid "Electronic?"
+msgstr "Eletrônico?"
+
+#. module: l10n_br_account
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__account_invoice_report__state_edoc__em_digitacao
+msgid "Em digitação"
+msgstr "Em digitação"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__estimate_tax
+msgid "Estimate Tax"
+msgstr "Estimativa de impostos"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__estimate_tax
+msgid "Estimated Taxes (IBPT)"
+msgstr "Impostos estimados (IBPT)"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__event_ids
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__event_ids
+msgid "Events"
+msgstr "Eventos"
+
+#. module: l10n_br_account
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.invoice_form
+msgid "Extra Info"
+msgstr "Informações extras"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icmsfcp_value_wh
+msgid "FCP WH"
+msgstr "FCP retido"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icmsfcp_wh_percent
+msgid "FCP WH %"
+msgstr "% FCP retido"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icmsfcp_base_wh
+msgid "FCP WH Base"
+msgstr "Base do FCP retido"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__ind_final
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__ind_final
+msgid "Final Consumption Operation"
+msgstr "Operação de Consumo Final"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__ind_final
+msgid "Final Customer"
+msgstr "Consumidor final"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__edoc_purpose
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__edoc_purpose
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__edoc_purpose
+msgid "Finalidade"
+msgstr "Finalidade"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_financial_discount_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_financial_discount_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__financial_discount_value
+msgid "Financial Discount Value"
+msgstr "Valor do desconto financeiro"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__financial_total_gross
+msgid "Financial Gross Amount"
+msgstr "Valor bruto financeiro"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document_import_wizard__first_imported_move_id
+msgid "First Imported Move"
+msgstr "Primeiro lançamento importado"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__fiscal_additional_data
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__fiscal_additional_data
+msgid "Fiscal Additional Data"
+msgstr "Dados adicionais fiscais"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_account_bank_statement_line__manual_fiscal_additional_data
+#: model:ir.model.fields,help:l10n_br_account.field_account_move__manual_fiscal_additional_data
+msgid "Fiscal Additional data manually entered by user"
+msgstr "Dados adicionais fiscais inseridos manualmente pelo usuário"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__fiscal_amount_tax
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__fiscal_amount_tax
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__fiscal_amount_tax
+msgid "Fiscal Amount Tax"
+msgstr "Total fiscal de impostos"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__fiscal_amount_total
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__fiscal_amount_total
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__fiscal_amount_total
+msgid "Fiscal Amount Total"
+msgstr "Total fiscal"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__fiscal_amount_untaxed
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__fiscal_amount_untaxed
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__fiscal_amount_untaxed
+msgid "Fiscal Amount Untaxed"
+msgstr "Valor fiscal sem impostos"
+
+#. module: l10n_br_account
+#: model:ir.model,name:l10n_br_account.model_l10n_br_fiscal_document
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__fiscal_document_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__fiscal_document_id
+msgid "Fiscal Document"
+msgstr "Documento Fiscal"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__document_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document_line__document_id
+msgid "Fiscal Document (Account)"
+msgstr "Documento fiscal (contábil)"
+
+#. module: l10n_br_account
+#: model:ir.model,name:l10n_br_account.model_l10n_br_fiscal_document_line
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__fiscal_document_line_id
+msgid "Fiscal Document Line"
+msgstr "Linha do documento fiscal"
+
+#. module: l10n_br_account
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.invoice_form
+msgid "Fiscal Document Line to import..."
+msgstr "Linha de documento fiscal a importar..."
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__document_number
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__document_number
+msgid "Fiscal Document Number"
+msgstr "Número do documento fiscal"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__document_related_ids
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__document_related_ids
+msgid "Fiscal Document Related"
+msgstr "Documento fiscal relacionado"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__document_type_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__document_type_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__document_type_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__document_type_id
+msgid "Fiscal Document Type"
+msgstr "Tipo de Documento Fiscal"
+
+#. module: l10n_br_account
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.invoice_form
+msgid "Fiscal Document to import..."
+msgstr "Documento fiscal a importar..."
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__fiscal_document_ids
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__fiscal_document_ids
+msgid "Fiscal Documents"
+msgstr "Documentos Fiscais"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__incoterm_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__incoterm_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document__incoterm_id
+msgid "Fiscal Inconterm"
+msgstr "Incoterm fiscal"
+
+#. module: l10n_br_account
+#: model:ir.model,name:l10n_br_account.model_l10n_br_fiscal_operation
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__fiscal_operation_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__fiscal_operation_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__fiscal_operation_id
+msgid "Fiscal Operation"
+msgstr "Operação Fiscal"
+
+#. module: l10n_br_account
+#: model:ir.model,name:l10n_br_account.model_l10n_br_fiscal_operation_line
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__fiscal_operation_line_id
+msgid "Fiscal Operation Line"
+msgstr "Linha da operação fiscal"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__fiscal_operation_type
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__fiscal_operation_type
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__fiscal_operation_type
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__fiscal_operation_type
+msgid "Fiscal Operation Type"
+msgstr "Tipo de operação fiscal"
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/models/account_move.py:0
+msgid "Fiscal Operation Type mismatch!"
+msgstr "Tipo de operação fiscal divergente!"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_operation__fiscal_position_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_operation_line__fiscal_position_id
+msgid "Fiscal Position"
+msgstr "Posição fiscal"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__fiscal_price
+msgid "Fiscal Price"
+msgstr "Preço fiscal"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__fiscal_genre_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__fiscal_genre_id
+msgid "Fiscal Product Genre"
+msgstr "Gênero fiscal do produto"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__fiscal_genre_code
+msgid "Fiscal Product Genre Code"
+msgstr "Código do gênero fiscal do produto"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__fiscal_quantity
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.invoice_form
+msgid "Fiscal Quantity"
+msgstr "Quantidade fiscal"
+
+#. module: l10n_br_account
+#: model:ir.model,name:l10n_br_account.model_l10n_br_fiscal_tax
+msgid "Fiscal Tax"
+msgstr "Imposto fiscal"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_tax_group__fiscal_tax_group_id
+msgid "Fiscal Tax Group"
+msgstr "Grupo de impostos fiscais"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__fiscal_tax_ids
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_tax__fiscal_tax_ids
+msgid "Fiscal Taxes"
+msgstr "Impostos fiscais"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__fiscal_type
+msgid "Fiscal Type"
+msgstr "Tipo Fiscal"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__force_compute_delivery_costs_by_total
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__force_compute_delivery_costs_by_total
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__force_compute_delivery_costs_by_total
+msgid "Force Compute Delivery Costs By Total"
+msgstr "Forçar Cálculo de Custos de Entrega por Total"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_reversal__force_fiscal_operation_id
+msgid "Force Fiscal Operation"
+msgstr "Forçar operação fiscal"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_freight_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__freight_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_freight_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__freight_value
+msgid "Freight Value"
+msgstr "Valor do Frete"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__price_gross
+msgid "Gross Product/Service Amount"
+msgstr "Valor bruto do produto/serviço"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_account_move_line__cst_code_prefix_like
+msgid "Helper field to filter taxes by CST code prefix (3 chars) using LIKE."
+msgstr ""
+"Campo auxiliar para filtrar impostos pelo prefixo do código CST (3 "
+"caracteres) usando LIKE."
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__ibs_percent
+msgid "IBS %"
+msgstr "% IBS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__ibs_reduction
+msgid "IBS % Reduction"
+msgstr "% de redução do IBS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_ibs_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_ibs_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__ibs_base
+msgid "IBS Base"
+msgstr "Base do IBS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__ibs_base_type
+msgid "IBS Base Type"
+msgstr "Tipo de base do IBS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__ibs_cst_code
+msgid "IBS CST Code"
+msgstr "Código CST do IBS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_ibs_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__ibs_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_ibs_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__ibs_value
+msgid "IBS Value"
+msgstr "Valor do IBS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icms_percent
+msgid "ICMS %"
+msgstr "% ICMS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icms_reduction
+msgid "ICMS % Reduction"
+msgstr "% de redução do ICMS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_icms_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__icms_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_icms_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icms_base
+msgid "ICMS Base"
+msgstr "Base do ICMS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icms_base_type
+msgid "ICMS Base Type"
+msgstr "Tipo de base do ICMS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icms_cst_code
+msgid "ICMS CST Code"
+msgstr "Código CST do ICMS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__icms_destination_value
+msgid "ICMS DIFAL Destination Value"
+msgstr "Valor do ICMS DIFAL da UF de destino"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__icms_origin_value
+msgid "ICMS DIFAL Origin Value"
+msgstr "Valor do ICMS DIFAL da UF de origem"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icms_destination_value
+msgid "ICMS Dest. Value"
+msgstr "Valor do ICMS de destino"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icms_destination_base
+msgid "ICMS Destination Base"
+msgstr "Base do ICMS de destino"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_icms_destination_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_icms_destination_value
+msgid "ICMS Destination Value"
+msgstr "Valor do ICMS de destino"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icms_effective_value
+msgid "ICMS Effective"
+msgstr "ICMS efetivo"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icms_effective_percent
+msgid "ICMS Effective %"
+msgstr "% ICMS efetivo"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icms_effective_reduction
+msgid "ICMS Effective % Reduction"
+msgstr "% de redução do ICMS efetivo"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icms_effective_base
+msgid "ICMS Effective Base"
+msgstr "Base do ICMS efetivo"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icms_origin_percent
+msgid "ICMS External %"
+msgstr "% ICMS externo"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icmsfcp_percent
+msgid "ICMS FCP %"
+msgstr "% ICMS FCP"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_icmsfcp_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_icmsfcp_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icmsfcp_base
+msgid "ICMS FCP Base"
+msgstr "Base do ICMS FCP"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icmsfcpst_percent
+msgid "ICMS FCP ST %"
+msgstr "% ICMS FCP ST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icmsfcpst_base
+msgid "ICMS FCP ST Base"
+msgstr "Base do ICMS FCP ST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_icmsfcpst_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__icmsfcpst_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_icmsfcpst_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icmsfcpst_value
+msgid "ICMS FCP ST Value"
+msgstr "Valor do ICMS FCP ST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_icmsfcp_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__icmsfcp_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_icmsfcp_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icmsfcp_value
+msgid "ICMS FCP Value"
+msgstr "Valor do ICMS FCP"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icms_destination_percent
+msgid "ICMS Internal %"
+msgstr "% ICMS interno"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__icms_origin
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icms_origin
+msgid "ICMS Origin"
+msgstr "Origem do ICMS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_icms_origin_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_icms_origin_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icms_origin_value
+msgid "ICMS Origin Value"
+msgstr "Valor do ICMS de origem"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icms_relief_id
+msgid "ICMS Relief"
+msgstr "Desoneração do ICMS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icms_relief_type
+msgid "ICMS Relief Deduction"
+msgstr "Dedução da desoneração do ICMS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icms_relief_value
+msgid "ICMS Relief Value"
+msgstr "Valor da desoneração do ICMS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icmssn_percent
+msgid "ICMS SN %"
+msgstr "% ICMS SN"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icmssn_base
+msgid "ICMS SN Base"
+msgstr "Base do ICMS SN"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icmssn_credit_value
+msgid "ICMS SN Credit"
+msgstr "Crédito do ICMS SN"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icmssn_reduction
+msgid "ICMS SN Reduction"
+msgstr "Redução do ICMS SN"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icmsst_percent
+msgid "ICMS ST %"
+msgstr "% ICMS ST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icmsst_reduction
+msgid "ICMS ST % Reduction"
+msgstr "% de redução do ICMS ST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_icmsst_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__icmsst_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_icmsst_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icmsst_base
+msgid "ICMS ST Base"
+msgstr "Base do ICMS ST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icmsst_base_type
+msgid "ICMS ST Base Type"
+msgstr "Tipo de base do ICMS ST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icmsst_mva_percent
+msgid "ICMS ST MVA %"
+msgstr "% MVA do ICMS ST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_icmsst_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__icmsst_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_icmsst_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icmsst_value
+msgid "ICMS ST Value"
+msgstr "Valor do ICMS ST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icmsst_wh_percent
+msgid "ICMS ST WH %"
+msgstr "% ICMS ST retido"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icmsst_wh_base
+msgid "ICMS ST WH Base"
+msgstr "Base do ICMS ST retido"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icmsst_wh_value
+msgid "ICMS ST WH Value"
+msgstr "Valor do ICMS ST retido"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icms_sharing_percent
+msgid "ICMS Sharing %"
+msgstr "% de partilha do ICMS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icms_substitute
+msgid "ICMS Substitute"
+msgstr "ICMS próprio do substituto"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_icms_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__icms_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_icms_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icms_value
+msgid "ICMS Value"
+msgstr "Valor do ICMS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__tax_icms_or_issqn
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__tax_icms_or_issqn
+msgid "ICMS or ISSQN Tax"
+msgstr "ICMS ou ISSQN"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_icmssn_credit_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_icmssn_credit_value
+msgid "ICMSSN Credit Value"
+msgstr "Valor do crédito do ICMS SN"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__ii_percent
+msgid "II %"
+msgstr "% II"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_ii_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_ii_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__ii_base
+msgid "II Base"
+msgstr "Base do II"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_ii_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__ii_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_ii_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__ii_value
+msgid "II Value"
+msgstr "Valor do II"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__inss_percent
+msgid "INSS %"
+msgstr "% INSS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__inss_reduction
+msgid "INSS % Reduction"
+msgstr "% de redução do INSS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_inss_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_inss_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__inss_base
+msgid "INSS Base"
+msgstr "Base do INSS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__inss_wh_percent
+msgid "INSS RET %"
+msgstr "% INSS RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__inss_wh_reduction
+msgid "INSS RET % Reduction"
+msgstr "% de redução do INSS RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__inss_wh_base
+msgid "INSS RET Base"
+msgstr "Base do INSS RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__inss_wh_value
+msgid "INSS RET Value"
+msgstr "Valor do INSS RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_inss_wh_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_inss_wh_base
+msgid "INSS Ret Base"
+msgstr "Base do INSS RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_inss_wh_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_inss_wh_value
+msgid "INSS Ret Value"
+msgstr "Valor do INSS RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_inss_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_inss_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__inss_value
+msgid "INSS Value"
+msgstr "Valor do INSS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__ii_iof_value
+msgid "IOF Value"
+msgstr "Valor do IOF"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__ipi_percent
+msgid "IPI %"
+msgstr "% IPI"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__ipi_reduction
+msgid "IPI % Reduction"
+msgstr "% de redução do IPI"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_ipi_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__ipi_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_ipi_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__ipi_base
+msgid "IPI Base"
+msgstr "Base do IPI"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__ipi_base_type
+msgid "IPI Base Type"
+msgstr "Tipo de base do IPI"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__ipi_cst_code
+msgid "IPI CST Code"
+msgstr "Código CST do IPI"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__ipi_guideline_id
+msgid "IPI Guideline"
+msgstr "Enquadramento do IPI"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_ipi_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__ipi_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_ipi_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__ipi_value
+msgid "IPI Value"
+msgstr "Valor do IPI"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__irpj_percent
+msgid "IRPJ %"
+msgstr "% IRPJ"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__irpj_reduction
+msgid "IRPJ % Reduction"
+msgstr "% de redução do IRPJ"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_irpj_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_irpj_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__irpj_base
+msgid "IRPJ Base"
+msgstr "Base do IRPJ"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__irpj_wh_percent
+msgid "IRPJ RET %"
+msgstr "% IRPJ RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__irpj_wh_reduction
+msgid "IRPJ RET % Reduction"
+msgstr "% de redução do IRPJ RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__irpj_wh_base
+msgid "IRPJ RET Base"
+msgstr "Base do IRPJ RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__irpj_wh_value
+msgid "IRPJ RET Value"
+msgstr "Valor do IRPJ RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_irpj_wh_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_irpj_wh_base
+msgid "IRPJ Ret Base"
+msgstr "Base do IRPJ RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_irpj_wh_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_irpj_wh_value
+msgid "IRPJ Ret Value"
+msgstr "Valor do IRPJ RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_irpj_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_irpj_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__irpj_value
+msgid "IRPJ Value"
+msgstr "Valor do IRPJ"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__national_taxation_code_id
+msgid "ISS National Taxation Code"
+msgstr "Código de tributação nacional do ISS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__issqn_percent
+msgid "ISSQN %"
+msgstr "% ISSQN"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__issqn_reduction
+msgid "ISSQN % Reduction"
+msgstr "% de redução do ISSQN"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_issqn_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_issqn_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__issqn_base
+msgid "ISSQN Base"
+msgstr "Base do ISSQN"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__issqn_fg_city_id
+msgid "ISSQN City"
+msgstr "Município do ISSQN"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__issqn_deduction_amount
+msgid "ISSQN Deduction Value"
+msgstr "Valor de dedução do ISSQN"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__issqn_desc_cond_amount
+msgid "ISSQN Discount Cond"
+msgstr "Desconto condicionado do ISSQN"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__issqn_desc_incond_amount
+msgid "ISSQN Discount Incond"
+msgstr "Desconto incondicionado do ISSQN"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__issqn_eligibility
+msgid "ISSQN Eligibility"
+msgstr "Exigibilidade do ISSQN"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__issqn_incentive
+msgid "ISSQN Incentive"
+msgstr "Incentivo fiscal do ISSQN"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__issqn_other_amount
+msgid "ISSQN Other Value"
+msgstr "Outros valores do ISSQN"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__issqn_wh_percent
+msgid "ISSQN RET %"
+msgstr "% ISSQN RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__issqn_wh_reduction
+msgid "ISSQN RET % Reduction"
+msgstr "% de redução do ISSQN RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__issqn_wh_base
+msgid "ISSQN RET Base"
+msgstr "Base do ISSQN RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__issqn_wh_value
+msgid "ISSQN RET Value"
+msgstr "Valor do ISSQN RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_issqn_wh_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_issqn_wh_base
+msgid "ISSQN Ret Base"
+msgstr "Base do ISSQN RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_issqn_wh_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_issqn_wh_value
+msgid "ISSQN Ret Value"
+msgstr "Valor do ISSQN RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_issqn_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__issqn_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_issqn_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__issqn_value
+msgid "ISSQN Value"
+msgstr "Valor do ISSQN"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_account_bank_statement_line__partner_cnpj_cpf
+#: model:ir.model.fields,help:l10n_br_account.field_account_move__partner_cnpj_cpf
+msgid "Identification Number for selected type"
+msgstr "Número de identificação para o tipo selecionado"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_account_move_line__cfop_destination
+msgid "Identifies the operation destination."
+msgstr "Identifica o destino da operação."
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_account_move_reversal__journal_id
+msgid "If empty, uses the journal of the journal entry to be reversed."
+msgstr "Se vazio, usa o diário do lançamento a ser estornado."
+
+#. module: l10n_br_account
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.document_import_wizard_form
+msgid "Import Account Move"
+msgstr "Importar fatura"
+
+#. module: l10n_br_account
+#: model:ir.model,name:l10n_br_account.model_l10n_br_fiscal_document_import_wizard
+msgid "Import Document Wizard"
+msgstr "Assistente de importação de documento"
+
+#. module: l10n_br_account
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.invoice_form
+msgid "Import Fiscal Document"
+msgstr "Importar documento fiscal"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__imported_document
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__imported_document
+msgid "Imported"
+msgstr "Importado"
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/wizards/document_import_wizard.py:0
+msgid "Imported Invoice"
+msgstr "Fatura importada"
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/wizards/document_import_wizard.py:0
+msgid "Imported Invoices"
+msgstr "Faturas importadas"
+
+#. module: l10n_br_account
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__account_move__fiscal_operation_type__in
+msgid "In"
+msgstr "Entrada"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_account_bank_statement_line__fiscal_document_ids
+#: model:ir.model.fields,help:l10n_br_account.field_account_move__fiscal_document_ids
+msgid ""
+"In some rare cases (NFS-e, CT-e...) a single account.move\n"
+"        may have several different fiscal documents related to its "
+"account.move.lines.\n"
+"        "
+msgstr ""
+"Em alguns casos raros (NFS-e, CT-e...) um único lançamento contábil\n"
+"        pode ter vários documentos fiscais diferentes relacionados às suas "
+"linhas de lançamento.\n"
+"        "
+
+#. module: l10n_br_account
+#: model:ir.model,name:l10n_br_account.model_account_incoterms
+msgid "Incoterms"
+msgstr "Incoterms"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_account_move_line__allow_csll_irpj
+msgid "Indicates potential 'CSLL' and 'IRPJ' tax charges."
+msgstr "Indica potencial cobrança de CSLL e IRPJ."
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_account_move_line__partner_is_public_entity
+msgid ""
+"Indicates whether the entity in question is a public organization or "
+"government-related entity. It encompasses a range of entities such as "
+"municipal governments, state-owned enterprises (where the government is the "
+"largest shareholder), and other government-controlled organizations."
+msgstr ""
+"Indica se a entidade em questão é uma organização pública ou uma entidade "
+"relacionada ao governo. Abrange uma gama de entidades, como governos "
+"municipais, empresas estatais (onde o governo é o maior acionista) e outras "
+"organizações controladas pelo governo."
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_insurance_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__insurance_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_insurance_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__insurance_value
+msgid "Insurance Value"
+msgstr "Valor do seguro"
+
+#. module: l10n_br_account
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__account_invoice_report__state_edoc__inutilizada
+msgid "Inutilizada"
+msgstr "Inutilizada"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__invalidate_event_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__invalidate_event_id
+msgid "Invalidate Event"
+msgstr "Evento de inutilização"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__invalidate_file_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__invalidate_file_id
+msgid "Invalidate File XML"
+msgstr "Arquivo XML de inutilização"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__invalidate_date
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__invalidate_date
+msgid "Invalidate Protocol Date"
+msgstr "Data do protocolo de inutilização"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__invalidate_protocol_number
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__invalidate_protocol_number
+msgid "Invalidate Protocol Number"
+msgstr "Número do protocolo de inutilização"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document_line__move_id
+msgid "Invoice"
+msgstr "Fatura"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__account_line_ids
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document_line__account_line_ids
+msgid "Invoice Lines"
+msgstr "Linhas da Fatura"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__move_count
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__move_count
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document__move_count
+msgid "Invoice count"
+msgstr "Quantidade de faturas"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__move_ids
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__move_ids
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document__move_ids
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.account_document_form_inherit
+msgid "Invoices"
+msgstr "Faturas"
+
+#. module: l10n_br_account
+#: model:ir.model,name:l10n_br_account.model_account_invoice_report
+msgid "Invoices Statistics"
+msgstr "Estatísticas de faturas"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__is_edoc_printed
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__is_edoc_printed
+msgid "Is Printed?"
+msgstr "Foi impresso?"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__issuer
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__issuer
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__issuer
+msgid "Issuer"
+msgstr "Emissor"
+
+#. module: l10n_br_account
+#: model:ir.model,name:l10n_br_account.model_account_journal
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_reversal__journal_id
+msgid "Journal"
+msgstr "Diário"
+
+#. module: l10n_br_account
+#: model:ir.model,name:l10n_br_account.model_account_move
+msgid "Journal Entry"
+msgstr "Lançamento de Diário"
+
+#. module: l10n_br_account
+#: model:ir.model,name:l10n_br_account.model_account_move_line
+msgid "Journal Item"
+msgstr "Item de diário"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__document_key
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__document_key
+msgid "Key"
+msgstr "Chave"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__name
+msgid "Label"
+msgstr "Rótulo"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__partner_legal_name
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__partner_legal_name
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.invoice_search
+msgid "Legal Name"
+msgstr "Razão Social"
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/models/account_move.py:0
+msgid ""
+"Line without Return Fiscal Operation! \n"
+"\n"
+"                            Please force one! \n"
+"%(name)s"
+msgstr ""
+"Linha sem operação fiscal de devolução! \n"
+"\n"
+"                            Informe uma! \n"
+"%(name)s"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__manual_additional_data
+msgid "Manual Additional Data"
+msgstr "Dados adicionais manuais"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__manual_customer_additional_data
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__manual_customer_additional_data
+msgid "Manual Customer Additional Data"
+msgstr "Dados adicionais manuais do cliente"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__manual_fiscal_additional_data
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__manual_fiscal_additional_data
+msgid "Manual Fiscal Additional Data"
+msgstr "Dados adicionais fiscais manuais"
+
+#. module: l10n_br_account
+#: model:ir.model,name:l10n_br_account.model_ir_model_data
+msgid "Model Data"
+msgstr "Dados do modelo"
+
+#. module: l10n_br_account
+#: model:ir.model,name:l10n_br_account.model_ir_model_inherit
+msgid "Model Inheritance Tree"
+msgstr "Árvore de herança do modelo"
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/models/account_move.py:0
+msgid ""
+"More than 1 fiscal document!You should open the fiscal viewand perform the "
+"action on each document!"
+msgstr ""
+"Há mais de um documento fiscal! Abra a visão fiscal e execute a ação em cada "
+"documento!"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__nbm_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__nbm_id
+msgid "NBM"
+msgstr "NBM"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__nbs_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__nbs_id
+msgid "NBS"
+msgstr "NBS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__ncm_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__ncm_id
+msgid "NCM"
+msgstr "NCM"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document_line__name
+msgid "Name"
+msgstr "Nome"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__proxy_name
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document_line__proxy_name
+msgid "Name (proxy)"
+msgstr "Nome (proxy)"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_account_move_line__national_taxation_code_id
+msgid "National Taxation Code for the ISS tax (National NFS-e)"
+msgstr "Código de tributação nacional do ISS (NFS-e Nacional)"
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/models/account_move.py:0
+msgid "No new Fiscal Document Line to import!"
+msgstr "Nenhuma linha de documento fiscal nova para importar!"
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/wizards/document_import_wizard.py:0
+msgid "None of the uploaded files is an XML: %(names)s"
+msgstr "Nenhum dos arquivos enviados é um XML: %(names)s"
+
+#. module: l10n_br_account
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.invoice_form
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.invoice_tree
+msgid "Open Fiscal Document"
+msgstr "Abrir documento fiscal"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__fiscal_operation_id
+msgid "Operation"
+msgstr "Operação"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__operation_fiscal_type
+msgid "Operation Fiscal Type"
+msgstr "Tipo fiscal da operação"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__operation_indicator_id
+msgid "Operation Indicator"
+msgstr "Indicador da operação"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__fiscal_operation_line_id
+msgid "Operation Line"
+msgstr "Linha de operação"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__operation_name
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__operation_name
+msgid "Operation Name"
+msgstr "Nome da operação"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__original_xml_file_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__original_xml_file_id
+msgid "Original XML File"
+msgstr "Arquivo XML original"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_other_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__other_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_other_value
+msgid "Other Costs"
+msgstr "Outros Custos"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__other_value
+msgid "Other Value"
+msgstr "Outros valores"
+
+#. module: l10n_br_account
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.invoice_form
+msgid "Others"
+msgstr "Outros"
+
+#. module: l10n_br_account
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__account_move__fiscal_operation_type__out
+msgid "Out"
+msgstr "Saída"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__pis_percent
+msgid "PIS %"
+msgstr "% PIS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__pis_reduction
+msgid "PIS % Reduction"
+msgstr "% de redução do PIS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_pis_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_pis_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__pis_base
+msgid "PIS Base"
+msgstr "Base do PIS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__pis_base_id
+msgid "PIS Base Code"
+msgstr "Código da base do PIS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__pis_base_type
+msgid "PIS Base Type"
+msgstr "Tipo de base do PIS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__pis_cst_code
+msgid "PIS CST Code"
+msgstr "Código CST do PIS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__pis_credit_id
+msgid "PIS Credit"
+msgstr "Crédito do PIS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__pis_wh_percent
+msgid "PIS RET %"
+msgstr "% PIS RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__pis_wh_reduction
+msgid "PIS RET % Reduction"
+msgstr "% de redução do PIS RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__pis_wh_base
+msgid "PIS RET Base"
+msgstr "Base do PIS RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__pis_wh_value
+msgid "PIS RET Value"
+msgstr "Valor do PIS RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_pis_wh_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_pis_wh_base
+msgid "PIS Ret Base"
+msgstr "Base do PIS RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_pis_wh_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_pis_wh_value
+msgid "PIS Ret Value"
+msgstr "Valor do PIS RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__pisst_percent
+msgid "PIS ST %"
+msgstr "% PIS ST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__pisst_reduction
+msgid "PIS ST % Reduction"
+msgstr "% de redução do PIS ST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_pisst_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_pisst_base
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__pisst_base
+msgid "PIS ST Base"
+msgstr "Base do PIS ST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__pisst_base_type
+msgid "PIS ST Base Type"
+msgstr "Tipo de base do PIS ST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__pisst_cst_code
+msgid "PIS ST CST Code"
+msgstr "Código CST do PIS ST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_pisst_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_pisst_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__pisst_value
+msgid "PIS ST Value"
+msgstr "Valor do PIS ST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_pis_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__pis_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_pis_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__pis_value
+msgid "PIS Value"
+msgstr "Valor do PIS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__pis_wh_base_type
+msgid "PIS WH Base Type"
+msgstr "Tipo de base do PIS RET"
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/models/account_move.py:0
+msgid "Paid and no longer valid at the SEFAZ, settle by hand: %s"
+msgstr "Pago e não mais válido na SEFAZ, faça a baixa manualmente: %s"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document__partner_id
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__account_invoice_report__issuer__partner
+msgid "Partner"
+msgstr "Parceiro"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__proxy_partner_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__proxy_partner_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__proxy_partner_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document__proxy_partner_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document_line__proxy_partner_id
+msgid "Partner (proxy)"
+msgstr "Parceiro (proxy)"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__partner_cfop_id
+msgid "Partner CFOP"
+msgstr "CFOP do parceiro"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__partner_order
+msgid "Partner Order (xPed)"
+msgstr "Pedido do parceiro (xPed)"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__partner_order_line
+msgid "Partner Order Line (nItemPed)"
+msgstr "Linha do pedido do parceiro (nItemPed)"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__partner_state_id
+msgid "Partner State"
+msgstr "Estado do parceiro"
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/models/account_move.py:0
+msgid "Partner mismatch!"
+msgstr "Parceiro divergente!"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__payment_term_number
+msgid "Payment Term Number"
+msgstr "Número da parcela"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__p_devol
+msgid "Percentual de mercadoria devolvida"
+msgstr "Percentual de mercadoria devolvida"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__processador_edoc
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__processador_edoc
+msgid "Processador documentos eletrônicos"
+msgstr "Processador documentos eletrônicos"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document_line__product_id
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.l10n_br_account_product_view_account_invoice_report_search
+msgid "Product"
+msgstr "Produto"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__proxy_product_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document_line__proxy_product_id
+msgid "Product (proxy)"
+msgstr "Produto (proxy)"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__fiscal_type
+msgid "Product Fiscal Type"
+msgstr "Tipo fiscal do produto"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__partner_is_public_entity
+msgid "Public Entity"
+msgstr "Entidade Pública"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__quantity
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document_line__quantity
+msgid "Quantity"
+msgstr "Quantidade"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__proxy_quantity
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document_line__proxy_quantity
+msgid "Quantity (proxy)"
+msgstr "Quantidade (proxy)"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_account_move_line__icmssn_range_id
+msgid ""
+"Range of the Simples Nacional annex that taxes the operation, the one the "
+"company was in when the taxes of the line were computed."
+msgstr ""
+"Faixa do anexo do Simples Nacional que tributa a operação, aquela em que a "
+"empresa estava quando os impostos da linha foram calculados."
+
+#. module: l10n_br_account
+#: model:ir.model,name:l10n_br_account.model_ir_rule
+msgid "Record Rule"
+msgstr "Regra de registro"
+
+#. module: l10n_br_account
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__account_invoice_report__state_edoc__rejeitada
+msgid "Rejeitada"
+msgstr "Rejeitada"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__send_file_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__send_file_id
+msgid "Send Document File XML"
+msgstr "Arquivo XML de envio do documento"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__document_serie
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__document_serie
+msgid "Serie Number"
+msgstr "Número da série"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__service_type_id
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.l10n_br_account_product_view_account_invoice_report_search
+msgid "Service Type"
+msgstr "Tipo de Serviço"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__service_type_id
+msgid "Service Type LC 166"
+msgstr "Tipo de Serviço LC 116"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document__partner_shipping_id
+msgid "Shipping Address"
+msgstr "Endereço de entrega"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__proxy_partner_shipping_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__proxy_partner_shipping_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document__proxy_partner_shipping_id
+msgid "Shipping Partner (proxy)"
+msgstr "Endereço de entrega (proxy)"
+
+#. module: l10n_br_account
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.account_document_form_inherit
+msgid "Show related invoices"
+msgstr "Mostrar faturas relacionadas"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icmssn_range_id
+msgid "Simplified Range Tax"
+msgstr "Faixa do Simples Nacional"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__state_edoc
+msgid "Situation"
+msgstr "Situação"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__state_fiscal
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__state_fiscal
+msgid "Situação Fiscal"
+msgstr "Situação fiscal"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__state_edoc
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__state_edoc
+msgid "Situação e-doc"
+msgstr "Situação e-doc"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_account_bank_statement_line__partner_l10n_br_ie_code
+#: model:ir.model.fields,help:l10n_br_account.field_account_move__partner_l10n_br_ie_code
+msgid "State Tax Identification Number. Should contain 9-14 digits."
+msgstr "Inscrição estadual. Deve conter de 9 a 14 dígitos."
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__partner_l10n_br_ie_code
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__partner_l10n_br_ie_code
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.invoice_search
+msgid "State Tax Number"
+msgstr "Inscrição estadual"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__status_code
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__status_code
+msgid "Status Code"
+msgstr "Código da situação"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__status_description
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__status_description
+msgid "Status Description"
+msgstr "Descrição da situação"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__status_name
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__status_name
+msgid "Status Name"
+msgstr "Nome da situação"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_account_move_line__payment_term_number
+msgid ""
+"Stores the installment number in the format 'current-total'. For example, "
+"'1-3' for the first of three installments, '2-3' for the second, and '3-3' "
+"for the last installment."
+msgstr ""
+"Armazena o número da parcela no formato 'atual-total'. Por exemplo, '1-3' "
+"para a primeira de três parcelas, '2-3' para a segunda e '3-3' para a última "
+"parcela."
+
+#. module: l10n_br_account
+#: model:ir.model,name:l10n_br_account.model_account_tax
+msgid "Tax"
+msgstr "Imposto"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icms_tax_benefit_id
+msgid "Tax Benefit"
+msgstr "Benefício fiscal"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icms_tax_benefit_code
+msgid "Tax Benefit Code"
+msgstr "Código do benefício fiscal"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cbs_tax_id
+msgid "Tax CBS"
+msgstr "Imposto CBS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cofins_tax_id
+msgid "Tax COFINS"
+msgstr "Imposto COFINS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cofins_wh_tax_id
+msgid "Tax COFINS RET"
+msgstr "Imposto COFINS RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__cofinsst_tax_id
+msgid "Tax COFINS ST"
+msgstr "Imposto COFINS ST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__csll_tax_id
+msgid "Tax CSLL"
+msgstr "Imposto CSLL"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__csll_wh_tax_id
+msgid "Tax CSLL RET"
+msgstr "Imposto CSLL RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__tax_classification_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__tax_classification_id
+msgid "Tax Classification"
+msgstr "Classificação tributária"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__tax_framework
+msgid "Tax Framework"
+msgstr "Regime tributário"
+
+#. module: l10n_br_account
+#: model:ir.model,name:l10n_br_account.model_account_tax_group
+#: model:ir.model,name:l10n_br_account.model_l10n_br_fiscal_tax_group
+msgid "Tax Group"
+msgstr "Grupo de Imposto"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__ibs_tax_id
+msgid "Tax IBS"
+msgstr "Imposto IBS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icms_tax_id
+msgid "Tax ICMS"
+msgstr "Imposto ICMS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icmsfcp_tax_id
+msgid "Tax ICMS FCP"
+msgstr "Imposto ICMS FCP"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icmsfcpst_tax_id
+msgid "Tax ICMS FCP ST"
+msgstr "Imposto ICMS FCP ST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icmssn_tax_id
+msgid "Tax ICMS SN"
+msgstr "Imposto ICMS SN"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__icmsst_tax_id
+msgid "Tax ICMS ST"
+msgstr "Imposto ICMS ST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__ii_tax_id
+msgid "Tax II"
+msgstr "Imposto II"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__inss_tax_id
+msgid "Tax INSS"
+msgstr "Imposto INSS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__inss_wh_tax_id
+msgid "Tax INSS RET"
+msgstr "Imposto INSS RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__ipi_tax_id
+msgid "Tax IPI"
+msgstr "Imposto IPI"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__irpj_tax_id
+msgid "Tax IRPJ"
+msgstr "Imposto IRPJ"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__irpj_wh_tax_id
+msgid "Tax IRPJ RET"
+msgstr "Imposto IRPJ RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__issqn_tax_id
+msgid "Tax ISSQN"
+msgstr "Imposto ISSQN"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__issqn_wh_tax_id
+msgid "Tax ISSQN RET"
+msgstr "Imposto ISSQN RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__pis_tax_id
+msgid "Tax PIS"
+msgstr "Imposto PIS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__pis_wh_tax_id
+msgid "Tax PIS RET"
+msgstr "Imposto PIS RET"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__pisst_tax_id
+msgid "Tax PIS ST"
+msgstr "Imposto PIS ST"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__uot_id
+msgid "Tax UoM"
+msgstr "Unidade tributável"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__amount_tax_withholding
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__amount_tax_withholding
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__amount_tax_withholding
+msgid "Tax Withholding"
+msgstr "Retenção de impostos"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__amount_tax_withholding
+msgid "Tax Withholdings"
+msgstr "Retenções de impostos"
+
+#. module: l10n_br_account
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.invoice_form
+msgid "Taxes"
+msgstr "Impostos"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__amount_tax_included
+msgid "Taxes Included in Price"
+msgstr "Impostos incluídos no preço"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_invoice_report__amount_tax_not_included
+msgid "Taxes Not Included in Price"
+msgstr "Impostos não incluídos no preço"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_account_bank_statement_line__proxy_company_id
+#: model:ir.model.fields,help:l10n_br_account.field_account_bank_statement_line__proxy_partner_id
+#: model:ir.model.fields,help:l10n_br_account.field_account_bank_statement_line__proxy_partner_shipping_id
+#: model:ir.model.fields,help:l10n_br_account.field_account_bank_statement_line__proxy_user_id
+#: model:ir.model.fields,help:l10n_br_account.field_account_move__proxy_company_id
+#: model:ir.model.fields,help:l10n_br_account.field_account_move__proxy_partner_id
+#: model:ir.model.fields,help:l10n_br_account.field_account_move__proxy_partner_shipping_id
+#: model:ir.model.fields,help:l10n_br_account.field_account_move__proxy_user_id
+#: model:ir.model.fields,help:l10n_br_account.field_account_move_line__proxy_company_id
+#: model:ir.model.fields,help:l10n_br_account.field_account_move_line__proxy_name
+#: model:ir.model.fields,help:l10n_br_account.field_account_move_line__proxy_partner_id
+#: model:ir.model.fields,help:l10n_br_account.field_account_move_line__proxy_quantity
+#: model:ir.model.fields,help:l10n_br_account.field_l10n_br_fiscal_document__company_id
+#: model:ir.model.fields,help:l10n_br_account.field_l10n_br_fiscal_document__partner_id
+#: model:ir.model.fields,help:l10n_br_account.field_l10n_br_fiscal_document__partner_shipping_id
+#: model:ir.model.fields,help:l10n_br_account.field_l10n_br_fiscal_document__proxy_company_id
+#: model:ir.model.fields,help:l10n_br_account.field_l10n_br_fiscal_document__proxy_partner_id
+#: model:ir.model.fields,help:l10n_br_account.field_l10n_br_fiscal_document__proxy_partner_shipping_id
+#: model:ir.model.fields,help:l10n_br_account.field_l10n_br_fiscal_document__proxy_user_id
+#: model:ir.model.fields,help:l10n_br_account.field_l10n_br_fiscal_document__user_id
+#: model:ir.model.fields,help:l10n_br_account.field_l10n_br_fiscal_document_line__company_id
+#: model:ir.model.fields,help:l10n_br_account.field_l10n_br_fiscal_document_line__proxy_company_id
+#: model:ir.model.fields,help:l10n_br_account.field_l10n_br_fiscal_document_line__proxy_name
+#: model:ir.model.fields,help:l10n_br_account.field_l10n_br_fiscal_document_line__proxy_partner_id
+#: model:ir.model.fields,help:l10n_br_account.field_l10n_br_fiscal_document_line__proxy_quantity
+#: model:ir.model.fields,help:l10n_br_account.field_l10n_br_fiscal_document_line__quantity
+msgid "Technical Field."
+msgstr "Campo técnico."
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_account_move_line__proxy_price_unit
+#: model:ir.model.fields,help:l10n_br_account.field_l10n_br_fiscal_document_line__proxy_price_unit
+msgid "Technical mirror."
+msgstr "Espelho técnico."
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/models/document.py:0
+msgid ""
+"The document cannot be imported due to incomplete lines:\n"
+"%s"
+msgstr ""
+"O documento não pode ser importado devido a linhas incompletas:\n"
+"%s"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_account_move_line__quantity
+msgid ""
+"The optional quantity expressed by this line, eg: number of product sold. "
+"The quantity is not a legal requirement but is very useful for some reports."
+msgstr ""
+"A quantidade opcional expressa por esta linha, por exemplo: número de "
+"produtos vendidos. A quantidade não é uma exigência legal, mas é muito útil "
+"em alguns relatórios."
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/models/document.py:0
+msgid "This document is already linked to %(invoice)s."
+msgstr "Este documento já está vinculado a %(invoice)s."
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/models/document.py:0
+msgid "This document is already posted on %(invoice)s."
+msgstr "Este documento já está lançado em %(invoice)s."
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__public_entity_type
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__public_entity_type
+msgid "Tipo de Entidade Governamental"
+msgstr "Tipo de entidade governamental"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__edoc_refund_credit_type
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__edoc_refund_credit_type
+msgid "Tipo de Nota de Crédito"
+msgstr "Tipo de nota de crédito"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__edoc_refund_debit_type
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__edoc_refund_debit_type
+msgid "Tipo de Nota de Débito"
+msgstr "Tipo de nota de débito"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__total_weight
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__total_weight
+msgid "Total Weight"
+msgstr "Peso total"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_account_move_line__financial_total_gross
+msgid "Total amount before any discounts are applied."
+msgstr "Valor total antes de quaisquer descontos serem aplicados."
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_account_move_line__price_gross
+msgid ""
+"Total value of products or services (quantity x unit price)before any "
+"discounts."
+msgstr ""
+"Valor total dos produtos ou serviços (quantidade x preço unitário) antes de "
+"quaisquer descontos."
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__uom_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document_line__uom_id
+msgid "UOM"
+msgstr "Unidade"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__price_unit
+msgid "Unit Price"
+msgstr "Preço Unitário"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__proxy_price_unit
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document_line__proxy_price_unit
+msgid "Unit Price (proxy)"
+msgstr "Preço unitário (proxy)"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__product_uom_id
+msgid "Unit of Measure"
+msgstr "Unidade de medida"
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/models/document.py:0
+msgid "Unknown"
+msgstr "Desconhecido"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_account_bank_statement_line__partner_legal_name
+#: model:ir.model.fields,help:l10n_br_account.field_account_move__partner_legal_name
+msgid "Used in fiscal documents"
+msgstr "Usado em documentos fiscais"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document__user_id
+msgid "User"
+msgstr "Usuário"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__proxy_user_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__proxy_user_id
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_fiscal_document__proxy_user_id
+msgid "User (proxy)"
+msgstr "Usuário (proxy)"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_account_move_line__icms_substitute
+msgid "Valor do ICMS Próprio do Substituto cobrado em operação anterior"
+msgstr "Valor do ICMS próprio do substituto cobrado em operação anterior"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__ipi_devol_value
+msgid "Valor do IPI devolvido"
+msgstr "Valor do IPI devolvido"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__document_version
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__document_version
+msgid "Version"
+msgstr "Versão"
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/models/account_move.py:0
+msgid "Without a fiscal document: %s"
+msgstr "Sem documento fiscal: %s"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_account_bank_statement_line__original_xml_file_id
+#: model:ir.model.fields,help:l10n_br_account.field_account_move__original_xml_file_id
+msgid ""
+"XML of a document issued by a third party, kept as received when the "
+"document is imported. It is not an authorization event."
+msgstr ""
+"XML de um documento emitido por terceiros, guardado como foi recebido na "
+"importação do documento. Não é um evento de autorização."
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_bank_statement_line__xml_error_message
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move__xml_error_message
+msgid "XML validation errors"
+msgstr "Erros de validação do XML"
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/models/document.py:0
+msgid "You cannot delete a fiscal document which is not in draft state!"
+msgstr "Você não pode excluir um documento fiscal que não está provisório!"
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/models/account_move.py:0
+msgid "You cannot set a document type when the move has no Fiscal Document!"
+msgstr ""
+"Não é possível definir um tipo de documento quando o lançamento não tem "
+"documento fiscal!"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_account_move_line__icms_relief_type
+msgid ""
+"indDeduzDeson (NT 2023.004): indicates whether the ICMS relief value "
+"(vICMSDeson) is deducted from the item value (vProd) and from the document "
+"total (vNF)."
+msgstr ""
+"indDeduzDeson (NT 2023.004): indica se o valor da desoneração do ICMS "
+"(vICMSDeson) é deduzido do valor do item (vProd) e do total do documento "
+"(vNF)."
+
+#~ msgid "Issqn Value"
+#~ msgstr "Valor do ISSQN"
+
+#~ msgid ""
+#~ "You can't set this document number: %(doc_number)s to draft because this "
+#~ "document is cancelled in SEFAZ"
+#~ msgstr ""
+#~ "Não é possível voltar para provisório o documento de número %"
+#~ "(doc_number)s porque ele está cancelado na SEFAZ"
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/wizards/import_declaration_wizard.py:0
+msgid "%(goods)s, quantity %(quantity)s"
+msgstr "%(goods)s, quantidade %(quantity)s"
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/wizards/import_declaration_wizard.py:0
+msgid "%(line)s, quantity %(quantity)s"
+msgstr "%(line)s, quantidade %(quantity)s"
+
+#. module: l10n_br_account
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__l10n_br_account_import_declaration_wizard__transport_via__1
+msgid "1 - Maritima"
+msgstr "1 - Marítima"
+
+#. module: l10n_br_account
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__l10n_br_account_import_declaration_wizard__intermediation__1
+msgid "1 - Por conta propria"
+msgstr "1 - Por conta própria"
+
+#. module: l10n_br_account
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__l10n_br_account_import_declaration_wizard__transport_via__10
+msgid "10 - Entrada/Saida Ficta"
+msgstr "10 - Entrada ou saída ficta"
+
+#. module: l10n_br_account
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__l10n_br_account_import_declaration_wizard__transport_via__11
+msgid "11 - Courier"
+msgstr "11 - Courier"
+
+#. module: l10n_br_account
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__l10n_br_account_import_declaration_wizard__transport_via__12
+msgid "12 - Em maos"
+msgstr "12 - Em mãos"
+
+#. module: l10n_br_account
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__l10n_br_account_import_declaration_wizard__transport_via__13
+msgid "13 - Por reboque"
+msgstr "13 - Por reboque"
+
+#. module: l10n_br_account
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__l10n_br_account_import_declaration_wizard__transport_via__2
+msgid "2 - Fluvial"
+msgstr "2 - Fluvial"
+
+#. module: l10n_br_account
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__l10n_br_account_import_declaration_wizard__intermediation__2
+msgid "2 - Por conta e ordem"
+msgstr "2 - Por conta e ordem"
+
+#. module: l10n_br_account
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__l10n_br_account_import_declaration_wizard__intermediation__3
+msgid "3 - Encomenda"
+msgstr "3 - Encomenda"
+
+#. module: l10n_br_account
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__l10n_br_account_import_declaration_wizard__transport_via__3
+msgid "3 - Lacustre"
+msgstr "3 - Lacustre"
+
+#. module: l10n_br_account
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__l10n_br_account_import_declaration_wizard__transport_via__4
+msgid "4 - Aerea"
+msgstr "4 - Aérea"
+
+#. module: l10n_br_account
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__l10n_br_account_import_declaration_wizard__transport_via__5
+msgid "5 - Postal"
+msgstr "5 - Postal"
+
+#. module: l10n_br_account
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__l10n_br_account_import_declaration_wizard__transport_via__6
+msgid "6 - Ferroviaria"
+msgstr "6 - Ferroviária"
+
+#. module: l10n_br_account
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__l10n_br_account_import_declaration_wizard__transport_via__7
+msgid "7 - Rodoviaria"
+msgstr "7 - Rodoviária"
+
+#. module: l10n_br_account
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__l10n_br_account_import_declaration_wizard__transport_via__8
+msgid "8 - Conduto/Rede Transmissao"
+msgstr "8 - Conduto ou rede de transmissão"
+
+#. module: l10n_br_account
+#: model:ir.model.fields.selection,name:l10n_br_account.selection__l10n_br_account_import_declaration_wizard__transport_via__9
+msgid "9 - Meios Proprios"
+msgstr "9 - Meios próprios"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_wizard__afrmm_value
+msgid "AFRMM"
+msgstr "AFRMM"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_addition__number
+msgid "Addition"
+msgstr "Adição"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_wizard__addition_number
+msgid "Addition Number"
+msgstr "Número da Adição"
+
+#. module: l10n_br_account
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.import_declaration_wizard_form
+msgid "Addition and Exporter"
+msgstr "Adição e Exportador"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_wizard__addition_ids
+msgid "Additions"
+msgstr "Adições"
+
+#. module: l10n_br_account
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.import_declaration_wizard_form
+msgid "Amounts charged by the declaration"
+msgstr "Valores cobrados pela DI"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_addition__cofins_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_wizard__cofins_value
+msgid "COFINS"
+msgstr "COFINS"
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/wizards/import_declaration_wizard.py:0
+msgid "Choose the XML of the declaration first."
+msgstr "Escolha antes o XML da declaração."
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_wizard__clearance_date
+msgid "Clearance Date"
+msgstr "Data do Desembaraço"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_wizard__clearance_place
+msgid "Clearance Place"
+msgstr "Local do Desembaraço"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_wizard__clearance_state_id
+msgid "Clearance State"
+msgstr "UF do Desembaraço"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_wizard__customhouse_charges
+msgid "Customs Charges"
+msgstr "Despesas Aduaneiras"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_addition__customs_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_wizard__customs_value
+msgid "Customs Value"
+msgstr "Valor Aduaneiro"
+
+#. module: l10n_br_account
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.import_declaration_wizard_form
+msgid "Declaration"
+msgstr "Declaração"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_wizard__di_number
+msgid "Declaration Number"
+msgstr "Número da DI"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_wizard__di_file
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.import_declaration_wizard_form
+msgid "Declaration XML"
+msgstr "XML da Declaração"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_wizard__di_filename
+msgid "Di Filename"
+msgstr "Nome do Arquivo"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_wizard__document_type_id
+msgid "Document Type"
+msgstr "Tipo de Documento"
+
+#. module: l10n_br_account
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.import_declaration_wizard_form
+msgid "Entry Note"
+msgstr "Nota de Entrada"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_wizard__exporter_code
+msgid "Exporter Code"
+msgstr "Código do Exportador"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_wizard__move_id
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.import_declaration_wizard_form
+msgid "Foreign Invoice"
+msgstr "Fatura do Exterior"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_addition__manufacturer_code
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_wizard__manufacturer_code
+msgid "Foreign Manufacturer Code"
+msgstr "Código do Fabricante Estrangeiro"
+
+#. module: l10n_br_account
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.import_declaration_wizard_form
+msgid "Generate Entry Note"
+msgstr "Gerar Nota de Entrada"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_wizard__document_id
+msgid "Generated Document"
+msgstr "Documento Gerado"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_l10n_br_account_import_declaration_addition__unmatched
+msgid "Goods of the addition that no line of the invoice answered for."
+msgstr "Mercadorias da adição que nenhuma linha da fatura atendeu."
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_addition__unmatched
+msgid "Goods without a line"
+msgstr "Mercadorias sem linha"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_wizard__icms_value
+msgid "ICMS"
+msgstr "ICMS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_addition__ii_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_wizard__ii_value
+msgid "II"
+msgstr "Imposto de Importação"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_account_move_line__ii_declared_value
+msgid "II charged by the declaration"
+msgstr "II cobrado pela DI"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_addition__ipi_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_wizard__ipi_value
+msgid "IPI"
+msgstr "IPI"
+
+#. module: l10n_br_account
+#: model:ir.model,name:l10n_br_account.model_l10n_br_account_import_declaration_addition
+msgid "Import Declaration Addition"
+msgstr "Adição da Declaração de Importação"
+
+#. module: l10n_br_account
+#: model:ir.actions.act_window,name:l10n_br_account.import_declaration_wizard_action
+#: model:ir.model,name:l10n_br_account.model_l10n_br_account_import_declaration_wizard
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.import_declaration_wizard_form
+msgid "Import Declaration to Entry NF-e"
+msgstr "Declaração de Importação para NF-e de Entrada"
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/wizards/import_declaration_wizard.py:0
+msgid "Import Entry Note"
+msgstr "Nota de Entrada da Importação"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_wizard__intermediation
+msgid "Intermediation"
+msgstr "Tipo de Intermediação"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_wizard__unclaimed_lines
+msgid "Lines no addition claimed"
+msgstr "Linhas sem adição"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_l10n_br_account_import_declaration_wizard__unclaimed_lines
+msgid "Lines of the invoice that no addition of the declaration answered for."
+msgstr "Linhas da fatura que nenhuma adição da declaração atendeu."
+
+#. module: l10n_br_account
+#: model_terms:ir.ui.view,arch_db:l10n_br_account.import_declaration_wizard_form
+msgid "Load the declaration"
+msgstr "Carregar a declaração"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_addition__pis_value
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_wizard__pis_value
+msgid "PIS"
+msgstr "PIS"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_wizard__di_date
+msgid "Registration Date"
+msgstr "Data de Registro"
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_l10n_br_account_import_declaration_wizard__afrmm_value
+msgid "Required by the schema when the transport is waterway."
+msgstr "Exigido pelo schema quando a via de transporte é aquaviária."
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_l10n_br_account_import_declaration_wizard__customhouse_charges
+msgid "Siscomex fee and the other charges the declaration lists."
+msgstr "Taxa Siscomex e as demais despesas que a declaração lista."
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/wizards/import_declaration_wizard.py:0
+msgid "The foreign invoice adds up to zero, there is no weight to split by."
+msgstr "A fatura do exterior soma zero, não há peso para ratear."
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/wizards/import_declaration_wizard.py:0
+msgid "The foreign invoice has no product line."
+msgstr "A fatura do exterior não tem linha de produto."
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_l10n_br_account_import_declaration_addition__line_ids
+msgid "The lines of the foreign invoice this addition covers."
+msgstr "As linhas da fatura do exterior que esta adição cobre."
+
+#. module: l10n_br_account
+#: model:ir.model.fields,help:l10n_br_account.field_l10n_br_account_import_declaration_wizard__move_id
+msgid "The vendor bill of the invoice issued abroad."
+msgstr "A fatura de fornecedor da Invoice emitida no exterior."
+
+#. module: l10n_br_account
+#. odoo-python
+#: code:addons/l10n_br_account/wizards/import_declaration_wizard.py:0
+msgid "This wizard already generated the document %s."
+msgstr "Esta tela já gerou o documento %s."
+
+#. module: l10n_br_account
+#: model:ir.model.fields,field_description:l10n_br_account.field_l10n_br_account_import_declaration_wizard__transport_via
+msgid "Transport Via"
+msgstr "Via de Transporte"
+
+#~ msgid "National Simple Taxes"
+#~ msgstr "Impostos do Simples Nacional"
+
+#, python-format
+#~ msgid ""
+#~ "You can't set this document number: {} to draft because this document is "
+#~ "cancelled in SEFAZ"
+#~ msgstr ""
+#~ "Você não pode definir este número de documento: {} para rascunho pois "
+#~ "este documento está cancelado no SEFAZ"
+
+#~ msgid "All Documents"
+#~ msgstr "Todos os Documentos"
+
+#~ msgid "Amount Tax"
+#~ msgstr "Total de Imposto"
+
+#~ msgid "Amount Total"
+#~ msgstr "Valor Total"
+
+#~ msgid "Amount Untaxed"
+#~ msgstr "Total sem Impostos"
+
+#~ msgid "COFINSAliq/COFINSQtde/COFINSNT/COFINSOutr"
+#~ msgstr "COFINSAliq/COFINSQtde/COFINSNT/COFINSOutr"
+
+#~ msgid "Cfop"
+#~ msgstr "Cfop"
+
+#~ msgid "Check if the contact is a company, otherwise it is a person"
+#~ msgstr "Verifique se o conta é uma empresa, senão é uma pessoa"
+
+#~ msgid "Close ID"
+#~ msgstr "ID do Fechamento Fiscal"
+
+#~ msgid "Company CNPJ"
+#~ msgstr "CNPJ da Empresa"
+
+#~ msgid "Company City"
+#~ msgstr "Cidade da empresa"
+
+#~ msgid "Company Country"
+#~ msgstr "País da Empresa"
+
+#~ msgid "Company District"
+#~ msgstr "Bairro da Empresa"
+
+#~ msgid "Company Legal Name"
+#~ msgstr "Razão Social da Empresa"
+
+#~ msgid "Company Main CNAE"
+#~ msgstr "CNAE Principal da Empresa"
+
+#~ msgid "Company Municipal Tax Number"
+#~ msgstr "Número de Inscrição Municipal da Empresa"
+
+#~ msgid "Company Name"
+#~ msgstr "Nome da Empresa"
+
+#~ msgid "Company Number"
+#~ msgstr "Número da Empresa"
+
+#~ msgid "Company Phone"
+#~ msgstr "Telefone da Empresa"
+
+#~ msgid "Company State"
+#~ msgstr "Estado da Empresa"
+
+#~ msgid "Company State Tax Number"
+#~ msgstr "Número da Inscrição Estadual da Empresa"
+
+#~ msgid "Company Street"
+#~ msgstr "Rua da Empresa"
+
+#~ msgid "Company Street2"
+#~ msgstr "Completo do Endereço da Empresa"
+
+#~ msgid "Company Suframa"
+#~ msgstr "Suframa da Empresa"
+
+#~ msgid "Company Tax Framework"
+#~ msgstr "Estrutura Tributária da Empresa"
+
+#~ msgid "Company ZIP"
+#~ msgstr "Cep da Empresa"
+
+#~ msgid "Contribuinte do ICMS"
+#~ msgstr "Contribuinte do ICMS"
+
+#~ msgid "Create a new Document"
+#~ msgstr "Criar um novo documento"
+
+#~ msgid "Create a new NF-e"
+#~ msgstr "Criar uma nova NF-e"
+
+#~ msgid "Create a new NFS-e"
+#~ msgstr "Criar uma nova NFS-e"
+
+#~ msgid "Devolver"
+#~ msgstr "Devolver"
+
+#~ msgid "Incomming Document"
+#~ msgstr "Documento de Entrada"
+
+#~ msgid ""
+#~ "International Commercial Terms are a series of predefined commercial "
+#~ "terms used in international transactions."
+#~ msgstr ""
+#~ "International Commercial Terms são uma série de termos comerciais "
+#~ "predefinidos utilizados em transações internacionais."
+
+#~ msgid "Main CNAE"
+#~ msgstr "CNAE Principal"
+
+#~ msgid "Municipal Tax Number"
+#~ msgstr "Numero Inscrição Municipal"
+
+#~ msgid "NF-e"
+#~ msgstr "NF-e"
+
+#~ msgid "NFS-e"
+#~ msgstr "NFS-e"
+
+#~ msgid ""
+#~ "Odoo helps you easily track all activities\n"
+#~ "            related to a fiscal operation."
+#~ msgstr ""
+#~ "Odoo ajuda você rastrear facilmente todas as atividades\n"
+#~ "            relacionadas com a operação fiscal."
+
+#~ msgid "Outgoing Document"
+#~ msgstr "Documento de Saída"
+
+#~ msgid "Outros Custos"
+#~ msgstr "Outros Custos"
+
+#~ msgid "Partner City"
+#~ msgstr "Cidade do Parceiro"
+
+#~ msgid "Partner Country"
+#~ msgstr "País Parceiro"
+
+#~ msgid "Partner District"
+#~ msgstr "Bairro do Parceiro"
+
+#~ msgid "Partner Is Company?"
+#~ msgstr "Parceiro é Empresa?"
+
+#~ msgid "Partner Name"
+#~ msgstr "Nome do Parceiro"
+
+#~ msgid "Partner Number"
+#~ msgstr "Número do parceiro"
+
+#~ msgid "Partner Phone"
+#~ msgstr "Telefone Parceiro"
+
+#~ msgid "Partner Street"
+#~ msgstr "Rua do Parceiro"
+
+#~ msgid "Partner Street2"
+#~ msgstr "Complemento da Rua do Parceiro"
+
+#~ msgid "Partner Zip"
+#~ msgstr "Cep do Parceiro"
+
+#~ msgid "Suframa"
+#~ msgstr "Suframa"
+
+#~ msgid "Templates for Taxes"
+#~ msgstr "Modelos para Impostos"
+
+#~ msgid "Validate"
+#~ msgstr "Validar"
+
+#~ msgid "Voltar para Digitação"
+#~ msgstr "Voltar para Digitação"
+
+#, python-format
+#~ msgid "You cannot delete a fiscal document which is not draft state."
+#~ msgstr ""
+#~ "Você não pode excluir um documento fiscal que não esteja no estado de "
+#~ "rascunho."
+
+#~ msgid "Type"
+#~ msgstr "Tipo"
+
+#~ msgid "Invalidate Number Wizard"
+#~ msgstr "Assistente de Número Invalidado"
+
+#~ msgid "Display Name"
+#~ msgstr "Nome Exibido"
+
+#, fuzzy
+#~ msgid "Fiscal Base Wizard Mixin"
+#~ msgstr "Assistente de Base Fiscal Mixin"
+
+#~ msgid "Fiscal Document Cancel Wizard"
+#~ msgstr "Assistente de Cancelamento de Documento Fiscal"
+
+#~ msgid "Fiscal Document Correction Wizard"
+#~ msgstr "Assistente de Correção de Documento Fiscal"
+
+#~ msgid "ID"
+#~ msgstr "ID"
+
+#~ msgid "Indicates that this journal item is a tax line"
+#~ msgstr "Indica que este item de diário é uma linha de imposto"
+
+#~ msgid "Last Modified on"
+#~ msgstr "Última Modificação em"
+
+#, python-format
+#~ msgid ""
+#~ "Line without Return Fiscal Operation! \n"
+#~ "\n"
+#~ "                            Please force one! \n"
+#~ "{}"
+#~ msgstr ""
+#~ "Linha sem Operação Fiscal de Retorno! \n"
+#~ "\n"
+#~ "                            Por favor force uma! \n"
+#~ "{}"
+
+#, fuzzy
+#~ msgid "Originator Fiscal Tax"
+#~ msgstr "Origem do tributo fiscal"
+
+#~ msgid "WH Account Move Line"
+#~ msgstr "Linha de Movimento Contábil RET"
+
+#, python-format
+#~ msgid "You cannot edit an invoice related to a withholding entry"
+#~ msgstr ""
+#~ "Você não pode editar um documento relacionado a um lançamento de retenção"
+
+#~ msgid "Currency"
+#~ msgstr "Moeda"
+
+#~ msgid "Incoterm"
+#~ msgstr "Incoterm"
+
+#~ msgid "Price Unit"
+#~ msgstr "Preço Unitário"
+
+#~ msgid "Account Document Line Mixin"
+#~ msgstr "Mixin de Linha de Documento da Conta"
+
+#~ msgid "Active"
+#~ msgstr "Ativo"
+
+#, python-format
+#~ msgid ""
+#~ "Document line dummy not found. Please contact your system administrator."
+#~ msgstr ""
+#~ "Linha do documento fictício não encontrada. Entre em contato com o "
+#~ "administrador do sistema."
+
+#~ msgid "Fiscal Dummy Document"
+#~ msgstr "Documento Fictício Fiscal"
+
+#~ msgid "Adapted Legal Name"
+#~ msgstr "Razão Social"
+
+#~ msgid "Adapted State Tax Number"
+#~ msgstr "Inscrição Estadual"
+
+#~ msgid "Document Code"
+#~ msgstr "Código do Documento"
+
+#~ msgid "Credit Note"
+#~ msgstr "Anotação de crédito"
+
+#~ msgid "Document line without Operation !"
+#~ msgstr "Linha do documento s/ Operação !"
+
+#~ msgid "Document without Operation !"
+#~ msgstr "Documento s/ Operação!"
+
+#~ msgid "Fiscal Operation: There is not Return Operation for %s !"
+#~ msgstr ""
+#~ "Operação Fiscal: Não esta definida a operação de devolução para %s !"
+
+#~ msgid "Invoice Line"
+#~ msgstr "Linha da Fatura"
+
+#~ msgid "Tax Account"
+#~ msgstr "Conta de imposto"
+
+#~ msgid "Tax Account on Credit Notes"
+#~ msgstr "Conta de Impostos em Notas de Crédito"
+
+#~ msgid "l10n_br_account.tax.template"
+#~ msgstr "l10n_br_account.tax.template"
+
+#~ msgid "Inscr. Estadual"
+#~ msgstr "Inscr. Estadual"
+
+#~ msgid "Razão Social"
+#~ msgstr "Razão Social"
+
+#~ msgid "Fiscal Doc  Discount Value"
+#~ msgstr "Valor do desconto do documento fiscal"
+
+#~ msgid "Fiscal Doc Company"
+#~ msgstr "Empresa do documento fiscal"
+
+#~ msgid "Fiscal Doc Currency"
+#~ msgstr "Moeda do documento fiscal"
+
+#~ msgid "Fiscal Doc Date"
+#~ msgstr "Data do documento fiscal"
+
+#~ msgid "Fiscal Doc Name"
+#~ msgstr "Nome do documento fiscal"
+
+#~ msgid "Fiscal Doc Partner"
+#~ msgstr "Parceiro do documento fiscal"
+
+#~ msgid "Fiscal Doc Price Unit"
+#~ msgstr "Preço unitário do documento fiscal"
+
+#~ msgid "Fiscal Doc Product"
+#~ msgstr "Produto do documento fiscal"
+
+#~ msgid "Fiscal Doc Quantity"
+#~ msgstr "Quantidade do documento fiscal"
+
+#~ msgid "Fiscal Doc State"
+#~ msgstr "Situação do documento fiscal"
+
+#~ msgid "Fiscal Doc UOM"
+#~ msgstr "UOM do documento fiscal"

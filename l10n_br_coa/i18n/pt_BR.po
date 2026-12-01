@@ -1,0 +1,1295 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_br_coa
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 12.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-11-26 18:55+0000\n"
+"Last-Translator: Luis Felipe Miléo <mileo@kmee.com.br>\n"
+"Language-Team: none\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: l10n_br_coa
+#: model:ir.model,name:l10n_br_coa.model_account_account
+msgid "Account"
+msgstr "Conta"
+
+#. module: l10n_br_coa
+#: model:ir.model,name:l10n_br_coa.model_account_chart_template
+msgid "Account Chart Template"
+msgstr "Modelo de plano de contas"
+
+#. module: l10n_br_coa
+#: model:ir.model,name:l10n_br_coa.model_account_tax_mixin
+msgid "Account Tax Mixin"
+msgstr "Mixin de imposto"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_provision_expense
+msgid "Ajuste ao Resultado / Constituição e Reversão de Provisões"
+msgstr "Ajuste ao Resultado / Constituição e Reversão de Provisões"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_depreciation_expense
+msgid "Ajuste ao Resultado / Depreciação, Amortização e Exaustão"
+msgstr "Ajuste ao Resultado / Depreciação, Amortização e Exaustão"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_equity_method_result
+msgid "Ajuste ao Resultado / Resultado de Equivalência Patrimonial"
+msgstr "Ajuste ao Resultado / Resultado de Equivalência Patrimonial"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_disposal_result
+msgid "Ajuste ao Resultado / Resultado na Baixa de Ativo"
+msgstr "Ajuste ao Resultado / Resultado na Baixa de Ativo"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_current_assets_receivable_loss
+msgid ""
+"Ativo / Circulante / (-) Perdas Estimadas com Créditos de Liquidação Duvidosa"
+msgstr ""
+"Ativo / Circulante / (-) Perdas Estimadas com Créditos de Liquidação Duvidosa"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_current_assets_cash
+msgid "Ativo / Circulante / Caixa e Equivalentes de Caixa"
+msgstr "Ativo / Circulante / Caixa e Equivalentes de Caixa"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_current_assets_receivable
+msgid "Ativo / Circulante / Contas a Receber"
+msgstr "Ativo / Circulante / Contas a Receber"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_current_assets_stock
+msgid "Ativo / Circulante / Estoques"
+msgstr "Ativo / Circulante / Estoques"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_current_assets_other_credits
+msgid "Ativo / Circulante / Outros Créditos"
+msgstr "Ativo / Circulante / Outros Créditos"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_intangible_assets_amortization
+msgid "Ativo / Não Circulante / (-) Amortização"
+msgstr "Ativo / Não Circulante / (-) Amortização"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_fixed_assets_depreciation
+msgid "Ativo / Não Circulante / (-) Depreciação"
+msgstr "Ativo / Não Circulante / (-) Depreciação"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_fixed_assets
+msgid "Ativo / Não Circulante / Imobilizado"
+msgstr "Ativo / Não Circulante / Imobilizado"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_intangible_assets
+msgid "Ativo / Não Circulante / Intangível"
+msgstr "Ativo / Não Circulante / Intangível"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_non_current_investments
+msgid "Ativo / Não Circulante / Investimentos"
+msgstr "Ativo / Não Circulante / Investimentos"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_non_current_assets_receivable
+msgid "Ativo / Não Circulante / Realizável a Longo Prazo"
+msgstr "Ativo / Não Circulante / Realizável a Longo Prazo"
+
+#. module: l10n_br_coa
+#. odoo-python
+#: code:addons/l10n_br_coa/models/template_br_oca.py:0
+msgid "Basic Chart of Accounts"
+msgstr "Plano de contas básico"
+
+#. module: l10n_br_coa
+#: model:account.tax.group,name:l10n_br_coa.1_tax_group_cbs
+msgid "CBS"
+msgstr "CBS"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_cbs
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_cbs
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_cbs
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_cbs
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_cbs
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_cbs
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_cbs
+msgid "CBS Entrada"
+msgstr "CBS Entrada"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_cbs
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_cbs
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_cbs
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_cbs
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_cbs
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_cbs
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_cbs
+msgid "CBS Saída"
+msgstr "CBS Saída"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.tax_tag_cofins
+#: model:account.tax.group,name:l10n_br_coa.1_tax_group_cofins
+msgid "COFINS"
+msgstr "COFINS"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_cofins
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_cofins
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_cofins
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_cofins
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_cofins
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_cofins
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_cofins
+msgid "COFINS Entrada"
+msgstr "COFINS Entrada"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_cofins_in_deductible
+#: model:account.tax,name:l10n_br_coa.4_tax_template_cofins_in_deductible
+#: model:account.tax,name:l10n_br_coa.5_tax_template_cofins_in_deductible
+#: model:account.tax,name:l10n_br_coa.6_tax_template_cofins_in_deductible
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_cofins_in_deductible
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_cofins_in_deductible
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_cofins_in_deductible
+msgid "COFINS Entrada Dedutível"
+msgstr "COFINS Entrada Dedutível"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.tax_tag_cofinsst
+#: model:account.tax.group,name:l10n_br_coa.1_tax_group_cofinsst
+msgid "COFINS ST"
+msgstr "COFINS ST"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_cofinsst
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_cofinsst
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_cofinsst
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_cofinsst
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_cofinsst
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_cofinsst
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_cofinsst
+msgid "COFINS ST Entrada"
+msgstr "COFINS ST Entrada"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_cofinsst
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_cofinsst
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_cofinsst
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_cofinsst
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_cofinsst
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_cofinsst
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_cofinsst
+msgid "COFINS ST Saída"
+msgstr "COFINS ST Saída"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_cofins
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_cofins
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_cofins
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_cofins
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_cofins
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_cofins
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_cofins
+msgid "COFINS Saída"
+msgstr "COFINS Saída"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_cofins_out_deductible
+#: model:account.tax,name:l10n_br_coa.4_tax_template_cofins_out_deductible
+#: model:account.tax,name:l10n_br_coa.5_tax_template_cofins_out_deductible
+#: model:account.tax,name:l10n_br_coa.6_tax_template_cofins_out_deductible
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_cofins_out_deductible
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_cofins_out_deductible
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_cofins_out_deductible
+msgid "COFINS Saída Dedutível"
+msgstr "COFINS Saída Dedutível"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.tax_tag_cofins_wh
+#: model:account.tax.group,name:l10n_br_coa.1_tax_group_cofins_wh
+msgid "COFINS WH"
+msgstr "COFINS RET"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_cofins_wh
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_cofins_wh
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_cofins_wh
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_cofins_wh
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_cofins_wh
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_cofins_wh
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_cofins_wh
+msgid "COFINS WH Entrada"
+msgstr "COFINS RET Entrada"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_cofins_wh
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_cofins_wh
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_cofins_wh
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_cofins_wh
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_cofins_wh
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_cofins_wh
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_cofins_wh
+msgid "COFINS WH Saída"
+msgstr "COFINS RET Saída"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.tax_tag_csll
+#: model:account.tax.group,name:l10n_br_coa.1_tax_group_csll
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_csll
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_csll
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_csll
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_csll
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_csll
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_csll
+msgid "CSLL"
+msgstr "CSLL"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_csll
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_csll
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_csll
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_csll
+msgid "CSLL Entrada"
+msgstr "CSLL Entrada"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_csll_deductible
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_csll_deductible
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_csll_deductible
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_csll_deductible
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_csll_deductible
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_csll_deductible
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_csll_deductible
+msgid "CSLL Entrada Dedutível"
+msgstr "CSLL Entrada Dedutível"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_csll
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_csll
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_csll
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_csll
+msgid "CSLL Saída"
+msgstr "CSLL Saída"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_csll_deductible
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_csll_deductible
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_csll_deductible
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_csll_deductible
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_csll_deductible
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_csll_deductible
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_csll_deductible
+msgid "CSLL Saída Dedutível"
+msgstr "CSLL Saída Dedutível"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.tax_tag_csll_wh
+#: model:account.tax.group,name:l10n_br_coa.1_tax_group_csll_wh
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_csll_wh
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_csll_wh
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_csll_wh
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_csll_wh
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_csll_wh
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_csll_wh
+msgid "CSLL WH"
+msgstr "CSLL RET"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_csll_wh
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_csll_wh
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_csll_wh
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_csll_wh
+msgid "CSLL WH Entrada"
+msgstr "CSLL RET Entrada"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_csll_wh
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_csll_wh
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_csll_wh
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_csll_wh
+msgid "CSLL WH Saída"
+msgstr "CSLL RET Saída"
+
+#. module: l10n_br_coa
+#: model:ir.model.fields,help:l10n_br_coa.field_account_account__l10n_br_sped_referential_code
+msgid ""
+"Codigo da conta no plano de contas referencial da Receita Federal em que "
+"esta conta desagua. E o mesmo de-para nas duas escrituracoes: alimenta o "
+"registro I051 da ECD e os registros J051, K156, K356, P100 e P150 da ECF. "
+"Quem tem o plano referencial carregado num modulo de de-para preenche este "
+"campo por la."
+msgstr ""
+"Código da conta no plano de contas referencial da Receita Federal em que "
+"esta conta deságua. É o mesmo de-para nas duas escriturações: alimenta o "
+"registro I051 da ECD e os registros J051, K156, K356, P100 e P150 da ECF. "
+"Quem tem o plano referencial carregado num módulo de de-para preenche este "
+"campo por lá."
+
+#. module: l10n_br_coa
+#. odoo-python
+#: code:addons/l10n_br_coa/models/template_br_oca.py:0
+msgid "Company %(company_name)s: created tax accounts: %(refs)s"
+msgstr "Empresa %(company_name)s: contas de impostos criadas: %(refs)s"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_compensation_assets
+msgid "Compensação / Ativo"
+msgstr "Compensação / Ativo"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_compensation_liability
+msgid "Compensação / Passivo"
+msgstr "Compensação / Passivo"
+
+#. module: l10n_br_coa
+#: model:ir.model.fields,field_description:l10n_br_coa.field_account_account__l10n_br_sped_referential_code
+msgid "Conta referencial da RFB"
+msgstr "Conta referencial da RFB"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_production_transfer
+msgid "Custos de Produção / (-) Transferência para Estoque"
+msgstr "Custos de Produção / (-) Transferência para Estoque"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_production_cost
+msgid "Custos de Produção / Apropriação"
+msgstr "Custos de Produção / Apropriação"
+
+#. module: l10n_br_coa
+#: model:ir.model.fields,field_description:l10n_br_coa.field_account_tax__deductible
+#: model:ir.model.fields,field_description:l10n_br_coa.field_account_tax_mixin__deductible
+msgid "Deductible Tax?"
+msgstr "Imposto dedutível?"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_cash_flow_operating
+msgid "Fluxo de Caixa / Atividades Operacionais"
+msgstr "Fluxo de Caixa / Atividades Operacionais"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_cash_flow_financing
+msgid "Fluxo de Caixa / Atividades de Financiamento"
+msgstr "Fluxo de Caixa / Atividades de Financiamento"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_cash_flow_investing
+msgid "Fluxo de Caixa / Atividades de Investimento"
+msgstr "Fluxo de Caixa / Atividades de Investimento"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_cash_and_equivalents
+msgid "Fluxo de Caixa / Caixa e Equivalentes de Caixa"
+msgstr "Fluxo de Caixa / Caixa e Equivalentes de Caixa"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_cash_flow_result_adjustment
+msgid "Fluxo de Caixa / Neutralizado por Ajuste ao Resultado"
+msgstr "Fluxo de Caixa / Neutralizado por Ajuste ao Resultado"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_cash_flow_non_cash
+msgid "Fluxo de Caixa / Não Afeta o Caixa"
+msgstr "Fluxo de Caixa / Não Afeta o Caixa"
+
+#. module: l10n_br_coa
+#: model:account.tax.group,name:l10n_br_coa.1_tax_group_ibs
+msgid "IBS"
+msgstr "IBS"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_ibs
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_ibs
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_ibs
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_ibs
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_ibs
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_ibs
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_ibs
+msgid "IBS Entrada"
+msgstr "IBS Entrada"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_ibs
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_ibs
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_ibs
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_ibs
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_ibs
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_ibs
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_ibs
+msgid "IBS Saída"
+msgstr "IBS Saída"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.tax_tag_icms
+#: model:account.tax.group,name:l10n_br_coa.1_tax_group_icms
+msgid "ICMS"
+msgstr "ICMS"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_icms
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_icms
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_icms
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_icms
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_icms
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_icms
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_icms
+msgid "ICMS Entrada"
+msgstr "ICMS Entrada"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_icms_in_deductible
+#: model:account.tax,name:l10n_br_coa.4_tax_template_icms_in_deductible
+#: model:account.tax,name:l10n_br_coa.5_tax_template_icms_in_deductible
+#: model:account.tax,name:l10n_br_coa.6_tax_template_icms_in_deductible
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_icms_in_deductible
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_icms_in_deductible
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_icms_in_deductible
+msgid "ICMS Entrada Dedutível"
+msgstr "ICMS Entrada Dedutível"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_icmsfcp
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_icmsfcp
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_icmsfcp
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_icmsfcp
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_icmsfcp
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_icmsfcp
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_icmsfcp
+msgid "ICMS Entrada FCP"
+msgstr "ICMS Entrada FCP"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_icmsfcp_st
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_icmsfcp_st
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_icmsfcp_st
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_icmsfcp_st
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_icmsfcp_st
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_icmsfcp_st
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_icmsfcp_st
+msgid "ICMS Entrada FCP ST"
+msgstr "ICMS Entrada FCP ST"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_icms_subist
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_icms_subist
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_icms_subist
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_icms_subist
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_icms_subist
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_icms_subist
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_icms_subist
+msgid "ICMS Entrada Subist"
+msgstr "ICMS Entrada Subist"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.tax_tag_icmsfcp
+#: model:account.tax.group,name:l10n_br_coa.1_tax_group_icmsfcp
+msgid "ICMS FCP"
+msgstr "ICMS FCP"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.tax_tag_icmsfcp_st
+#: model:account.tax.group,name:l10n_br_coa.1_tax_group_icmsfcp_st
+msgid "ICMS FCP ST"
+msgstr "ICMS FCP ST"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.tax_tag_icmssn
+#: model:account.tax.group,name:l10n_br_coa.1_tax_group_icmssn
+msgid "ICMS SN"
+msgstr "ICMS SN"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_icmssn
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_icmssn
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_icmssn
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_icmssn
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_icmssn
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_icmssn
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_icmssn
+msgid "ICMS SN Entrada"
+msgstr "ICMS SN Entrada"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_icmssn
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_icmssn
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_icmssn
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_icmssn
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_icmssn
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_icmssn
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_icmssn
+msgid "ICMS SN Saída"
+msgstr "ICMS SN Saída"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.tax_tag_icmsst
+#: model:account.tax.group,name:l10n_br_coa.1_tax_group_icmsst
+msgid "ICMS ST"
+msgstr "ICMS ST"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_icms
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_icms
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_icms
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_icms
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_icms
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_icms
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_icms
+msgid "ICMS Saída"
+msgstr "ICMS Saída"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_icms_out_deductible
+#: model:account.tax,name:l10n_br_coa.4_tax_template_icms_out_deductible
+#: model:account.tax,name:l10n_br_coa.5_tax_template_icms_out_deductible
+#: model:account.tax,name:l10n_br_coa.6_tax_template_icms_out_deductible
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_icms_out_deductible
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_icms_out_deductible
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_icms_out_deductible
+msgid "ICMS Saída Dedutível"
+msgstr "ICMS Saída Dedutível"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_icmsfcp
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_icmsfcp
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_icmsfcp
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_icmsfcp
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_icmsfcp
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_icmsfcp
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_icmsfcp
+msgid "ICMS Saída FCP"
+msgstr "ICMS Saída FCP"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_icmsfcp_st
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_icmsfcp_st
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_icmsfcp_st
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_icmsfcp_st
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_icmsfcp_st
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_icmsfcp_st
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_icmsfcp_st
+msgid "ICMS Saída FCP ST"
+msgstr "ICMS Saída FCP ST"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_icms_subist
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_icms_subist
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_icms_subist
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_icms_subist
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_icms_subist
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_icms_subist
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_icms_subist
+msgid "ICMS Saída Subist"
+msgstr "ICMS Saída Subist"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.tax_tag_ii
+#: model:account.tax.group,name:l10n_br_coa.1_tax_group_ii
+msgid "II"
+msgstr "II"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_ii
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_ii
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_ii
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_ii
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_ii
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_ii
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_ii
+msgid "II Entrada"
+msgstr "II Entrada"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_ii_in_deductible
+#: model:account.tax,name:l10n_br_coa.4_tax_template_ii_in_deductible
+#: model:account.tax,name:l10n_br_coa.5_tax_template_ii_in_deductible
+#: model:account.tax,name:l10n_br_coa.6_tax_template_ii_in_deductible
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_ii_in_deductible
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_ii_in_deductible
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_ii_in_deductible
+msgid "II Entrada Dedutível"
+msgstr "II Entrada Dedutível"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_ii
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_ii
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_ii
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_ii
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_ii
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_ii
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_ii
+msgid "II Saída"
+msgstr "II Saída"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_ii_out_deductible
+#: model:account.tax,name:l10n_br_coa.4_tax_template_ii_out_deductible
+#: model:account.tax,name:l10n_br_coa.5_tax_template_ii_out_deductible
+#: model:account.tax,name:l10n_br_coa.6_tax_template_ii_out_deductible
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_ii_out_deductible
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_ii_out_deductible
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_ii_out_deductible
+msgid "II Saída Dedutível"
+msgstr "II Saída Dedutível"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.tax_tag_inss
+#: model:account.tax.group,name:l10n_br_coa.1_tax_group_inss
+msgid "INSS"
+msgstr "INSS"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_inss
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_inss
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_inss
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_inss
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_inss
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_inss
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_inss
+msgid "INSS Entrada"
+msgstr "INSS Entrada"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_inss
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_inss
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_inss
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_inss
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_inss
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_inss
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_inss
+msgid "INSS Saída"
+msgstr "INSS Saída"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.tax_tag_inss_wh
+#: model:account.tax.group,name:l10n_br_coa.1_tax_group_inss_wh
+msgid "INSS WH"
+msgstr "INSS RET"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_inss_wh
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_inss_wh
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_inss_wh
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_inss_wh
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_inss_wh
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_inss_wh
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_inss_wh
+msgid "INSS WH Entrada"
+msgstr "INSS RET Entrada"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_inss_wh
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_inss_wh
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_inss_wh
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_inss_wh
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_inss_wh
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_inss_wh
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_inss_wh
+msgid "INSS WH Saída"
+msgstr "INSS RET Saída"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.tax_tag_ipi
+#: model:account.tax.group,name:l10n_br_coa.1_tax_group_ipi
+msgid "IPI"
+msgstr "IPI"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_ipi
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_ipi
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_ipi
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_ipi
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_ipi
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_ipi
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_ipi
+msgid "IPI Entrada"
+msgstr "IPI Entrada"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_ipi_deductible
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_ipi_deductible
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_ipi_deductible
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_ipi_deductible
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_ipi_deductible
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_ipi_deductible
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_ipi_deductible
+msgid "IPI Entrada Dedutível"
+msgstr "IPI Entrada Dedutível"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_ipi
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_ipi
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_ipi
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_ipi
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_ipi
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_ipi
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_ipi
+msgid "IPI Saída"
+msgstr "IPI Saída"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_ipi_deductible
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_ipi_deductible
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_ipi_deductible
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_ipi_deductible
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_ipi_deductible
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_ipi_deductible
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_ipi_deductible
+msgid "IPI Saída Dedutível"
+msgstr "IPI Saída Dedutível"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.tax_tag_ir
+#: model:account.tax.group,name:l10n_br_coa.1_tax_group_ir
+msgid "IR"
+msgstr "IR"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.tax_tag_irpj
+#: model:account.tax.group,name:l10n_br_coa.1_tax_group_irpj
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_irpj
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_irpj
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_irpj
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_irpj
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_irpj
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_irpj
+msgid "IRPJ"
+msgstr "IRPJ"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_irpj
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_irpj
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_irpj
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_irpj
+msgid "IRPJ Entrada"
+msgstr "IRPJ Entrada"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_irpj_deductible
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_irpj_deductible
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_irpj_deductible
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_irpj_deductible
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_irpj_deductible
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_irpj_deductible
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_irpj_deductible
+msgid "IRPJ Entrada Dedutível"
+msgstr "IRPJ Entrada Dedutível"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_irpj
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_irpj
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_irpj
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_irpj
+msgid "IRPJ Saída"
+msgstr "IRPJ Saída"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_irpj_deductible
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_irpj_deductible
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_irpj_deductible
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_irpj_deductible
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_irpj_deductible
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_irpj_deductible
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_irpj_deductible
+msgid "IRPJ Saída Dedutível"
+msgstr "IRPJ Saída Dedutível"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.tax_tag_irpj_wh
+#: model:account.tax.group,name:l10n_br_coa.1_tax_group_irpj_wh
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_irpj_wh
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_irpj_wh
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_irpj_wh
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_irpj_wh
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_irpj_wh
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_irpj_wh
+msgid "IRPJ WH"
+msgstr "IRPJ RET"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_irpj_wh
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_irpj_wh
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_irpj_wh
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_irpj_wh
+msgid "IRPJ WH Entrada"
+msgstr "IRPJ RET Entrada"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_irpj_wh
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_irpj_wh
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_irpj_wh
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_irpj_wh
+msgid "IRPJ WH Saída"
+msgstr "IRPJ RET Saída"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.tax_tag_issqn
+#: model:account.tax.group,name:l10n_br_coa.1_tax_group_issqn
+msgid "ISSQN"
+msgstr "ISSQN"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_issqn
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_issqn
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_issqn
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_issqn
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_issqn
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_issqn
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_issqn
+msgid "ISSQN Entrada"
+msgstr "ISSQN Entrada"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_issqn_deductible
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_issqn_deductible
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_issqn_deductible
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_issqn_deductible
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_issqn_deductible
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_issqn_deductible
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_issqn_deductible
+msgid "ISSQN Entrada Dedutível"
+msgstr "ISSQN Entrada Dedutível"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_issqn
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_issqn
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_issqn
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_issqn
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_issqn
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_issqn
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_issqn
+msgid "ISSQN Saída"
+msgstr "ISSQN Saída"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_issqn_deductible
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_issqn_deductible
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_issqn_deductible
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_issqn_deductible
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_issqn_deductible
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_issqn_deductible
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_issqn_deductible
+msgid "ISSQN Saída Dedutível"
+msgstr "ISSQN Saída Dedutível"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.tax_tag_issqn_wh
+#: model:account.tax.group,name:l10n_br_coa.1_tax_group_issqn_wh
+msgid "ISSQN WH"
+msgstr "ISSQN RET"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_issqn_wh
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_issqn_wh
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_issqn_wh
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_issqn_wh
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_issqn_wh
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_issqn_wh
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_issqn_wh
+msgid "ISSQN WH Entrada"
+msgstr "ISSQN RET Entrada"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_issqn_wh
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_issqn_wh
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_issqn_wh
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_issqn_wh
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_issqn_wh
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_issqn_wh
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_issqn_wh
+msgid "ISSQN WH Saída"
+msgstr "ISSQN RET Saída"
+
+#. module: l10n_br_coa
+#. odoo-python
+#: code:addons/l10n_br_coa/models/template_br_oca.py:0
+msgid "Liquidity Transfer"
+msgstr "Transferência de liquidez"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.tax_tag_others
+#: model:account.tax,name:l10n_br_coa.1_tax_template_others
+#: model:account.tax,name:l10n_br_coa.4_tax_template_others
+#: model:account.tax,name:l10n_br_coa.5_tax_template_others
+#: model:account.tax,name:l10n_br_coa.6_tax_template_others
+#: model:account.tax.group,name:l10n_br_coa.1_tax_group_others
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_others
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_others
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_others
+msgid "Others"
+msgstr "Outros"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.tax_tag_pis
+#: model:account.tax.group,name:l10n_br_coa.1_tax_group_pis
+msgid "PIS"
+msgstr "PIS"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_pis
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_pis
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_pis
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_pis
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_pis
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_pis
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_pis
+msgid "PIS Entrada"
+msgstr "PIS Entrada"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_pis_deductible
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_pis_deductible
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_pis_deductible
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_pis_deductible
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_pis_deductible
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_pis_deductible
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_pis_deductible
+msgid "PIS Entrada Dedutível"
+msgstr "PIS Entrada Dedutível"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.tax_tag_pisst
+#: model:account.tax.group,name:l10n_br_coa.1_tax_group_pisst
+msgid "PIS ST"
+msgstr "PIS ST"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_pisst
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_pisst
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_pisst
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_pisst
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_pisst
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_pisst
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_pisst
+msgid "PIS ST Entrada"
+msgstr "PIS ST Entrada"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_pisst
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_pisst
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_pisst
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_pisst
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_pisst
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_pisst
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_pisst
+msgid "PIS ST Saída"
+msgstr "PIS ST Saída"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_pis
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_pis
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_pis
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_pis
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_pis
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_pis
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_pis
+msgid "PIS Saída"
+msgstr "PIS Saída"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_pis_deductible
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_pis_deductible
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_pis_deductible
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_pis_deductible
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_pis_deductible
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_pis_deductible
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_pis_deductible
+msgid "PIS Saída Dedutível"
+msgstr "PIS Saída Dedutível"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.tax_tag_pis_wh
+#: model:account.tax.group,name:l10n_br_coa.1_tax_group_pis_wh
+msgid "PIS WH"
+msgstr "PIS RET"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_in_pis_wh
+#: model:account.tax,name:l10n_br_coa.4_tax_template_in_pis_wh
+#: model:account.tax,name:l10n_br_coa.5_tax_template_in_pis_wh
+#: model:account.tax,name:l10n_br_coa.6_tax_template_in_pis_wh
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_in_pis_wh
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_in_pis_wh
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_in_pis_wh
+msgid "PIS WH Entrada"
+msgstr "PIS RET Entrada"
+
+#. module: l10n_br_coa
+#: model:account.tax,name:l10n_br_coa.1_tax_template_out_pis_wh
+#: model:account.tax,name:l10n_br_coa.4_tax_template_out_pis_wh
+#: model:account.tax,name:l10n_br_coa.5_tax_template_out_pis_wh
+#: model:account.tax,name:l10n_br_coa.6_tax_template_out_pis_wh
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_out_pis_wh
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_out_pis_wh
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_out_pis_wh
+msgid "PIS WH Saída"
+msgstr "PIS RET Saída"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_current_liabilities_payable
+msgid "Passivo / Circulante / Contas a Pagar"
+msgstr "Passivo / Circulante / Contas a Pagar"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_current_liabilities_financial
+msgid "Passivo / Circulante / Empréstimos e Financiamentos"
+msgstr "Passivo / Circulante / Empréstimos e Financiamentos"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_current_liabilities_suppliers
+msgid "Passivo / Circulante / Fornecedores"
+msgstr "Passivo / Circulante / Fornecedores"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_current_liabilities_fiscal
+msgid "Passivo / Circulante / Obrigações Fiscais"
+msgstr "Passivo / Circulante / Obrigações Fiscais"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_current_liabilities_labor
+msgid "Passivo / Circulante / Obrigações Trabalhistas"
+msgstr "Passivo / Circulante / Obrigações Trabalhistas"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_current_liabilities_reserve
+msgid "Passivo / Circulante / Provisões"
+msgstr "Passivo / Circulante / Provisões"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_non_current_liabilities
+msgid "Passivo / Não Circulante / Contas a Pagar"
+msgstr "Passivo / Não Circulante / Contas a Pagar"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_non_current_liabilities_loan
+msgid "Passivo / Não Circulante / Financiamentos"
+msgstr "Passivo / Não Circulante / Financiamentos"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_equity_accumulated_losses
+msgid "Patrimônio Líquido / (-) Prejuízos Acumulados"
+msgstr "Patrimônio Líquido / (-) Prejuízos Acumulados"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_equity_valuation_adjustment
+msgid "Patrimônio Líquido / Ajustes de Avaliação Patrimonial"
+msgstr "Patrimônio Líquido / Ajustes de Avaliação Patrimonial"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_equity_capital
+msgid "Patrimônio Líquido / Capital Social"
+msgstr "Patrimônio Líquido / Capital Social"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_equity_accumulated_profits
+msgid "Patrimônio Líquido / Lucros Acumulados"
+msgstr "Patrimônio Líquido / Lucros Acumulados"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_equity_capital_reserve
+msgid "Patrimônio Líquido / Reservas de Capital"
+msgstr "Patrimônio Líquido / Reservas de Capital"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_equity_profit_reserve
+msgid "Patrimônio Líquido / Reservas de Lucros"
+msgstr "Patrimônio Líquido / Reservas de Lucros"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_expense_csll
+msgid "Resultado / (-) Contribuição Social sobre o Lucro Líquido"
+msgstr "Resultado / (-) Contribuição Social sobre o Lucro Líquido"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_direct_costs
+msgid "Resultado / (-) Custo das Vendas"
+msgstr "Resultado / (-) Custo das Vendas"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_revenue_deduction
+msgid "Resultado / (-) Deduções da Receita Bruta"
+msgstr "Resultado / (-) Deduções da Receita Bruta"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_admin_expenses
+msgid "Resultado / (-) Despesas Administrativas"
+msgstr "Resultado / (-) Despesas Administrativas"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_expenses_financial
+msgid "Resultado / (-) Despesas Financeiras"
+msgstr "Resultado / (-) Despesas Financeiras"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_sale_expenses
+msgid "Resultado / (-) Despesas com Vendas"
+msgstr "Resultado / (-) Despesas com Vendas"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_expense_irpj
+msgid "Resultado / (-) Imposto de Renda da Pessoa Jurídica"
+msgstr "Resultado / (-) Imposto de Renda da Pessoa Jurídica"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_other_general_expenses
+msgid "Resultado / (-) Outras Despesas Gerais"
+msgstr "Resultado / (-) Outras Despesas Gerais"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_result
+msgid "Resultado / Contas de Resultado (todas)"
+msgstr "Resultado / Contas de Resultado (todas)"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_other_operating_results
+msgid "Resultado / Outras Receitas e Despesas Operacionais"
+msgstr "Resultado / Outras Receitas e Despesas Operacionais"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_revenue
+msgid "Resultado / Receita Bruta de Vendas e Serviços"
+msgstr "Resultado / Receita Bruta de Vendas e Serviços"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_revenue_financial
+msgid "Resultado / Receitas Financeiras"
+msgstr "Resultado / Receitas Financeiras"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_oci_fair_value
+msgid "Resultado Abrangente / Ajuste a Valor Justo"
+msgstr "Resultado Abrangente / Ajuste a Valor Justo"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_oci_actuarial
+msgid "Resultado Abrangente / Ganhos e Perdas Atuariais"
+msgstr "Resultado Abrangente / Ganhos e Perdas Atuariais"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_oci_hedge
+msgid "Resultado Abrangente / Hedge de Fluxo de Caixa"
+msgstr "Resultado Abrangente / Hedge de Fluxo de Caixa"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_oci_translation
+msgid "Resultado Abrangente / Variação Cambial de Investimento no Exterior"
+msgstr "Resultado Abrangente / Variação Cambial de Investimento no Exterior"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.tax_tag_simples
+#: model:account.tax,name:l10n_br_coa.1_tax_template_simples
+#: model:account.tax,name:l10n_br_coa.4_tax_template_simples
+#: model:account.tax,name:l10n_br_coa.5_tax_template_simples
+#: model:account.tax,name:l10n_br_coa.6_tax_template_simples
+#: model:account.tax.group,name:l10n_br_coa.1_tax_group_simples
+#: model_terms:account.tax,description:l10n_br_coa.4_tax_template_simples
+#: model_terms:account.tax,description:l10n_br_coa.5_tax_template_simples
+#: model_terms:account.tax,description:l10n_br_coa.6_tax_template_simples
+msgid "Simples Nacional"
+msgstr "Simples Nacional"
+
+#. module: l10n_br_coa
+#: model:ir.model,name:l10n_br_coa.model_account_tax
+msgid "Tax"
+msgstr "Imposto"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_dva_taxes
+msgid "Valor Adicionado / Impostos, Taxas e Contribuições"
+msgstr "Valor Adicionado / Impostos, Taxas e Contribuições"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_dva_inputs
+msgid "Valor Adicionado / Insumos Adquiridos de Terceiros"
+msgstr "Valor Adicionado / Insumos Adquiridos de Terceiros"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_dva_personnel
+msgid "Valor Adicionado / Pessoal"
+msgstr "Valor Adicionado / Pessoal"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_dva_transfer
+msgid "Valor Adicionado / Recebido em Transferência"
+msgstr "Valor Adicionado / Recebido em Transferência"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_dva_own_capital
+msgid "Valor Adicionado / Remuneração de Capitais Próprios"
+msgstr "Valor Adicionado / Remuneração de Capitais Próprios"
+
+#. module: l10n_br_coa
+#: model:account.account.tag,name:l10n_br_coa.account_tag_dva_third_party_capital
+msgid "Valor Adicionado / Remuneração de Capitais de Terceiros"
+msgstr "Valor Adicionado / Remuneração de Capitais de Terceiros"
+
+#. module: l10n_br_coa
+#: model:ir.model.fields,field_description:l10n_br_coa.field_account_tax__withholdable
+#: model:ir.model.fields,field_description:l10n_br_coa.field_account_tax_mixin__withholdable
+msgid "Withholdable Tax?"
+msgstr "Imposto retido na fonte?"
+
+#~ msgid "Account Tax Group Account Template"
+#~ msgstr "Modelo de Grupo de Impostos"
+
+#~ msgid "Brazil"
+#~ msgstr "Brasil"
+
+#~ msgid "Chart Template"
+#~ msgstr "Template do Plano de Contas"
+
+#~ msgid "Created by"
+#~ msgstr "Criado por"
+
+#~ msgid "Created on"
+#~ msgstr "Criado em"
+
+#~ msgid "Deductible Tax Account"
+#~ msgstr "Conta de Imposto dedutível"
+
+#~ msgid "Deductible Tax Account on Credit Notes"
+#~ msgstr "Conta de Imposto Dedutível em Notas de Crédito"
+
+#~ msgid "Display Name"
+#~ msgstr "Nome Exibido"
+
+#~ msgid "ID"
+#~ msgstr "ID"
+
+#~ msgid "Last Modified on"
+#~ msgstr "Última Modificação em"
+
+#~ msgid "Last Updated by"
+#~ msgstr "Última Atualização por"
+
+#~ msgid "Last Updated on"
+#~ msgstr "Última Atualização em"
+
+#~ msgid "Outros"
+#~ msgstr "Outros"
+
+#~ msgid "Tax Account"
+#~ msgstr "Conta de Imposto"
+
+#~ msgid "Tax Account on Credit Notes"
+#~ msgstr "Conta de Imposto em Notas de Crédito"
+
+#~ msgid "Tax Group"
+#~ msgstr "Grupo de Imposto"
+
+#~ msgid "Templates for Taxes"
+#~ msgstr "Modelos para Impostos"
