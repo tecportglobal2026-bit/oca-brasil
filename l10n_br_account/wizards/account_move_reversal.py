@@ -9,10 +9,12 @@ from odoo import api, fields, models
 class AccountMoveReversal(models.TransientModel):
     _inherit = "account.move.reversal"
 
+    # Tecport: se quita precompute=True. Odoo 18 lo desactiva igual (depende de
+    # move_ids, que no es precomputado) y solo generaba un UserWarning en cada
+    # build de Odoo.sh. Volver a aplicar si se actualiza este modulo desde OCA.
     journal_id = fields.Many2one(
         compute="_compute_journal_id",
         store=True,
-        precompute=True,
     )
 
     force_fiscal_operation_id = fields.Many2one(
