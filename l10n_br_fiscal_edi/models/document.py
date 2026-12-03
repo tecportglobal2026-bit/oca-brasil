@@ -201,7 +201,9 @@ class Document(models.Model):
         readonly=True,
     )
 
-    cancel_reason = fields.Char()
+    # Distinct label: l10n_pe_edi's l10n_pe_edi_cancel_reason is also "Cancel Reason"
+    # on account.move, and the duplicate label turns every Odoo.sh build yellow.
+    cancel_reason = fields.Char(string="Motivo de cancelación fiscal (BR)")
 
     correction_reason = fields.Char()
 
