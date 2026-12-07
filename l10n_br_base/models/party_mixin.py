@@ -87,6 +87,7 @@ class PartyMixin(models.AbstractModel):
     )
 
     district = fields.Char(
+        string="Bairro",
         size=32,
     )
 
