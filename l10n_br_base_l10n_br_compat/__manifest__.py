@@ -9,10 +9,11 @@
     "author": "Akretion, Odoo Community Association (OCA)",
     "maintainers": ["rvalyi"],
     "website": "https://github.com/OCA/l10n-brazil",
-    "depends": ["l10n_br_base", "l10n_br"],
-    "version": "18.0.2.1.0",
+    "depends": ["l10n_br_base", "l10n_br", "l10n_latam_base"],
+    "version": "18.0.2.1.1",
     "data": [
         "views/res_partner_views.xml",
+        "views/res_partner_latam_views.xml",
         "views/res_company_view.xml",
         "views/res_country_views.xml",
     ],

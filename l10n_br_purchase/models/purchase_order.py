@@ -8,14 +8,41 @@ from odoo import api, fields, models
 from odoo.tools import float_is_zero
 from odoo.tools.misc import formatLang
 
+from odoo.addons.l10n_br_account.isolation import is_br_company
+
 
 class PurchaseOrder(models.Model):
     _name = "purchase.order"
     _inherit = [_name, "l10n_br_fiscal.document.mixin"]
 
+    @api.onchange("company_id")
+    def _onchange_company_id_l10n_br_isolation(self):
+        """TECPORT isolation: a non-BR order never keeps a BR operation."""
+        for order in self:
+            if order.fiscal_operation_id and not is_br_company(order.company_id):
+                order.fiscal_operation_id = False
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        orders = super().create(vals_list)
+        # TECPORT isolation: the default may have been taken from the active
+        # company; drop it when the owning company is not Brazilian.
+        foreign = orders.filtered(
+            lambda o: o.fiscal_operation_id and not is_br_company(o.company_id)
+        )
+        if foreign:
+            foreign.fiscal_operation_id = False
+        return orders
+
     @api.model
     def _default_fiscal_operation(self):
-        return self.env.company.purchase_fiscal_operation_id
+        # TECPORT isolation: Brazilian default only for a BR owning company
+        company = self.env["res.company"].browse(
+            self.env.context.get("default_company_id") or self.env.company.id
+        )
+        if not is_br_company(company):
+            return self.env["l10n_br_fiscal.operation"]
+        return company.purchase_fiscal_operation_id
 
     @api.model
     def _fiscal_operation_domain(self):

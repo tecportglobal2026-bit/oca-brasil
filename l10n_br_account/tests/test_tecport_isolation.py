@@ -168,3 +168,29 @@ class TestTecportIsolation(AccountTestInvoicingCommon):
         # Writing tax_totals on a non-BR move must reach the standard inverse
         move.write({"tax_totals": totals})
         self._assert_standard_totals(move, 100.0, 18.0, 118.0)
+
+    # FISC-005 / FISC-007 / FISC-018 --------------------------------------
+    def test_fisc_005_form_independent_of_active_company(self):
+        Move = self.env["account.move"]
+        arch_pe = Move.with_company(self.company_pe).get_view(view_type="form")["arch"]
+        arch_br = Move.with_company(self.company_br).get_view(view_type="form")["arch"]
+        self.assertEqual(arch_pe, arch_br)
+
+    def test_fisc_018_native_totals_kept(self):
+        from lxml import etree
+
+        arch = etree.fromstring(
+            self.env["account.move"]
+            .with_company(self.company_br)
+            .get_view(view_type="form")["arch"]
+        )
+        widgets = arch.xpath(
+            "//field[@name='tax_totals'][@widget='account-tax-totals-field']"
+        )
+        self.assertTrue(widgets, "native tax_totals widget must stay in the form")
+        for node in widgets:
+            self.assertNotEqual(node.get("invisible"), "1")
+        self.assertTrue(
+            arch.xpath("//field[@name='invoice_line_ids']/list/field[@name='tax_ids']"),
+            "native tax selector must stay in the invoice lines",
+        )

@@ -298,37 +298,29 @@ class AccountMove(models.Model):
         return defaults
 
     @api.model
-    def _get_view_cache_key(self, view_id=None, view_type="form", **options):
-        """Separate cached views whose fiscal line edit mode differs."""
-        key = super()._get_view_cache_key(view_id, view_type, **options)
-        is_br = self.env.company.country_id.code == "BR"
-        if view_type != "form" or not is_br:
-            return key + (is_br,)
-        return key + (
-            is_br,
-            self.env.user.has_group("l10n_br_account.group_line_fiscal_detail"),
-            bool(self.env.context.get("force_line_fiscal_detail")),
-        )
-
-    @api.model
     def _get_view(self, view_id=None, view_type="form", **options):
+        """TECPORT isolation: the form is the same for every company.
+
+        The fiscal fields are always injected, and every Brazilian element is
+        conditioned on the owning company of the displayed move
+        (``country_code``), never on the user's active company. Native
+        elements (totals widget, tax selector) are kept for non-BR moves.
+        """
         arch, view = super()._get_view(view_id, view_type, **options)
-        if self.env.company.country_id.code != "BR" or view_type != "form":
+        if view_type != "form":
             return arch, view
-        if view_type == "form" and self.env.company.country_id.code == "BR":
-            arch = self.env["l10n_br_fiscal.document.line"].inject_fiscal_fields(arch)
-
-        # The Brazilian footer already shows the document totals computed by the
-        # fiscal engine. The native widget recomputes them with its own rules and
-        # adds the price included taxes (ICMS, PIS, COFINS, IBS, CBS) on top of a
-        # subtotal that already carries them, so it must not be displayed.
-        # "attrs" was dropped in Odoo 17.0: the modifier is now a plain attribute.
-        for tax_totals_node in arch.xpath(
-            "//field[@name='tax_totals'][@widget='account-tax-totals-field']"
+        arch = self.env["l10n_br_fiscal.document.line"].inject_fiscal_fields(arch)
+        br_only = "parent.country_code != 'BR'"
+        for node in arch.xpath(
+            "//field[@name='invoice_line_ids']//group[@name='fiscal_fields']"
+            " | //field[@name='line_ids']//group[@name='fiscal_fields']"
         ):
-            tax_totals_node.set("invisible", "1")
+            current = node.get("invisible")
+            node.set(
+                "invisible", f"({current}) or ({br_only})" if current else br_only
+            )
 
-        if view_type == "form" and (
+        if (
             self.env.user.has_group("l10n_br_account.group_line_fiscal_detail")
             or self.env.context.get("force_line_fiscal_detail")
         ):

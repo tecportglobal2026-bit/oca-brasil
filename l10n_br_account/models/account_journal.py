@@ -3,12 +3,18 @@
 
 from odoo import models
 
+from ..isolation import is_br_company
+
 
 class AccountJournal(models.Model):
     _inherit = "account.journal"
 
     def create_document_from_attachment(self, attachment_ids=None):
-        if self.env.company.country_id.code != "BR" or len(attachment_ids) < 1:
+        # TECPORT isolation: the journal's company decides, not the active one
+        if (
+            not is_br_company(self[:1].company_id or self.env.company)
+            or len(attachment_ids) < 1
+        ):
             return super().create_document_from_attachment(
                 attachment_ids=attachment_ids
             )

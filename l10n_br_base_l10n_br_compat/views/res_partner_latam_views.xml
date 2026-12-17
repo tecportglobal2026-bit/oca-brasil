@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        TECPORT isolation (V6): incorporado do módulo tecport_partner_id_type.
+        l10n_br_base_l10n_br_compat (OCA) desactiva l10n_latam_base.view_partner_latam_form
+        para todas las compañías, y l10n_br_base mueve el campo vat debajo del nombre.
+        Esta vista vuelve a mostrar el Tipo de identificación + número para los
+        contactos que no son de Brasil (Perú, Chile, etc.).
+    -->
+    <record id="view_partner_form_latam_id_type" model="ir.ui.view">
+        <field name="name">res.partner.form.l10n_br.compat.latam.id.type</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="l10n_br_base.l10n_br_base_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='vat'][@invisible='show_l10n_br']" position="replace">
+                <div invisible="show_l10n_br">
+                    <label for="l10n_latam_identification_type_id" string="Identification Number"/>
+                </div>
+                <div invisible="show_l10n_br">
+                    <field name="l10n_latam_identification_type_id"
+                           options="{'no_open': True, 'no_create': True}"
+                           placeholder="Type"
+                           class="oe_inline"
+                           domain="country_id and ['|', ('country_id', '=', False), ('country_id', '=', country_id)] or []"
+                           required="not show_l10n_br"
+                           readonly="parent_id"/>
+                    <span class="oe_read_only"> - </span>
+                    <field name="vat" placeholder="Number" class="oe_inline" readonly="parent_id"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
