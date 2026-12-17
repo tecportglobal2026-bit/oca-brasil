@@ -4,6 +4,8 @@
 
 from odoo import api, fields, models
 
+from odoo.addons.l10n_br_account.isolation import is_br_record
+
 
 class PurchaseOrderLine(models.Model):
     _name = "purchase.order.line"
@@ -189,6 +191,7 @@ class PurchaseOrderLine(models.Model):
         # of the order, for ever. Orders without fiscal operation have nothing
         # to adjust: their total is the standard one.
         order = self.order_id
-        if not order.fiscal_operation_id:
+        # TECPORT isolation: non-BR orders keep the standard total
+        if not order.fiscal_operation_id or not is_br_record(order):
             return None
         return sum(order.order_line.mapped("fiscal_amount_total"))

@@ -5,6 +5,8 @@ from odoo import api, fields, models
 
 from odoo.addons.l10n_br_fiscal.constants.fiscal import FINAL_CUSTOMER_NO
 
+from ..isolation import is_br_record
+
 
 class AccountTax(models.Model):
     _inherit = "account.tax"
@@ -205,6 +207,8 @@ class AccountTax(models.Model):
             record
             and hasattr(record, "fiscal_operation_id")
             and record.fiscal_operation_id
+            # TECPORT isolation: only documents owned by a BR company
+            and is_br_record(record)
         ):
             # Use Brazilian tax computation
             self._add_br_tax_details_in_base_line(base_line, company, rounding_method)
@@ -341,7 +345,12 @@ class AccountTax(models.Model):
 
         for base_line in base_lines:
             record = base_line.get("record")
-            if record is not None and hasattr(record, "fiscal_operation_line_id"):
+            if (
+                record is not None
+                and hasattr(record, "fiscal_operation_line_id")
+                # TECPORT isolation: never adjust non-BR tax summaries
+                and is_br_record(record)
+            ):
                 amount_total = record._get_total_for_tax_totals()
                 if amount_total is None:
                     # nothing to adjust: the standard total stands

@@ -10,6 +10,8 @@ from odoo.tools import frozendict
 
 from odoo.addons.l10n_br_fiscal.constants.fiscal import FISCAL_TAX_ID_FIELDS
 
+from ..isolation import is_br_record
+
 
 class AccountMoveLine(models.Model):
     _name = "account.move.line"
@@ -403,11 +405,23 @@ class AccountMoveLine(models.Model):
         Overriden to pass all the Brazilian parameters we need
         to the account.tax#compute_all method.
         """
-        if not self.move_id.fiscal_operation_id:
-            result = super()._compute_totals()
-            return result
+        # TECPORT isolation: decide per line, never for the whole batch.
+        # Only lines of a Brazilian company's move with a fiscal operation use
+        # the Brazilian engine; every other line keeps the original chain.
+        br_lines = self.filtered(
+            lambda line: line.move_id.fiscal_operation_id and is_br_record(line)
+        )
+        other_lines = self - br_lines
+        if other_lines:
+            super(AccountMoveLine, other_lines)._compute_totals()
+        if not br_lines:
+            return None
+        # display_type != "product" lines are handled by the standard method
+        non_product = br_lines.filtered(lambda line: line.display_type != "product")
+        if non_product:
+            super(AccountMoveLine, non_product)._compute_totals()
 
-        for line in self:
+        for line in br_lines:
             if line.display_type != "product":
                 continue  # handled in super method
 
@@ -728,8 +742,9 @@ class AccountMoveLine(models.Model):
         """
         self.ensure_one()
 
-        # If no fiscal operation is defined, fallback to the default implementation.
-        if not self.fiscal_operation_id:
+        # If not a Brazilian document with a fiscal operation, keep the
+        # original chain (TECPORT isolation).
+        if not self.fiscal_operation_id or not is_br_record(self):
             return super()._get_computed_taxes()
 
         # Determine the user type based on the document type.
@@ -754,4 +769,9 @@ class AccountMoveLine(models.Model):
 
     @api.model
     def _get_total_for_tax_totals(self):
-        return self.move_id.amount_total
+        # TECPORT isolation: None means "nothing to adjust, the standard total
+        # stands". Only Brazilian moves with a fiscal operation are adjusted.
+        move = self.move_id[:1]
+        if not move or not move.fiscal_operation_id or not is_br_record(move):
+            return None
+        return move.amount_total

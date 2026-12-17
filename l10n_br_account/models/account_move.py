@@ -20,6 +20,7 @@ from odoo.addons.l10n_br_fiscal.constants.fiscal import (
     SITUACAO_EDOC_DENEGADA,
 )
 
+from ..isolation import is_br_company, is_br_record, split_br
 from .constants import (
     MOVE_TO_OPERATION,
 )
@@ -119,7 +120,7 @@ class AccountMove(models.Model):
             # Prevent Odoo's tax_totals widget from obliterating the fiscal
             # tax values: it adds every tax on top of the base, while ICMS, II,
             # PIS and COFINS are already inside the price of a fiscal document.
-            if "tax_totals" in vals and (
+            if "tax_totals" in vals and self._l10n_br_vals_company_is_br(vals) and (
                 vals.get("fiscal_operation_id")
                 or vals.get("imported_document")
                 or self.env.context.get("force_fiscal_amount_recompute")
@@ -130,23 +131,55 @@ class AccountMove(models.Model):
     def write(self, vals):
         self._sync_proxy_fields_vals(vals)
         # Pop tax_totals to prevent Odoo from overriding our tax lines on save
-        if "tax_totals" in vals and (
-            any(self.mapped("fiscal_operation_id"))
-            or any(self.mapped("imported_document"))
-            or self.env.context.get("force_fiscal_amount_recompute")
+        # TECPORT isolation: tax_totals is only dropped for Brazilian moves.
+        # Non-BR moves always receive the user's tax_totals unchanged.
+        br_moves, other_moves = split_br(self)
+        if (
+            br_moves
+            and "tax_totals" in vals
+            and (
+                any(br_moves.mapped("fiscal_operation_id"))
+                or any(br_moves.mapped("imported_document"))
+                or self.env.context.get("force_fiscal_amount_recompute")
+            )
         ):
-            vals.pop("tax_totals")
-
-        res = super().write(vals)
-        if "partner_id" in vals:
-            self._onchange_ind_final()
+            br_vals = dict(vals)
+            br_vals.pop("tax_totals")
+            res = super(AccountMove, br_moves).write(br_vals)
+            if other_moves:
+                res = super(AccountMove, other_moves).write(vals) and res
+        else:
+            res = super().write(vals)
+        if "partner_id" in vals and br_moves:
+            br_moves._onchange_ind_final()
         return res
+
+    @api.model
+    def _l10n_br_vals_company_is_br(self, vals):
+        """Owning company of a move being created (TECPORT isolation)."""
+        company = self.env["res.company"]
+        if vals.get("company_id"):
+            company = company.browse(vals["company_id"])
+        elif vals.get("journal_id"):
+            company = self.env["account.journal"].browse(vals["journal_id"]).company_id
+        elif self.env.context.get("default_company_id"):
+            company = company.browse(self.env.context["default_company_id"])
+        else:
+            company = self.env.company
+        return is_br_company(company)
 
     def _inverse_tax_totals(self):
         # Never let the tax_totals widget override the tax values of a fiscal
         # document: the widget's total is the base plus every tax, so applying
         # it rebuilds the payment term line from a total that no longer matches
         # the fiscal one and the entry stops balancing.
+        br_moves, other_moves = split_br(self)
+        if other_moves:
+            # TECPORT isolation: non-BR moves always run the standard inverse
+            super(AccountMove, other_moves)._inverse_tax_totals()
+        self = br_moves  # noqa: PLW0642 - continue with BR moves only
+        if not self:
+            return None
         if self.env.context.get("force_fiscal_amount_recompute"):
             # Import flow: the move is still being assembled and
             # imported_document may not be written yet, so skip the
@@ -245,6 +278,16 @@ class AccountMove(models.Model):
     @api.model
     def default_get(self, fields_list):
         defaults = super().default_get(fields_list)
+        # TECPORT isolation: Brazilian defaults only for BR companies
+        company = self.env["res.company"].browse(
+            defaults.get("company_id")
+            or self.env.context.get("default_company_id")
+            or self.env.company.id
+        )
+        if defaults.get("journal_id"):
+            company = self.env["account.journal"].browse(defaults["journal_id"]).company_id
+        if not is_br_company(company):
+            return defaults
         move_type = self.env.context.get("default_move_type", "out_invoice")
         if move_type and move_type != "entry":
             defaults["fiscal_operation_type"] = MOVE_TO_OPERATION[move_type]
@@ -320,7 +363,9 @@ class AccountMove(models.Model):
     )
     def _compute_amount(self):
         result = super()._compute_amount()
-        for move in self.filtered(lambda m: m.fiscal_operation_id):
+        for move in self.filtered(
+            lambda m: m.fiscal_operation_id and is_br_record(m)
+        ):
             sign = -move.direction_sign
             is_finance = lambda line: (  # noqa: E731
                 line.display_type == "product"
@@ -578,7 +623,9 @@ class AccountMove(models.Model):
 
     def _sync_fiscal_product_amounts(self, container):
         moves = container["records"].filtered(
-            lambda move: move.fiscal_operation_id and move.is_invoice(True)
+            lambda move: move.fiscal_operation_id
+            and move.is_invoice(True)
+            and is_br_record(move)
         )
         lines = moves.line_ids.filtered(lambda line: line.display_type == "product")
         amount_currency_field = lines._fields["amount_currency"]
