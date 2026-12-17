@@ -1,0 +1,50 @@
+# OCA Brasil – Isolamento multiempresa TECPORT
+
+**Branch:** `isolamento-multiempresa` (base: `main` @ `b46de79`)
+**Commits:** `65aa45c` (motor tributário) · `0c7fcf9` (telas e valores padrão)
+**Status:** versão de DESENVOLVIMENTO. **Não instalar no TEST compartilhado** (diretriz item 10).
+
+## O que mudou
+
+| Achado | Arquivo | Correção |
+|---|---|---|
+| Critério único | `l10n_br_account/isolation.py` (novo) | `is_br_company` / `is_br_record` / `split_br`: decide pelo país fiscal da **empresa dona do documento** |
+| T1 | `account_move_line.py` `_compute_totals` | Decide linha a linha; lotes mistos não contaminam linhas não BR |
+| T2 | `account_move_line.py`, `sale_order_line.py`, `purchase_order_line.py` `_get_total_for_tax_totals`; `account_tax.py` `_get_tax_totals_summary` | Resumo de impostos nunca ajustado fora do Brasil |
+| T3–T7 | `account_move.py`, `account_move_line.py`, `account_tax.py` | `_compute_amount`, `_get_computed_taxes`, `_add_tax_details_in_base_line`, `_sync_fiscal_product_amounts`, `create`/`write`/`_inverse_tax_totals` restritos a documentos BR |
+| D1 | `account_move.py` `default_get` | Valores padrão BR só para empresa BR |
+| D2 | `sale_order.py`, `purchase_order.py` | Operação fiscal padrão só para empresa BR; limpa ao trocar de empresa e na criação |
+| D3 / journal | `account_journal.py` | Importação de XML decide pela empresa do diário |
+| V1–V4 | `views/account_move_view.xml`, `account_move.py` `_get_view` | Sem `replace`: bloco de totais nativo, `tax_ids` nativo e widget `tax_totals` mantidos para não BR; elementos BR condicionados a `country_code == 'BR'`; contexto das linhas com as chaves nativas (`default_display_type`, `quick_encoding_vals`, `kanban_view_ref`); formulário igual para qualquer empresa ativa |
+| V6 | `l10n_br_base_l10n_br_compat/views/res_partner_latam_views.xml` | Tipo de identificação LATAM (RUC/RUT/DNI) incorporado ao OCA. **O módulo `tecport_partner_id_type` não deve ser instalado** com esta versão |
+
+Versões: `l10n_br_account` 18.0.4.2.1 · `l10n_br_sale` 18.0.2.1.4 · `l10n_br_purchase` 18.0.2.1.1 · `l10n_br_base_l10n_br_compat` 18.0.2.1.1
+
+## Como testar (branch de desenvolvimento do Odoo.sh)
+
+1. Criar branch de desenvolvimento no Odoo.sh com o submódulo `oca-brasil` apontando para `isolamento-multiempresa`.
+2. Rodar os testes de isolamento:
+   `odoo-bin -d <base> -i l10n_br_account,l10n_br_sale,l10n_br_purchase --test-tags tecport_isolation --stop-after-init`
+3. Rodar a suíte OCA completa (regressão BR, FISC-022):
+   `odoo-bin -d <base> -i l10n_br_account,l10n_br_sale,l10n_br_purchase,l10n_br_nfe --test-tags /l10n_br_account,/l10n_br_sale,/l10n_br_purchase --stop-after-init`
+4. Enviar os logs completos.
+
+## Evidências
+
+| Verificação | Situação |
+|---|---|
+| Sintaxe Python (`py_compile`) e erros (`ruff F,E9`) nos arquivos alterados | ✅ executado |
+| XML bem formado (`xmllint`) | ✅ executado |
+| Testes `tecport_isolation` (11 testes: FISC-001, 002, 005, 009, 015 ×2, 016, 017, 018, 019, 020) | ⏳ escritos, não executados |
+| Suíte OCA existente (regressão BR) | ⏳ não executada |
+| Combinação real com IT Services, Enterprise, Mobilize e dados | ⏳ só no TEST reconstruído |
+
+## Pendências conhecidas (próxima parte)
+
+- Formulários de **pedido de venda e compra**: `_get_view` ainda usa a empresa ativa (`sale_order.py` 84–101).
+- Relatórios PDF de fatura e venda (`replace` de impostos e totais, V5).
+- Lista de faturas: colunas BR (`document_number`) sem condição por empresa.
+- `_inherits` do documento fiscal (M1), sincronização `proxy_*` (M2) e tipo de documento LATAM (M3): validar em teste real antes de mudar.
+- Campos `price_subtotal`/`price_total` repetidos com `force_save` nas linhas: validar o efeito em não BR.
+- Hook do compat (`_merge_l10n_br_cities`): apaga cidades do `l10n_br` oficial e reaponta contatos; restrito a cidades BR, mas altera dados na instalação (FISC-006).
+- `_get_br_oca_res_company` e `_load` do plano de contas (I1).
