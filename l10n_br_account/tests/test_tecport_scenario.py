@@ -37,7 +37,17 @@ class TestTecportBrazilScenario(AccountMoveBRCommon):
         )
         cls.env.user.company_ids |= cls.branch
         # Imported product for resale (TECPORT: fiscal type 00, origin 1)
-        cls.product_a.write({"fiscal_type": "00", "icms_origin": "1"})
+        # fiscal_type / icms_origin are company dependent (as in TECPORT, where
+        # they had to be filled in for the SC separately)
+        cls.product_a.with_company(cls.company).write(
+            {"fiscal_type": "00", "icms_origin": "1"}
+        )
+        cls.company.state_id = cls.env.ref("base.state_br_sp")
+        # TECPORT companies use the ICMS regulation ("Regulamento do ICMS");
+        # it carries the 4% rate for imported goods in interstate sales.
+        cls.company.icms_regulation_id = cls.env.ref(
+            "l10n_br_fiscal.tax_icms_regulation"
+        )
         cls.fiscal_icms = cls.env["l10n_br_fiscal.tax"].search(
             [("tax_group_id", "=", cls.env.ref("l10n_br_fiscal.tax_group_icms").id)],
             limit=1,

@@ -154,6 +154,18 @@ class AccountMove(models.Model):
             br_moves._onchange_ind_final()
         return res
 
+    l10n_br_is_br = fields.Boolean(
+        string="Brazilian document",
+        compute="_compute_l10n_br_is_br",
+        help="TECPORT isolation: the owning company is Brazilian. Drives the "
+        "visibility of every Brazilian element of the form.",
+    )
+
+    @api.depends("company_id.account_fiscal_country_id", "company_id.country_id")
+    def _compute_l10n_br_is_br(self):
+        for move in self:
+            move.l10n_br_is_br = is_br_company(move.company_id)
+
     @api.model
     def _l10n_br_only_default_fields(self):
         """Fields whose defaults are Brazilian-only (TECPORT isolation)."""
@@ -316,6 +328,22 @@ class AccountMove(models.Model):
         return defaults
 
     @api.model
+    def _get_view_cache_key(self, view_id=None, view_type="form", **options):
+        """Separate cached views whose fiscal line edit mode differs.
+
+        TECPORT isolation: the active company is no longer part of the key,
+        since the form no longer depends on it; only the user's fiscal detail
+        group (and the forcing context key) change the arch.
+        """
+        key = super()._get_view_cache_key(view_id, view_type, **options)
+        if view_type != "form":
+            return key
+        return key + (
+            self.env.user.has_group("l10n_br_account.group_line_fiscal_detail"),
+            bool(self.env.context.get("force_line_fiscal_detail")),
+        )
+
+    @api.model
     def _get_view(self, view_id=None, view_type="form", **options):
         """TECPORT isolation: the form is the same for every company.
 
@@ -328,7 +356,7 @@ class AccountMove(models.Model):
         if view_type != "form":
             return arch, view
         arch = self.env["l10n_br_fiscal.document.line"].inject_fiscal_fields(arch)
-        br_only = "parent.country_code != 'BR'"
+        br_only = "not parent.l10n_br_is_br"
         for node in arch.xpath(
             "//field[@name='invoice_line_ids']//group[@name='fiscal_fields']"
             " | //field[@name='line_ids']//group[@name='fiscal_fields']"

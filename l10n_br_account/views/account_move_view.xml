@@ -45,8 +45,11 @@
         <field name="inherit_id" ref="account.view_move_form"/>
         <field name="priority">200</field>
         <field name="arch" type="xml">
+            <field name="country_code" position="after">
+                <field name="l10n_br_is_br" invisible="1"/>
+            </field>
             <div name="button_box" position="inside">
-                <button name="open_fiscal_document" title="Open Fiscal Document" type="object" class="oe_stat_button" icon="fa-pencil-square-o" invisible="country_code != 'BR'">
+                <button name="open_fiscal_document" title="Open Fiscal Document" type="object" class="oe_stat_button" icon="fa-pencil-square-o" invisible="not l10n_br_is_br">
                     <span>Fiscal Details</span>
                 </button>
             </div>
@@ -54,18 +57,18 @@
                 <attribute name="invisible">document_type_id</attribute>
             </xpath>
             <field name="ref" position="after">
-                <field name="document_type_id" invisible="(move_type not in ('out_invoice', 'out_refund', 'in_invoice', 'in_refund', 'out_receipt', 'in_receipt')) or (country_code != 'BR')" readonly="state != 'draft'"/>
-                <field name="fiscal_operation_id" invisible="(not document_type_id) or (country_code != 'BR')" readonly="state != 'draft'" required="document_type_id" domain="[('state', '=', 'approved'), ('fiscal_operation_type', '=', fiscal_operation_type)]"/>
-                <field name="ind_final" invisible="(not document_type_id) or (country_code != 'BR')" readonly="state != 'draft'" required="document_type_id"/>
-                <field name="issuer" invisible="(not document_type_id) or (country_code != 'BR')" readonly="state != 'draft'"/>
-                <field name="document_serie_id" invisible="(not document_type_id or issuer == 'partner') or (country_code != 'BR')" readonly="state != 'draft'" required="issuer == 'company' and document_type_id"/>
-                <field name="document_serie" invisible="(not document_type_id or issuer == 'company') or (country_code != 'BR')" readonly="state != 'draft'" required="issuer == 'partner' and document_type_id and state == 'draft'"/>
-                <field name="document_number" force_save="1" readonly="state != 'draft'" invisible="(not document_type_id or issuer == 'company') or (country_code != 'BR')" required="issuer == 'partner' and document_type_id and state == 'draft'"/>
-                <field name="document_key" invisible="(not document_electronic) or (country_code != 'BR')" readonly="issuer == 'company' or state != 'draft'"/>
+                <field name="document_type_id" invisible="(move_type not in ('out_invoice', 'out_refund', 'in_invoice', 'in_refund', 'out_receipt', 'in_receipt')) or (not l10n_br_is_br)" readonly="state != 'draft'"/>
+                <field name="fiscal_operation_id" invisible="(not document_type_id) or (not l10n_br_is_br)" readonly="state != 'draft'" required="document_type_id" domain="[('state', '=', 'approved'), ('fiscal_operation_type', '=', fiscal_operation_type)]"/>
+                <field name="ind_final" invisible="(not document_type_id) or (not l10n_br_is_br)" readonly="state != 'draft'" required="document_type_id"/>
+                <field name="issuer" invisible="(not document_type_id) or (not l10n_br_is_br)" readonly="state != 'draft'"/>
+                <field name="document_serie_id" invisible="(not document_type_id or issuer == 'partner') or (not l10n_br_is_br)" readonly="state != 'draft'" required="issuer == 'company' and document_type_id"/>
+                <field name="document_serie" invisible="(not document_type_id or issuer == 'company') or (not l10n_br_is_br)" readonly="state != 'draft'" required="issuer == 'partner' and document_type_id and state == 'draft'"/>
+                <field name="document_number" force_save="1" readonly="state != 'draft'" invisible="(not document_type_id or issuer == 'company') or (not l10n_br_is_br)" required="issuer == 'partner' and document_type_id and state == 'draft'"/>
+                <field name="document_key" invisible="(not document_electronic) or (not l10n_br_is_br)" readonly="issuer == 'company' or state != 'draft'"/>
             </field>
             <field name="amount_residual" position="after">
-                <field string="(-) Discount" name="amount_discount_value" invisible="country_code != 'BR'"/>
-                <field string="(-) Tax Withholding" name="amount_tax_withholding" invisible="country_code != 'BR'"/>
+                <field string="(-) Discount" name="amount_discount_value" invisible="not l10n_br_is_br"/>
+                <field string="(-) Tax Withholding" name="amount_tax_withholding" invisible="not l10n_br_is_br"/>
             </field>
             <!-- invoice_line_ids list (Invoice Lines) -->
             <field name="invoice_line_ids" position="attributes">
@@ -113,20 +116,20 @@
                 <field name="tax_icms_or_issqn" column_invisible="True"/>
                 <field name="price_subtotal" force_save="1" column_invisible="True"/>
                 <field name="price_total" force_save="1" column_invisible="True"/>
-                <field name="ind_final" column_invisible="parent.country_code != 'BR'"/>
-                <field name="account_id" optional="hide" column_invisible="parent.country_code != 'BR'"/>
+                <field name="ind_final" column_invisible="not parent.l10n_br_is_br"/>
+                <field name="account_id" optional="hide" column_invisible="not parent.l10n_br_is_br"/>
                 <field name="fiscal_document_line_id" column_invisible="True"/>
                 <field name="document_id" column_invisible="True"/>
                 <field name="document_type_id" column_invisible="True"/>
-                <field name="uot_id" force_save="1" column_invisible="parent.country_code != 'BR'"/>
-                <field name="fiscal_price" column_invisible="(not parent.document_type_id) or (parent.country_code != 'BR')"/>
-                <field name="fiscal_operation_id" optional="hide" domain="[('state', '=', 'approved'), ('fiscal_operation_type', '=', fiscal_operation_type)]" column_invisible="parent.country_code != 'BR'"/>
-                <field name="cfop_id" optional="hide" column_invisible="parent.country_code != 'BR'"/>
-                <field name="tax_classification_id" optional="hide" column_invisible="parent.country_code != 'BR'"/>
-                <field name="city_taxation_code_id" optional="hide" column_invisible="parent.country_code != 'BR'"/>
-                <field name="national_taxation_code_id" optional="hide" column_invisible="parent.country_code != 'BR'"/>
-                <field name="fiscal_operation_line_id" column_invisible="(not parent.fiscal_operation_id) or (parent.country_code != 'BR')"/>
-                <field name="fiscal_tax_ids" widget="many2many_tags" options="{'no_create': True}" column_invisible="parent.country_code != 'BR'"/>
+                <field name="uot_id" force_save="1" column_invisible="not parent.l10n_br_is_br"/>
+                <field name="fiscal_price" column_invisible="(not parent.document_type_id) or (not parent.l10n_br_is_br)"/>
+                <field name="fiscal_operation_id" optional="hide" domain="[('state', '=', 'approved'), ('fiscal_operation_type', '=', fiscal_operation_type)]" column_invisible="not parent.l10n_br_is_br"/>
+                <field name="cfop_id" optional="hide" column_invisible="not parent.l10n_br_is_br"/>
+                <field name="tax_classification_id" optional="hide" column_invisible="not parent.l10n_br_is_br"/>
+                <field name="city_taxation_code_id" optional="hide" column_invisible="not parent.l10n_br_is_br"/>
+                <field name="national_taxation_code_id" optional="hide" column_invisible="not parent.l10n_br_is_br"/>
+                <field name="fiscal_operation_line_id" column_invisible="(not parent.fiscal_operation_id) or (not parent.l10n_br_is_br)"/>
+                <field name="fiscal_tax_ids" widget="many2many_tags" options="{'no_create': True}" column_invisible="not parent.l10n_br_is_br"/>
             </xpath>
             <!-- line_ids list (Journal Items) -->
             <!-- repeating fiscal fields in line_ids IS REQUIRED to persist values -->
@@ -186,11 +189,11 @@
                 <field name="proxy_price_unit" force_save="1" column_invisible="True"/>
                 <field name="price_subtotal" force_save="1" column_invisible="True"/>
                 <field name="price_total" force_save="1" column_invisible="True"/>
-                <field name="product_id" optional="hide" column_invisible="parent.country_code != 'BR'"/>
-                <field name="fiscal_tax_ids" widget="many2many_tags" options="{'no_create': True}" column_invisible="parent.country_code != 'BR'"/>
-                <field name="fiscal_quantity" column_invisible="(not parent.document_type_id) or (parent.country_code != 'BR')"/>
-                <field name="uot_id" force_save="1" column_invisible="parent.country_code != 'BR'"/>
-                <field name="fiscal_price" column_invisible="(not parent.document_type_id) or (parent.country_code != 'BR')"/>
+                <field name="product_id" optional="hide" column_invisible="not parent.l10n_br_is_br"/>
+                <field name="fiscal_tax_ids" widget="many2many_tags" options="{'no_create': True}" column_invisible="not parent.l10n_br_is_br"/>
+                <field name="fiscal_quantity" column_invisible="(not parent.document_type_id) or (not parent.l10n_br_is_br)"/>
+                <field name="uot_id" force_save="1" column_invisible="not parent.l10n_br_is_br"/>
+                <field name="fiscal_price" column_invisible="(not parent.document_type_id) or (not parent.l10n_br_is_br)"/>
                 <field name="discount_value" column_invisible="True"/>
                 <!-- TODO adapt these placeholders for list view for fiscal_form_view -->
                 <control name="fiscal_taxes_fields" string="Taxes" invisible="1"/>
@@ -198,15 +201,15 @@
             </xpath>
             <!-- invoice_line_ids form -->
             <xpath expr="//field[@name='invoice_line_ids']/form/sheet/group/field[@name='tax_ids']" position="attributes">
-                <attribute name="invisible">parent.country_code == 'BR'</attribute>
+                <attribute name="invisible">parent.l10n_br_is_br</attribute>
             </xpath>
             <xpath expr="//field[@name='invoice_line_ids']/form/sheet/group/field[@name='price_unit']" position="after">
-                <label for="fiscal_quantity" string="Fiscal Quantity" invisible="parent.country_code != 'BR'"/>
-                <div invisible="parent.country_code != 'BR'">
+                <label for="fiscal_quantity" string="Fiscal Quantity" invisible="not parent.l10n_br_is_br"/>
+                <div invisible="not parent.l10n_br_is_br">
                     <field name="fiscal_quantity" class="oe_inline" context="{'partner_id':parent.partner_id, 'quantity':fiscal_quantity, 'uom_qty_change':True, 'company_id': parent.company_id}"/>
                     <field name="uot_id" force_save="1" groups="uom.group_uom" class="oe_inline oe_no_button" required="not display_type and document_type_id"/>
                 </div>
-                <field name="fiscal_price" invisible="(not document_type_id) or (parent.country_code != 'BR')"/>
+                <field name="fiscal_price" invisible="(not document_type_id) or (not parent.l10n_br_is_br)"/>
                 <field name="proxy_product_id" invisible="1"/>
                 <field name="proxy_company_id" invisible="1"/>
                 <field name="proxy_partner_id" invisible="1"/>
@@ -232,7 +235,7 @@
                 <field name="cfop_destination" force_save="1" invisible="1"/>
                 <field name="price_subtotal" force_save="1" invisible="1"/>
                 <field name="price_total" force_save="1" invisible="1"/>
-                <field name="ind_final" force_save="1" invisible="parent.country_code != 'BR'"/>
+                <field name="ind_final" force_save="1" invisible="not parent.l10n_br_is_br"/>
             </xpath>
             <!-- The next fields are defined in a superficial way in the inherited
                 form that is considered specific for mobile edition by Odoo but not
@@ -246,27 +249,27 @@
                 <attribute name="invisible">1</attribute>
             </xpath>
             <xpath expr="//field[@name='invoice_line_ids']/form/sheet/group/field[@name='price_unit']" position="after">
-                <field name="discount_value" invisible="parent.country_code != 'BR'"/>
+                <field name="discount_value" invisible="not parent.l10n_br_is_br"/>
             </xpath>
             <xpath expr="//field[@name='invoice_line_ids']/form/sheet/group/field[@name='tax_ids']" position="after">
-                <field name="fiscal_operation_id" invisible="(not document_type_id) or (parent.country_code != 'BR')" required="document_type_id" domain="[('state', '=', 'approved'), ('fiscal_operation_type', '=', fiscal_operation_type)]"/>
-                <field name="fiscal_operation_line_id" invisible="(not document_type_id) or (parent.country_code != 'BR')" required="document_type_id"/>
-                <field name="ncm_id" invisible="(not document_type_id or tax_icms_or_issqn == 'issqn') or (parent.country_code != 'BR')" required="document_type_id and tax_icms_or_issqn == 'icms'"/>
-                <field name="cfop_id" invisible="(not document_type_id or tax_icms_or_issqn == 'issqn') or (parent.country_code != 'BR')" required="document_type_id and tax_icms_or_issqn == 'icms'"/>
-                <field name="fiscal_genre_id" invisible="(not document_type_id or tax_icms_or_issqn == 'issqn') or (parent.country_code != 'BR')"/>
-                <field name="nbm_id" invisible="(not document_type_id or tax_icms_or_issqn == 'issqn') or (parent.country_code != 'BR')"/>
-                <field name="cest_id" invisible="(not document_type_id or tax_icms_or_issqn == 'issqn') or (parent.country_code != 'BR')"/>
-                <field name="city_taxation_code_id" invisible="(not document_type_id or tax_icms_or_issqn == 'icms') or (parent.country_code != 'BR')"/>
-                <field name="national_taxation_code_id" invisible="(not document_type_id or tax_icms_or_issqn == 'icms') or (parent.country_code != 'BR')"/>
-                <field name="service_type_id" invisible="(not document_type_id or tax_icms_or_issqn == 'icms') or (parent.country_code != 'BR')"/>
-                <field name="cnae_id" invisible="(not document_type_id or tax_icms_or_issqn == 'icms') or (parent.country_code != 'BR')"/>
-                <field name="nbs_id" invisible="(not document_type_id or tax_icms_or_issqn == 'icms') or (parent.country_code != 'BR')"/>
-                <field name="operation_indicator_id" invisible="(not document_type_id or tax_icms_or_issqn == 'icms') or (parent.country_code != 'BR')"/>
+                <field name="fiscal_operation_id" invisible="(not document_type_id) or (not parent.l10n_br_is_br)" required="document_type_id" domain="[('state', '=', 'approved'), ('fiscal_operation_type', '=', fiscal_operation_type)]"/>
+                <field name="fiscal_operation_line_id" invisible="(not document_type_id) or (not parent.l10n_br_is_br)" required="document_type_id"/>
+                <field name="ncm_id" invisible="(not document_type_id or tax_icms_or_issqn == 'issqn') or (not parent.l10n_br_is_br)" required="document_type_id and tax_icms_or_issqn == 'icms'"/>
+                <field name="cfop_id" invisible="(not document_type_id or tax_icms_or_issqn == 'issqn') or (not parent.l10n_br_is_br)" required="document_type_id and tax_icms_or_issqn == 'icms'"/>
+                <field name="fiscal_genre_id" invisible="(not document_type_id or tax_icms_or_issqn == 'issqn') or (not parent.l10n_br_is_br)"/>
+                <field name="nbm_id" invisible="(not document_type_id or tax_icms_or_issqn == 'issqn') or (not parent.l10n_br_is_br)"/>
+                <field name="cest_id" invisible="(not document_type_id or tax_icms_or_issqn == 'issqn') or (not parent.l10n_br_is_br)"/>
+                <field name="city_taxation_code_id" invisible="(not document_type_id or tax_icms_or_issqn == 'icms') or (not parent.l10n_br_is_br)"/>
+                <field name="national_taxation_code_id" invisible="(not document_type_id or tax_icms_or_issqn == 'icms') or (not parent.l10n_br_is_br)"/>
+                <field name="service_type_id" invisible="(not document_type_id or tax_icms_or_issqn == 'icms') or (not parent.l10n_br_is_br)"/>
+                <field name="cnae_id" invisible="(not document_type_id or tax_icms_or_issqn == 'icms') or (not parent.l10n_br_is_br)"/>
+                <field name="nbs_id" invisible="(not document_type_id or tax_icms_or_issqn == 'icms') or (not parent.l10n_br_is_br)"/>
+                <field name="operation_indicator_id" invisible="(not document_type_id or tax_icms_or_issqn == 'icms') or (not parent.l10n_br_is_br)"/>
             </xpath>
             <!-- Fiscal fields for invoice lines (inline form) -->
             <xpath expr="//field[@name='invoice_line_ids']/form/sheet/group[2]" position="after">
                 <group name="fiscal_fields" invisible="1"/>
-                <notebook invisible="(not document_type_id) or (parent.country_code != 'BR')">
+                <notebook invisible="(not document_type_id) or (not parent.l10n_br_is_br)">
                     <page name="fiscal_taxes" string="Taxes"/>
                     <page name="amounts" string="Amounts">
                         <group>
@@ -302,11 +305,11 @@
                 </notebook>
             </xpath>
             <field name="fiscal_position_id" position="after">
-                <field name="fiscal_document_id" placeholder="Fiscal Document to import..." domain="[('partner_id', '=', partner_id), ('company_id', '=', company_id)]" readonly="0" invisible="(state != 'draft') or (country_code != 'BR')"/>
-                <button name="button_import_fiscal_document" type="object" class="oe_highlight" invisible="(not fiscal_document_id or state != 'draft') or (country_code != 'BR')" string="Import Fiscal Document"/>
+                <field name="fiscal_document_id" placeholder="Fiscal Document to import..." domain="[('partner_id', '=', partner_id), ('company_id', '=', company_id)]" readonly="0" invisible="(state != 'draft') or (not l10n_br_is_br)"/>
+                <button name="button_import_fiscal_document" type="object" class="oe_highlight" invisible="(not fiscal_document_id or state != 'draft') or (not l10n_br_is_br)" string="Import Fiscal Document"/>
             </field>
-            <xpath expr="//page[@id='invoice_tab']//group[hasclass('oe_subtotal_footer')]" position="attributes"><attribute name="invisible" add="country_code == 'BR'" separator=" or "/></xpath><xpath expr="//page[@id='invoice_tab']//group[hasclass('oe_subtotal_footer')]" position="after">
-                <group class="oe_subtotal_footer oe_right" invisible="(move_type not in ('out_invoice', 'out_refund', 'in_invoice', 'in_refund', 'out_receipt', 'in_receipt') or payment_state == 'invoicing_legacy') or country_code != 'BR'">
+            <xpath expr="//page[@id='invoice_tab']//group[hasclass('oe_subtotal_footer')]" position="attributes"><attribute name="invisible" add="l10n_br_is_br" separator=" or "/></xpath><xpath expr="//page[@id='invoice_tab']//group[hasclass('oe_subtotal_footer')]" position="after">
+                <group class="oe_subtotal_footer oe_right" invisible="(move_type not in ('out_invoice', 'out_refund', 'in_invoice', 'in_refund', 'out_receipt', 'in_receipt') or payment_state == 'invoicing_legacy') or not l10n_br_is_br">
                     <field name="amount_price_gross" invisible="not document_type_id"/>
                     <field name="amount_discount_value"/>
                     <field name="amount_untaxed"/>
@@ -320,7 +323,7 @@
                     <field name="amount_residual" class="oe_subtotal_footer_separator" invisible="state == 'draft'"/>
                 </group>
             </xpath>
-        <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='tax_ids']" position="attributes"><attribute name="column_invisible">parent.country_code == 'BR' and parent.fiscal_operation_id</attribute></xpath><xpath expr="//field[@name='line_ids']/list/field[@name='tax_ids']" position="attributes"><attribute name="column_invisible">parent.country_code == 'BR' and parent.fiscal_operation_id</attribute></xpath></field>
+        <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='tax_ids']" position="attributes"><attribute name="column_invisible">parent.l10n_br_is_br and parent.fiscal_operation_id</attribute></xpath><xpath expr="//field[@name='line_ids']/list/field[@name='tax_ids']" position="attributes"><attribute name="column_invisible">parent.l10n_br_is_br and parent.fiscal_operation_id</attribute></xpath></field>
     </record>
 
     <record id="account_move_fiscal_search" model="ir.ui.view">

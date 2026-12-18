@@ -18,6 +18,10 @@ class AccountMoveBRCommon(AccountTestInvoicingCommon):
     """
 
     chart_template = "generic_coa"
+    # TECPORT: the test company must be fiscally Brazilian (country and fiscal
+    # country BR). Brazilian logic and views now depend on the owning
+    # company's fiscal country, not on the presence of Brazilian fields.
+    country_code = "BR"
 
     @classmethod
     def setUpClass(cls):

@@ -16,8 +16,14 @@ def is_br_company(company):
     if not company:
         return False
     company = company[:1]
-    country = company.account_fiscal_country_id or company.country_id
-    return country.code == "BR"
+    # The fiscal country decides; the company's own country also counts so a
+    # Brazilian company whose generic chart left another fiscal country (as
+    # the OCA test companies do) is still treated as Brazilian. A Peruvian,
+    # Chilean, US or Chinese company matches neither.
+    return "BR" in (
+        company.account_fiscal_country_id.code,
+        company.country_id.code,
+    )
 
 
 def is_br_record(record):
