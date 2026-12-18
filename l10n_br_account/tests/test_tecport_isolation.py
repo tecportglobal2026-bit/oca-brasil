@@ -26,6 +26,7 @@ class TestTecportIsolation(AccountTestInvoicingCommon):
             chart_template,
             country_id=peru.id,
             account_fiscal_country_id=peru.id,
+            currency_id=cls.env.ref("base.PEN").id,
             **kwargs,
         )
 
@@ -33,6 +34,11 @@ class TestTecportIsolation(AccountTestInvoicingCommon):
     def setUpClass(cls):
         super().setUpClass()
         cls.company_pe = cls.company_data["company"]
+        # Guard: the test company must really be Peruvian, otherwise every
+        # isolation test below would silently test a Brazilian company.
+        assert cls.company_pe.account_fiscal_country_id.code == "PE", (
+            cls.company_pe.account_fiscal_country_id.code
+        )
         cls.company_br = cls.env["res.company"].create(
             {
                 "name": "TECPORT Brasil (teste isolamento)",

@@ -15,6 +15,7 @@ class TestTecportSaleIsolation(AccountTestInvoicingCommon):
             chart_template,
             country_id=peru.id,
             account_fiscal_country_id=peru.id,
+            currency_id=cls.env.ref("base.PEN").id,
             **kwargs,
         )
 
@@ -31,6 +32,7 @@ class TestTecportSaleIsolation(AccountTestInvoicingCommon):
         self.env.user.company_ids |= company_br
         order = (
             self.env["sale.order"]
+            .sudo()  # Enterprise (Avatax) reads fiscal positions on create
             .with_company(company_br)
             .create(
                 {

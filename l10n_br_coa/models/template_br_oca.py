@@ -123,10 +123,27 @@ class AccountChartTemplate(models.AbstractModel):
             },
         }
 
+    def _l10n_br_is_br_template(self, template_code, company):
+        """TECPORT isolation: Brazilian loading only for Brazilian charts.
+
+        The currency (BRL) is not a fiscal criterion: a non-Brazilian company
+        may use BRL, and a test or new company may inherit it by default.
+        """
+        if template_code == "br" or template_code in (
+            "br_oca",
+            "br_oca_generic",
+            "br_oca_simple",
+        ):
+            return True
+        try:
+            return "br_oca" in self._get_parent_template(template_code)
+        except Exception:  # unknown template code
+            return False
+
     def _load(self, template_code, company, install_demo, force_create=True):
         result = super()._load(template_code, company, install_demo, force_create)
         # Remove Company default taxes configuration
-        if company.currency_id == self.env.ref("base.BRL"):
+        if self._l10n_br_is_br_template(template_code, company):
             company.write(
                 {
                     "account_sale_tax_id": False,

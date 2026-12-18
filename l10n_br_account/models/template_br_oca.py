@@ -14,7 +14,7 @@ class AccountChartTemplate(models.AbstractModel):
 
     def _load(self, template_code, company, install_demo, force_create=True):
         result = super()._load(template_code, company, install_demo, force_create)
-        if company.currency_id == self.env.ref("base.BRL"):
+        if self._l10n_br_is_br_template(template_code, company):
             # The company being loaded may not be in the allowed companies of
             # the user (a company created from the form): the tax groups and
             # taxes are created in that company.
