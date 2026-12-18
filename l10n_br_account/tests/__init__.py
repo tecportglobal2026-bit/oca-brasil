@@ -22,3 +22,4 @@ from . import test_search_filters
 from . import test_import_declaration_wizard
 from . import test_import_declaration_file
 from . import test_tecport_isolation
+from . import test_tecport_scenario
