@@ -76,9 +76,11 @@ class AccountMoveBRCommon(AccountTestInvoicingCommon):
         # cls.fiscal_type_product_product_b = ... (removed for Odoo 18)
         # cls.fiscal_origin_product_product_b = ... (removed for Odoo 18)
 
+        # TECPORT (C3): CNPJ written as digits only; l10n_br_base stores it
+        # unformatted anyway, and a Peruvian validator rejects punctuation.
         cls.partner_a.write(
             {
-                "vat": "49.190.159/0001-05",
+                "vat": "49190159000105",
                 "is_company": "1",
                 "ind_ie_dest": "1",
                 "tax_framework": "3",
@@ -94,7 +96,7 @@ class AccountMoveBRCommon(AccountTestInvoicingCommon):
         )
         cls.partner_b.write(
             {
-                "vat": "42.591.651/0001-43",
+                "vat": "42591651000143",
                 "is_company": "0",
                 "legal_name": "partner B",
                 "country_id": cls.env.ref("base.br").id,
@@ -110,7 +112,7 @@ class AccountMoveBRCommon(AccountTestInvoicingCommon):
         cls.partner_c = cls.partner_a.copy(
             {
                 "name": "partner_c",
-                "vat": "67.405.936/0001-73",
+                "vat": "67405936000173",
                 "legal_name": "partner C",
                 "fiscal_profile_id": cls.env.ref(
                     "l10n_br_fiscal.partner_fiscal_profile_ncn"
@@ -162,7 +164,7 @@ class AccountMoveBRCommon(AccountTestInvoicingCommon):
                     "is_industry": True,
                     "cnae_main_id": cls.env.ref("l10n_br_fiscal.cnae_3101200").id,
                     "document_type_id": cls.env.ref("l10n_br_fiscal.document_55").id,
-                    "vat": "13.339.532/0001-09",
+                    "vat": "13339532000109",
                     "state_id": cls.env.ref("base.state_br_sp"),
                 }
             )
@@ -185,7 +187,7 @@ class AccountMoveBRCommon(AccountTestInvoicingCommon):
                     "is_industry": True,
                     "cnae_main_id": cls.env.ref("l10n_br_fiscal.cnae_3101200").id,
                     "document_type_id": cls.env.ref("l10n_br_fiscal.document_55").id,
-                    "vat": "14.572.457/0001-85",
+                    "vat": "14572457000185",
                     "state_id": cls.env.ref("base.state_br_sp"),
                 }
             )
@@ -196,7 +198,7 @@ class AccountMoveBRCommon(AccountTestInvoicingCommon):
                     "country_id": cls.env.ref("base.br").id,
                     "currency_id": cls.env.ref("base.BRL").id,
                     "cnae_main_id": cls.env.ref("l10n_br_fiscal.cnae_3101200").id,
-                    "vat": "14.572.457/0001-85",
+                    "vat": "14572457000185",
                     "state_id": cls.env.ref("base.state_br_sp"),
                 }
             )
