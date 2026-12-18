@@ -44,19 +44,24 @@ class FiscalTax(models.Model):
                     self.env.context.get("default_company_id")
                     or self.env.context.get("allowed_company_ids")[0]
                 )
-        account_tax_group = self.env["account.tax.group"].search(
-            [
-                ("fiscal_tax_group_id", "=", self.tax_group_id.id),
-                ("company_id", "=", company.id),
-            ],
-            limit=1,
+        # TECPORT: a branch (Odoo 17+) uses the tax groups and taxes of its
+        # parent company, so search with the native company domain
+        # ("parent_of") instead of the exact company. Otherwise every invoice
+        # of a branch (e.g. TECPORT BRASIL SC, branch of LTDA) gets no
+        # accounting tax at all and its journal entry has no tax lines.
+        TaxGroup = self.env["account.tax.group"]
+        Tax = self.env["account.tax"]
+        account_tax_groups = TaxGroup.search(
+            [("fiscal_tax_group_id", "=", self.tax_group_id.id)]
+            + TaxGroup._check_company_domain(company),
+            limit=1,  # one accounting group per fiscal group (OCA rule)
         )
-        return self.env["account.tax"].search(
+        return Tax.search(
             [
-                ("tax_group_id", "=", account_tax_group.id),
+                ("tax_group_id", "=", account_tax_groups.id),
                 ("active", "=", True),
-                ("company_id", "=", company.id),
             ]
+            + Tax._check_company_domain(company)
         )
 
     def _create_account_tax(self):
