@@ -7,17 +7,7 @@ from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
 @tagged("post_install", "-at_install", "tecport_isolation")
 class TestTecportSaleIsolation(AccountTestInvoicingCommon):
-    @classmethod
-    def setup_company_data(cls, company_name, chart_template=None, **kwargs):
-        peru = cls.env.ref("base.pe")
-        return super().setup_company_data(
-            company_name,
-            chart_template,
-            country_id=peru.id,
-            account_fiscal_country_id=peru.id,
-            currency_id=cls.env.ref("base.PEN").id,
-            **kwargs,
-        )
+    country_code = "PE"
 
     def test_fisc_015_no_br_operation_on_foreign_order(self):
         """FISC-015/019: a Peruvian order never gets a BR fiscal operation,

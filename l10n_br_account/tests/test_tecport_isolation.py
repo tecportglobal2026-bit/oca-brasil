@@ -17,18 +17,9 @@ from ..isolation import is_br_company, is_br_record, split_br
 
 @tagged("post_install", "-at_install", "tecport_isolation")
 class TestTecportIsolation(AccountTestInvoicingCommon):
-    @classmethod
-    def setup_company_data(cls, company_name, chart_template=None, **kwargs):
-        # Main test company: Peru (non Brazilian), as in TECPORT Peru.
-        peru = cls.env.ref("base.pe")
-        return super().setup_company_data(
-            company_name,
-            chart_template,
-            country_id=peru.id,
-            account_fiscal_country_id=peru.id,
-            currency_id=cls.env.ref("base.PEN").id,
-            **kwargs,
-        )
+    # Odoo 18: the main test company is created by _create_company with the
+    # class country; setup_company_data no longer exists.
+    country_code = "PE"
 
     @classmethod
     def setUpClass(cls):
