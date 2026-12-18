@@ -168,10 +168,46 @@ class TestTecportIsolation(AccountTestInvoicingCommon):
 
     # FISC-005 / FISC-007 / FISC-018 --------------------------------------
     def test_fisc_005_form_independent_of_active_company(self):
-        Move = self.env["account.move"]
-        arch_pe = Move.with_company(self.company_pe).get_view(view_type="form")["arch"]
-        arch_br = Move.with_company(self.company_br).get_view(view_type="form")["arch"]
-        self.assertEqual(arch_pe, arch_br)
+        """The Brazilian part of the form must not depend on the active company.
+
+        Other localizations may legitimately adapt the form to the active
+        company (e.g. a Peruvian column hidden outside Peru); only the fields
+        added by the Brazilian modules are compared here.
+        """
+        from lxml import etree
+
+        br_fields = set(
+            self.env["ir.model.fields"]
+            .search(
+                [
+                    ("model", "in", ["account.move", "account.move.line"]),
+                    ("modules", "ilike", "l10n_br"),
+                ]
+            )
+            .mapped("name")
+        )
+        self.assertTrue(br_fields)
+
+        def br_nodes(company):
+            arch = etree.fromstring(
+                self.env["account.move"]
+                .with_company(company)
+                .get_view(view_type="form")["arch"]
+            )
+            return [
+                (
+                    node.getparent().tag,
+                    node.get("name"),
+                    node.get("invisible"),
+                    node.get("column_invisible"),
+                    node.get("readonly"),
+                    node.get("required"),
+                )
+                for node in arch.iter("field")
+                if node.get("name") in br_fields
+            ]
+
+        self.assertEqual(br_nodes(self.company_pe), br_nodes(self.company_br))
 
     def test_fisc_018_native_totals_kept(self):
         from lxml import etree

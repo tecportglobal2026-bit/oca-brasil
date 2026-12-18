@@ -14,7 +14,13 @@ def post_init_hook(env):
         br_demo_companies.append(demo_simple)
     demo_lp = env.ref("l10n_br_base.empresa_lucro_presumido", raise_if_not_found=False)
     if demo_lp:
-        demo_lp.chart_template = "br_oca_generic"
+        # TECPORT: br_oca_generic comes from l10n_br_coa_generic, which is not
+        # part of every deployment; fall back to generic_coa when it is absent
+        # instead of breaking the installation of later modules.
+        mapping = env["account.chart.template"]._get_chart_template_mapping()
+        demo_lp.chart_template = (
+            "br_oca_generic" if "br_oca_generic" in mapping else "generic_coa"
+        )
         br_demo_companies.append(demo_lp)
 
     for company in env["res.company"].with_context(active_test=False).search([]):

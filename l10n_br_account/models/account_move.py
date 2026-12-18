@@ -155,6 +155,20 @@ class AccountMove(models.Model):
         return res
 
     @api.model
+    def _l10n_br_only_default_fields(self):
+        """Fields whose defaults are Brazilian-only (TECPORT isolation)."""
+        return [
+            "issuer",
+            "fiscal_operation_type",
+            "fiscal_operation_id",
+            "document_type_id",
+            "document_serie_id",
+            "ind_final",
+            "ind_pres",
+            "operation_name",
+        ]
+
+    @api.model
     def _l10n_br_vals_company_is_br(self, vals):
         """Owning company of a move being created (TECPORT isolation)."""
         company = self.env["res.company"]
@@ -287,6 +301,10 @@ class AccountMove(models.Model):
         if defaults.get("journal_id"):
             company = self.env["account.journal"].browse(defaults["journal_id"]).company_id
         if not is_br_company(company):
+            # Field defaults of the Brazilian fiscal document (issuer, ...)
+            # must not land on foreign moves either (FISC-015).
+            for fname in self._l10n_br_only_default_fields():
+                defaults.pop(fname, None)
             return defaults
         move_type = self.env.context.get("default_move_type", "out_invoice")
         if move_type and move_type != "entry":
