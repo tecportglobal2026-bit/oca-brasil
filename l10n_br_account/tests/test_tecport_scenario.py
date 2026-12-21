@@ -63,7 +63,27 @@ class TestTecportBrazilScenario(AccountMoveBRCommon):
         self.assertEqual(branch_taxes, parent_taxes)
 
     # Resale, interstate, imported product ---------------------------------
+    def _request_toolbar_in_form_views(self):
+        """Work around conflict C4 (mblz_cl_in_invoice_report, Mobilize).
+
+        That module's account.move.get_views reads
+        res["views"]["form"]["toolbar"] without checking that the toolbar was
+        requested; the browser always asks for it, but Form() in tests does
+        not, so it raises KeyError. Asking for the toolbar here changes
+        nothing in what is tested.
+        """
+        Move = type(self.env["account.move"])
+        original = Move.get_views
+
+        def get_views(model, views, options=None):
+            options = dict(options or {})
+            options.setdefault("toolbar", True)
+            return original(model, views, options)
+
+        self.patch(Move, "get_views", get_views)
+
     def test_resale_imported_interstate(self):
+        self._request_toolbar_in_form_views()
         move = self.init_invoice(
             "out_invoice",
             products=[self.product_a],
