@@ -227,3 +227,34 @@ class TestTecportIsolation(AccountTestInvoicingCommon):
             arch.xpath("//field[@name='invoice_line_ids']/list/field[@name='tax_ids']"),
             "native tax selector must stay in the invoice lines",
         )
+
+    # FISC-005 (lista) / FISC-007 ------------------------------------------
+    def test_fisc_007_invoice_list_br_columns_conditioned(self):
+        """Brazilian columns of the invoice list are hidden on foreign rows."""
+        from lxml import etree
+
+        arch = etree.fromstring(
+            self.env["account.move"]
+            .with_company(self.company_br)
+            .get_view(view_type="list")["arch"]
+        )
+        nodes = arch.xpath("//field[@name='document_number']")
+        self.assertTrue(nodes)
+        for node in nodes:
+            self.assertIn("l10n_br_is_br", node.get("invisible") or "")
+
+    # FISC-005 (PDF) -------------------------------------------------------
+    def test_fisc_005_invoice_pdf_independent_of_active_company(self):
+        """The printed Peruvian invoice is the same whatever the active
+        company, and carries no Brazilian fiscal block."""
+        move = self._pe_invoice(self.igv)
+        move.action_post()
+        Report = self.env["ir.actions.report"]
+        html_pe = Report.with_company(self.company_pe)._render_qweb_html(
+            "account.report_invoice", move.ids
+        )[0]
+        html_br = Report.with_company(self.company_br)._render_qweb_html(
+            "account.report_invoice", move.ids
+        )[0]
+        self.assertEqual(html_pe, html_br)
+        self.assertFalse(move.l10n_br_is_br)

@@ -2,7 +2,7 @@
 
 **Branch:** `isolamento-multiempresa` (base: `main` @ `b46de79`)
 **Commits:** `65aa45c` (motor tributário) · `0c7fcf9` (telas e valores padrão)
-**Status:** versão de DESENVOLVIMENTO. **Não instalar no TEST compartilhado** (diretriz item 10).
+**Status:** versão de DESENVOLVIMENTO (v10: 18 testes TECPORT; suíte OCA igual ao original, 5 falhas + 27 erros de 178). **Não instalar no TEST compartilhado** (diretriz item 10).
 
 ## O que mudou
 
@@ -41,9 +41,9 @@ Versões: `l10n_br_account` 18.0.4.2.1 · `l10n_br_sale` 18.0.2.1.4 · `l10n_br_
 
 ## Pendências conhecidas (próxima parte)
 
-- Formulários de **pedido de venda e compra**: `_get_view` ainda usa a empresa ativa (`sale_order.py` 84–101).
-- Relatórios PDF de fatura e venda (`replace` de impostos e totais, V5).
-- Lista de faturas: colunas BR (`document_number`) sem condição por empresa.
+- ~~Formulários de pedido de venda e compra~~ — resolvido na v10: campo `l10n_br_is_br` em `sale.order`/`purchase.order`, `_get_view` sem empresa ativa, elementos BR condicionados.
+- ~~Relatórios PDF de fatura e venda~~ — resolvido na v10: célula nativa de impostos mantida para não BR no pedido; fatura já condicionava pela empresa do documento.
+- ~~Lista de faturas~~ — resolvido na v10: colunas BR condicionadas por linha. O botão de cabeçalho "Consultar situação na SEFAZ" continua visível (botões de cabeçalho não têm condição por linha); a ação ignora documentos não BR.
 - `_inherits` do documento fiscal (M1), sincronização `proxy_*` (M2) e tipo de documento LATAM (M3): validar em teste real antes de mudar.
 - Campos `price_subtotal`/`price_total` repetidos com `force_save` nas linhas: validar o efeito em não BR.
 - Hook do compat (`_merge_l10n_br_cities`): apaga cidades do `l10n_br` oficial e reaponta contatos; restrito a cidades BR, mas altera dados na instalação (FISC-006).

@@ -28,8 +28,9 @@
         <field name="inherit_id" ref="account.view_invoice_tree"/>
         <field name="arch" type="xml">
             <field name="name" position="before">
-                <field name="document_number"/>
-                <button name="open_fiscal_document" title="Open Fiscal Document" type="object" class="oe_stat_button" icon="fa-pencil-square-o" invisible="not document_type_id"/>
+                <field name="l10n_br_is_br" column_invisible="1"/>
+                <field name="document_number" invisible="not l10n_br_is_br"/>
+                <button name="open_fiscal_document" title="Open Fiscal Document" type="object" class="oe_stat_button" icon="fa-pencil-square-o" invisible="(not document_type_id) or (not l10n_br_is_br)"/>
             </field>
             <xpath expr="//list/header" position="inside">
                 <button name="action_check_status" string="Check status at the SEFAZ" type="object" display="always"/>

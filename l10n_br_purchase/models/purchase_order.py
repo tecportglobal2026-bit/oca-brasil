@@ -75,12 +75,30 @@ class PurchaseOrder(models.Model):
         store=True,
     )
 
+    l10n_br_is_br = fields.Boolean(
+        string="Brazilian document",
+        compute="_compute_l10n_br_is_br",
+        help="TECPORT isolation: the owning company is Brazilian. Drives the "
+        "visibility of every Brazilian element of the form.",
+    )
+
+    @api.depends("company_id.account_fiscal_country_id", "company_id.country_id")
+    def _compute_l10n_br_is_br(self):
+        for order in self:
+            order.l10n_br_is_br = is_br_company(order.company_id)
+
     @api.model
     def _get_view_cache_key(self, view_id=None, view_type="form", **options):
-        """Separate cached views whose fiscal line edit mode differs."""
+        """Separate cached views whose fiscal line edit mode differs.
+
+        TECPORT isolation: the active company is not part of the key; the
+        form is the same for every company and conditions itself on
+        ``l10n_br_is_br``.
+        """
         key = super()._get_view_cache_key(view_id, view_type, **options)
+        if view_type != "form":
+            return key
         return key + (
-            self.env.company.country_id.code == "BR",
             self.env.user.has_group("l10n_br_purchase.group_line_fiscal_detail"),
             bool(self.env.context.get("force_line_fiscal_detail")),
         )
@@ -88,15 +106,15 @@ class PurchaseOrder(models.Model):
     @api.model
     def _get_view(self, view_id=None, view_type="form", **options):
         arch, view = super()._get_view(view_id, view_type, **options)
-        if self.env.company.country_id.code != "BR":
+        if view_type != "form":
             return arch, view
-        if view_type == "form" and self.env.company.country_id.code == "BR":
-            arch = self.env["purchase.order.line"].inject_fiscal_fields(arch)
+        arch = self.env["purchase.order.line"].inject_fiscal_fields(arch)
+        for node in arch.xpath("//field[@name='order_line']//group[@name='fiscal_fields']"):
+            current = node.get("invisible")
+            br_only = "not parent.l10n_br_is_br"
+            node.set("invisible", f"({current}) or ({br_only})" if current else br_only)
 
-        if view_type == "form" and (
-            self.env.user.has_group("l10n_br_purchase.group_line_fiscal_detail")
-            or self.env.context.get("force_line_fiscal_detail")
-        ):
+        if self.env.user.has_group("l10n_br_purchase.group_line_fiscal_detail") or self.env.context.get("force_line_fiscal_detail"):
             for sub_tree_node in arch.xpath("//field[@name='order_line']/list"):
                 sub_tree_node.attrib["editable"] = ""
 
