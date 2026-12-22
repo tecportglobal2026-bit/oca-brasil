@@ -401,15 +401,34 @@ class AccountMove(models.Model):
     )
     def _compute_amount(self):
         result = super()._compute_amount()
-        for move in self.filtered(
-            lambda m: m.fiscal_operation_id and is_br_record(m)
-        ):
+        for move in self.filtered(is_br_record):
             sign = -move.direction_sign
             is_finance = lambda line: (  # noqa: E731
                 line.display_type == "product"
                 and (not line.cfop_id or line.cfop_id.finance_move)
             )
             inv_line_ids = move.line_ids.filtered(is_finance)
+            # TECPORT: the Brazilian footer (shown for every BR company, with
+            # or without a fiscal operation) reads the stored amounts, which
+            # the core only updates when the journal items are rebuilt (on
+            # save). While the move is a draft the amounts come from the
+            # invoice lines, so the footer follows each change of price,
+            # quantity or tax as soon as the cell is left.
+            if not move.fiscal_operation_id:
+                if move.state != "draft" or not move.invoice_line_ids:
+                    continue
+                product_lines = move.invoice_line_ids.filtered(
+                    lambda line: line.display_type == "product"
+                )
+                untaxed = sum(product_lines.mapped("price_subtotal"))
+                total = sum(product_lines.mapped("price_total"))
+                move.amount_untaxed = untaxed
+                move.amount_tax = total - untaxed
+                move.amount_untaxed_signed = sign * untaxed
+                move.amount_untaxed_in_currency_signed = sign * untaxed
+                move.amount_tax_signed = sign * (total - untaxed)
+                move.amount_total = total
+                continue
             if not inv_line_ids and move.invoice_line_ids:
                 # Odoo 17+ builds the journal items on save: a move not saved
                 # yet has no line_ids and no fiscal document line, so the

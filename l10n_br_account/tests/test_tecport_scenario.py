@@ -104,3 +104,80 @@ class TestTecportBrazilScenario(AccountMoveBRCommon):
             move.line_ids.filtered("tax_line_id"),
             "journal entry must contain tax lines",
         )
+
+    # Live footer --------------------------------------------------------
+    def test_br_footer_amounts_follow_draft_lines(self):
+        self._check_br_footer_live(self.company)
+
+    def test_br_footer_amounts_follow_draft_lines_branch(self):
+        """Same for the branch (TECPORT BRASIL SC under the LTDA)."""
+        # Only the live footer: posting on the test branch would need a full
+        # chart for it (TECPORT's SC was validated in TEST).
+        self._check_br_footer_live(self.branch, save=False)
+
+    def _check_br_footer_live(self, company, save=True):
+        """The Brazilian footer of a BR invoice without fiscal operation
+        (TECPORT before the OCA configuration) shows the totals as soon as a
+        line changes, before the invoice is saved, and after each change of a
+        saved draft (the footer reads the stored amounts)."""
+        from odoo.tests import Form
+
+        tax = self.env["account.tax"].create(
+            {
+                "name": "TECPORT teste 12%",
+                "amount": 12,
+                "type_tax_use": "sale",
+                "company_id": self.company.id,
+                "country_id": company.account_fiscal_country_id.id,
+                "tax_group_id": self.env["account.tax.group"]
+                .create(
+                    {
+                        "name": "TECPORT teste",
+                        "company_id": self.company.id,
+                        "country_id": company.account_fiscal_country_id.id,
+                    }
+                )
+                .id,
+            }
+        )
+        journal = self.company_data["default_journal_sale"]
+        if "l10n_latam_use_documents" in journal._fields:
+            # LATAM document numbering is not what this test checks
+            journal.l10n_latam_use_documents = False
+        env = self.env(
+            context=dict(
+                self.env.context,
+                allowed_company_ids=[company.id, self.company.id],
+                default_company_id=company.id,
+                default_fiscal_operation_id=False,
+                default_document_type_id=False,
+            )
+        )
+        form = Form(env["account.move"].with_context(default_move_type="out_invoice"))
+        form.partner_id = self.partner_a
+        with form.invoice_line_ids.new() as line:
+            line.product_id = self.product_a
+            line.price_unit = 100
+            line.tax_ids.clear()
+            line.tax_ids.add(tax)
+        self.assertFalse(form.fiscal_operation_id)
+        self.assertAlmostEqual(form.amount_untaxed, 100)
+        self.assertAlmostEqual(form.amount_tax, 12)
+        self.assertAlmostEqual(form.amount_total, 112)
+        with form.invoice_line_ids.edit(0) as line:
+            line.price_unit = 200
+        self.assertAlmostEqual(form.amount_total, 224)
+        self.assertEqual(form.company_id, company)
+        if not save:
+            return
+        move = form.save()
+        self.assertEqual(move.company_id, company)
+        self.assertAlmostEqual(move.amount_total, 224)
+        form = Form(move)
+        with form.invoice_line_ids.edit(0) as line:
+            line.quantity = 2
+        self.assertAlmostEqual(form.amount_total, 448)
+        move = form.save()
+        self.assertAlmostEqual(move.amount_total, 448)
+        move.action_post()
+        self.assertAlmostEqual(move.amount_total, 448)

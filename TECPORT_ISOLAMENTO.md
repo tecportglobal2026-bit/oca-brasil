@@ -48,3 +48,11 @@ Versões: `l10n_br_account` 18.0.4.2.1 · `l10n_br_sale` 18.0.2.1.4 · `l10n_br_
 - Campos `price_subtotal`/`price_total` repetidos com `force_save` nas linhas: validar o efeito em não BR.
 - Hook do compat (`_merge_l10n_br_cities`): apaga cidades do `l10n_br` oficial e reaponta contatos; restrito a cidades BR, mas altera dados na instalação (FISC-006).
 - `_get_br_oca_res_company` e `_load` do plano de contas (I1).
+
+## v12 (22/12/2026) – rodapé brasileiro atualizado em rascunho
+
+Achado no TEST (fatura da LTDA sem operação fiscal): o rodapé brasileiro mostrava R$ 0,00 até salvar.
+`account.move._compute_amount`: em empresa BR sem operação fiscal, enquanto a fatura está em rascunho,
+os totais vêm das linhas da fatura (preço, quantidade, impostos), então o rodapé acompanha cada alteração
+antes de salvar. Faturas lançadas e empresas não BR não mudam.
+Testes: `test_br_footer_amounts_follow_draft_lines` (matriz, como a LTDA) e `..._branch` (filial, como a SC); os dois falham sem a correção (0,00 ≠ 100).
