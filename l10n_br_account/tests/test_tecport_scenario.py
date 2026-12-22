@@ -122,6 +122,8 @@ class TestTecportBrazilScenario(AccountMoveBRCommon):
         saved draft (the footer reads the stored amounts)."""
         from odoo.tests import Form
 
+        self._request_toolbar_in_form_views()
+
         tax = self.env["account.tax"].create(
             {
                 "name": "TECPORT teste 12%",
