@@ -114,6 +114,24 @@ class TestPurchaseStockCost(TransactionCase):
         # (1000 - 180 - 16.50 - 76 + 32.50) / 10
         self.assertAlmostEqual(cost, 76.0, places=2)
 
+    def test_br_receipt_valuation_uses_fiscal_cost(self):
+        """The receipt layer is valued at the fiscal cost (the price the
+        standard receipt valuation reads is _get_gross_price_unit)."""
+        line = self._order_line(self.br_company)
+        line.fiscal_operation_line_id = self.operation_line
+        with patch.object(
+            type(self.env["account.tax"]), "compute_all", self._fake_compute_all
+        ):
+            self.assertAlmostEqual(line._get_gross_price_unit(), 76.0, places=2)
+            self.assertAlmostEqual(
+                line._get_stock_move_price_unit(), 76.0, places=2
+            )
+
+    def test_non_br_gross_price_untouched(self):
+        line = self._order_line(self.us_company, qty=2, price=40.0)
+        line.taxes_id = False
+        self.assertEqual(line._get_gross_price_unit(), 40.0)
+
     def test_br_cost_includes_freight(self):
         """Freight, insurance and other costs of the line enter the cost."""
         line = self._order_line(self.br_company)

@@ -68,3 +68,7 @@ Testes: `test_br_footer_amounts_follow_draft_lines` (matriz, como a LTDA) e `...
 
 - `l10n_br_fiscal` 18.0.12.4.3: `forcecreate="0"` em todos os registros de `data/operation_data.xml`. Operações/linhas excluídas à mão (ex.: VD sem Venda, Revenda ST original, Venda não Contribuinte, Serviço de Industrialização) não são recriadas na atualização, e a linha renomeada (`fo_venda_vendast` → "Revenda ST") não conflita mais. Instalação nova continua criando tudo. Testado: excluir `fo_venda_revendast` + renomear `fo_venda_vendast` + `-u l10n_br_fiscal` → sem erro, nada recriado, nome mantido.
 - `l10n_br_purchase_stock`: testes sem dados demo do OCA (criam as próprias empresas, produto com `default_code`, pedidos; motor de impostos substituído por valores fiscais conhecidos). 5/5.
+
+## v13.2 (23/12/2026)
+
+- `l10n_br_purchase_stock` 18.0.1.1.0: no TEST o recebimento continuou em R$ 110/un porque a valoração do recebimento no Odoo 18 lê `purchase.order.line._get_gross_price_unit()` (não `_get_stock_move_price_unit()`). Agora o custo fiscal está em `_get_gross_price_unit()` (pedido) e em `account.move.line._get_gross_unit_price()` (fatura de compra, para não gerar diferença de preço falsa), com a regra num só lugar (`models/stock_cost.py`). Testes 7/7.
