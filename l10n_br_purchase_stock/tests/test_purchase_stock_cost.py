@@ -56,7 +56,7 @@ class TestPurchaseStockCost(TransactionCase):
         )
         partner = self.env["res.partner"].create({"name": "US vendor"})
         product = self.env["product.product"].create(
-            {"name": "US part", "is_storable": True}
+            {"name": "US part", "default_code": "TEST-ISO-US", "is_storable": True}
         )
         order = (
             self.env["purchase.order"]
