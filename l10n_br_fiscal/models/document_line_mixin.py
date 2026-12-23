@@ -590,6 +590,9 @@ class FiscalDocumentLineMixin(models.AbstractModel):
             tax_value = self[TAX_VALUE_FIELDS[tax_domain]]
             if not tax_value:
                 continue
+            if self.env["l10n_br_fiscal.tax"]._is_informative_tax_domain(tax_domain):
+                # TECPORT: informative IBS/CBS never change the totals
+                continue
             tax_group = self[tax_field].tax_group_id or tax_groups.get(
                 tax_domain, empty_group
             )

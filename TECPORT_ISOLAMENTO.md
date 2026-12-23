@@ -56,3 +56,10 @@ Achado no TEST (fatura da LTDA sem operação fiscal): o rodapé brasileiro most
 os totais vêm das linhas da fatura (preço, quantidade, impostos), então o rodapé acompanha cada alteração
 antes de salvar. Faturas lançadas e empresas não BR não mudam.
 Testes: `test_br_footer_amounts_follow_draft_lines` (matriz, como a LTDA) e `..._branch` (filial, como a SC); os dois falham sem a correção (0,00 ≠ 100).
+
+## v13 (23/12/2026)
+
+- `l10n_br_fiscal` 18.0.12.4.2: IBS/CBS informativos (transição LC 214/2025). Com o parâmetro do sistema `l10n_br_fiscal.ibs_cbs_informative = True`, IBS/CBS continuam calculados e no XML, mas não entram em `amount_tax_included`/`amount_tax_not_included`: não mudam total, custo nem lançamentos. Padrão False (comportamento OCA).
+- Novo módulo `l10n_br_purchase_stock` 18.0.1.0.0 (depende de `l10n_br_purchase` e `purchase_stock`): o custo do recebimento de compra de empresa BR com operação fiscal = valor − impostos incluídos recuperáveis (imposto contábil com conta) + impostos por fora não recuperáveis (sem conta, ex.: IPI de revenda). Empresas não BR: custo padrão do Odoo.
+- Testes: `l10n_br_purchase_stock` 3/3. `l10n_br_fiscal`: 1 falha (`test_typed_import_entry_counts_the_ipi_once`) já existente sem o patch neste ambiente.
+- Pendente: IPI de importação recuperável (depende do desenho da nota de importação).

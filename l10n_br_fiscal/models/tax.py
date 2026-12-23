@@ -1037,6 +1037,10 @@ class Tax(models.Model):
                 and self._is_withholding_waived(tax, tax_value, **kwargs)
             ):
                 tax_domain["tax_value"] = tax_value = 0.00
+            if self._is_informative_tax_domain(tax.tax_domain):
+                # TECPORT: IBS/CBS of the transition year are only reported
+                # on the document; they never change totals, cost or entries.
+                continue
             if tax_domain["tax_withholding"]:
                 result_amounts["amount_withholding"] += tax_value
             else:
@@ -1049,6 +1053,27 @@ class Tax(models.Model):
         result_amounts["estimate_tax"] = self._compute_estimate_taxes(**kwargs)
         result_amounts["taxes"] = taxes
         return result_amounts
+
+    @api.model
+    def _is_informative_tax_domain(self, tax_domain):
+        """TECPORT: tell if the values of ``tax_domain`` are informative only.
+
+        In the IBS/CBS transition (LC 214/2025) the taxes are shown on the
+        document but are not charged: they must not enter the amounts
+        included/not included, so they change neither the total of the
+        document nor the cost of the goods nor the journal entries. The
+        system parameter ``l10n_br_fiscal.ibs_cbs_informative`` turns the
+        rule on (default off, the upstream behaviour); set it to False again
+        when the taxes start being charged.
+        """
+        if tax_domain not in (TAX_DOMAIN_IBS, TAX_DOMAIN_CBS):
+            return False
+        value = (
+            self.env["ir.config_parameter"]
+            .sudo()
+            .get_param("l10n_br_fiscal.ibs_cbs_informative", "False")
+        )
+        return str(value).strip().lower() not in ("0", "false", "")
 
     @api.model
     def _is_withholding_waived(self, tax, tax_value, **kwargs):
