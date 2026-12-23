@@ -29,4 +29,18 @@
             </xpath>
         </field>
     </record>
+
+    <!-- TECPORT: the link to the fiscal tax group (read by the OCA to find the
+         accounting taxes) had no view; shown only for Brazilian groups. -->
+    <record id="view_tax_group_form_fiscal" model="ir.ui.view">
+        <field name="name">l10n_br_account.account.tax.group.form</field>
+        <field name="model">account.tax.group</field>
+        <field name="inherit_id" ref="account.view_tax_group_form"/>
+        <field name="arch" type="xml">
+            <field name="country_id" position="after">
+                <field name="country_code" invisible="1"/>
+                <field name="fiscal_tax_group_id" invisible="country_code != 'BR'"/>
+            </field>
+        </field>
+    </record>
 </odoo>
