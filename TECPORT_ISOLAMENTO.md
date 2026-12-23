@@ -63,3 +63,8 @@ Testes: `test_br_footer_amounts_follow_draft_lines` (matriz, como a LTDA) e `...
 - Novo módulo `l10n_br_purchase_stock` 18.0.1.0.0 (depende de `l10n_br_purchase` e `purchase_stock`): o custo do recebimento de compra de empresa BR com operação fiscal = valor − impostos incluídos recuperáveis (imposto contábil com conta) + impostos por fora não recuperáveis (sem conta, ex.: IPI de revenda). Empresas não BR: custo padrão do Odoo.
 - Testes: `l10n_br_purchase_stock` 3/3. `l10n_br_fiscal`: 1 falha (`test_typed_import_entry_counts_the_ipi_once`) já existente sem o patch neste ambiente.
 - Pendente: IPI de importação recuperável (depende do desenho da nota de importação).
+
+## v13.1 (23/12/2026)
+
+- `l10n_br_fiscal` 18.0.12.4.3: `forcecreate="0"` em todos os registros de `data/operation_data.xml`. Operações/linhas excluídas à mão (ex.: VD sem Venda, Revenda ST original, Venda não Contribuinte, Serviço de Industrialização) não são recriadas na atualização, e a linha renomeada (`fo_venda_vendast` → "Revenda ST") não conflita mais. Instalação nova continua criando tudo. Testado: excluir `fo_venda_revendast` + renomear `fo_venda_vendast` + `-u l10n_br_fiscal` → sem erro, nada recriado, nome mantido.
+- `l10n_br_purchase_stock`: testes sem dados demo do OCA (criam as próprias empresas, produto com `default_code`, pedidos; motor de impostos substituído por valores fiscais conhecidos). 5/5.
