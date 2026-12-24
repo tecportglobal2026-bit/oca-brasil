@@ -7,6 +7,8 @@
         <field name="res_model">l10n_br_fiscal.document.status.wizard</field>
         <field name="view_mode">form</field>
         <field name="binding_model_id" ref="model_account_move" />
+        <!-- TECPORT: only for users of the Brazilian fiscal module -->
+        <field name="groups_id" eval="[Command.link(ref('l10n_br_fiscal.group_user'))]" />
         <field name="target">new</field>
     </record>
 </odoo>

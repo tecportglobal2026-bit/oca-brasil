@@ -2,10 +2,11 @@
 # License AGPL-3 - See http://www.gnu.org/licenses/agpl-3.0.html
 
 from odoo import api, fields, models
+from odoo.tools import float_compare
 
 from odoo.addons.l10n_br_fiscal.constants.fiscal import FINAL_CUSTOMER_NO
 
-from ..isolation import is_br_record
+from ..isolation import is_br_company, is_br_record
 
 
 class AccountTax(models.Model):
@@ -24,6 +25,47 @@ class AccountTax(models.Model):
         "E.g. the IPI of an import is recovered, the IPI of a domestic "
         "purchase of a reseller is not.",
     )
+
+    def _l10n_br_is_valid_deductible(self):
+        """TECPORT: a Brazilian deductible tax has -100% only, the same way in
+        invoices and refunds. It takes the tax out of the revenue, while the
+        normal tax of the group books the payable."""
+        self.ensure_one()
+        if not self.deductible or not is_br_company(self.company_id):
+            return False
+        invoice, refund = (
+            lines.sorted(lambda x: (x.sequence, x.id))
+            for lines in (
+                self.invoice_repartition_line_ids,
+                self.refund_repartition_line_ids,
+            )
+        )
+        if [(x.repartition_type, x.factor_percent) for x in invoice] != [
+            (x.repartition_type, x.factor_percent) for x in refund
+        ]:
+            return False
+        taxes = invoice.filtered(lambda x: x.repartition_type == "tax")
+        return (
+            len(invoice - taxes) == 1
+            and bool(taxes)
+            and all(x.factor_percent < 0 for x in taxes)
+            and float_compare(
+                sum(taxes.mapped("factor_percent")), -100.0, precision_digits=2
+            )
+            == 0
+        )
+
+    @api.constrains(
+        "invoice_repartition_line_ids",
+        "refund_repartition_line_ids",
+        "repartition_line_ids",
+        "deductible",
+    )
+    def _validate_repartition_lines(self):
+        """The core refuses a tax without a positive line, so the deductible
+        taxes could not be created, edited or duplicated on the screen."""
+        valid = self.filtered(lambda tax: tax._l10n_br_is_valid_deductible())
+        return super(AccountTax, self - valid)._validate_repartition_lines()
 
     def compute_all(
         self,

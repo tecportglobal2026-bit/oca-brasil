@@ -5,7 +5,7 @@
 
 from contextlib import contextmanager
 
-from odoo import _, api, fields, models
+from odoo import Command, _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import frozendict
 
@@ -168,6 +168,15 @@ class AccountMove(models.Model):
         help="TECPORT: company currency per unit of the document currency, the "
         "way the rate is quoted in Brazil (Odoo stores its inverse). 0 when the "
         "document is in the company currency.",
+    )
+
+    l10n_br_import_advance_move_id = fields.Many2one(
+        comodel_name="account.move",
+        string="Baixa de adiantamentos da importação",
+        readonly=True,
+        copy=False,
+        help="TECPORT: entry that takes taxes, customs expenses and freight of "
+        "the import out of the supplier account.",
     )
 
     @api.depends("invoice_currency_rate", "currency_id", "company_id.currency_id")
@@ -386,6 +395,8 @@ class AccountMove(models.Model):
                 node.getparent().remove(node)
             for node in arch.xpath("//field[@name='document_number']"):
                 node.set("column_invisible", "1")
+            for node in arch.xpath("//button[@name='open_fiscal_document']"):
+                node.set("column_invisible", "1")
         if view_type != "form":
             return arch, view
         arch = self.env["l10n_br_fiscal.document.line"].inject_fiscal_fields(arch)
@@ -596,6 +607,23 @@ class AccountMove(models.Model):
                         tax_amount_currency = tax_amount = 0.0
                         untaxed_amount_currency = invoice.amount_financial_total * sign
                         untaxed_amount = invoice.amount_financial_total * sign
+                    if (
+                        invoice.currency_id != invoice.company_currency_id
+                        and invoice.invoice_currency_rate
+                    ):
+                        # TECPORT: the installments of a bill in foreign currency
+                        # had the foreign amount as company amount, and the
+                        # entry was refused as unbalanced. Same amount as the
+                        # bill without payment term (amount_total_signed).
+                        if not is_draft and not invoice.currency_id.compare_amounts(
+                            untaxed_amount_currency,
+                            invoice.amount_total_in_currency_signed,
+                        ):
+                            untaxed_amount = invoice.amount_total_signed
+                        else:
+                            untaxed_amount = invoice.company_currency_id.round(
+                                untaxed_amount_currency / invoice.invoice_currency_rate
+                            )
                     invoice_payment_terms = (
                         invoice.invoice_payment_term_id._compute_terms(
                             date_ref=invoice.invoice_date
@@ -808,8 +836,121 @@ class AccountMove(models.Model):
             action["domain"] = [("id", "in", self.fiscal_document_ids.ids)]
         return action
 
+    def _l10n_br_import_goods_amount(self):
+        """What is owed to the foreign supplier: the goods, in the currency of
+        the bill (no taxes, customs expenses, freight or insurance)."""
+        self.ensure_one()
+        lines = self.invoice_line_ids.filtered(lambda x: x.display_type == "product")
+        return sum(lines.mapped(lambda x: x.price_gross - x.discount_value))
+
+    def _l10n_br_create_import_advance_move(self):
+        """Supplier account: only the goods of an import bill are due.
+
+        The bill keeps the total of the entry note, as the note does. The rest
+        was paid in advance (customs broker, freight agent), so an entry moves
+        it from the supplier account to the advance account of the company and
+        is reconciled with the bill, whose residual becomes the goods.
+        """
+        for bill in self:
+            if (
+                bill.state != "posted"
+                or bill.move_type != "in_invoice"
+                or not is_br_record(bill)
+                or bill.l10n_br_import_advance_move_id.state == "posted"
+            ):
+                continue
+            lines = bill.invoice_line_ids.filtered(
+                lambda x: x.display_type == "product"
+            )
+            if not lines or any((x.cfop_id.code or "")[:1] != "3" for x in lines):
+                continue
+            account = bill.company_id._l10n_br_get_import_advance_account()
+            payables = bill.line_ids.filtered(
+                lambda x: x.account_id.account_type == "liability_payable"
+                and x.display_type == "payment_term"
+            )
+            total = -sum(payables.mapped("amount_currency"))
+            advance = total - bill._l10n_br_import_goods_amount()
+            currency = bill.currency_id
+            if not account or currency.compare_amounts(advance, 0.0) <= 0:
+                continue
+            journal = self.env["account.journal"].search(
+                [
+                    *self.env["account.journal"]._check_company_domain(bill.company_id),
+                    ("type", "=", "general"),
+                    ("id", "!=", bill.company_id.currency_exchange_journal_id.id),
+                ],
+                limit=1,
+            )
+            if not journal:
+                raise UserError(
+                    _("Create a miscellaneous journal to write off the import advances.")
+                )
+            label = _("Baixa de adiantamentos da importação: %s") % bill.name
+            # one line per installment, so each one keeps its share of the goods
+            vals_list = []
+            left = advance
+            for index, line in enumerate(payables, start=1):
+                amount = (
+                    left
+                    if index == len(payables)
+                    else currency.round(advance * -line.amount_currency / total)
+                )
+                left -= amount
+                balance = bill.company_currency_id.round(
+                    line.balance * amount / line.amount_currency
+                )
+                # line.balance and line.amount_currency are both credits
+                vals_list.append(
+                    {
+                        "name": label,
+                        "account_id": line.account_id.id,
+                        "partner_id": line.partner_id.id,
+                        "currency_id": currency.id,
+                        "amount_currency": amount,
+                        "balance": balance,
+                    }
+                )
+            vals_list.append(
+                {
+                    "name": label,
+                    "account_id": account.id,
+                    "currency_id": currency.id,
+                    "amount_currency": -sum(v["amount_currency"] for v in vals_list),
+                    "balance": -sum(v["balance"] for v in vals_list),
+                }
+            )
+            entry = self.env["account.move"].create(
+                {
+                    "move_type": "entry",
+                    "company_id": bill.company_id.id,
+                    "journal_id": journal.id,
+                    "date": bill.date,
+                    "ref": label,
+                    "line_ids": [Command.create(vals) for vals in vals_list],
+                }
+            )
+            entry._post(soft=False)
+            for line, counterpart in zip(payables, entry.line_ids, strict=False):
+                (line | counterpart).reconcile()
+            bill.l10n_br_import_advance_move_id = entry
+
+    def _l10n_br_cancel_import_advance_move(self):
+        """The entry follows the bill: back to draft, it is cancelled."""
+        entries = self.l10n_br_import_advance_move_id.filtered(
+            lambda m: m.state == "posted"
+        )
+        if entries:
+            entries.line_ids.remove_move_reconcile()
+            entries.button_draft()
+            entries.button_cancel()
+        self.filtered("l10n_br_import_advance_move_id").write(
+            {"l10n_br_import_advance_move_id": False}
+        )
+
     def button_draft(self):
         """Set the move to draft state, handling fiscal documents."""
+        self._l10n_br_cancel_import_advance_move()
         if self.env.context.get("in_button_cancel"):
             # Odoo 17 core button_cancel() calls button_draft() to reset posted
             # moves before cancelling them. The fiscal document has already
@@ -942,7 +1083,9 @@ class AccountMove(models.Model):
                     )
                     if latam_doc_type:
                         move.l10n_latam_document_type_id = latam_doc_type
-        return super()._post(soft=soft)
+        posted = super()._post(soft=soft)
+        posted._l10n_br_create_import_advance_move()
+        return posted
 
     def view_xml(self):
         self.ensure_one_doc()

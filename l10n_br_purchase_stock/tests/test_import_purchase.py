@@ -5,8 +5,8 @@ CI-0011685, DUIMP 26BR0001792400-7, NF 3983), from the order to the bill, and
 the domestic purchase already validated in TEST, that must not change."""
 
 from odoo import Command
-from odoo.exceptions import UserError
-from odoo.tests import tagged
+from odoo.exceptions import UserError, ValidationError
+from odoo.tests import Form, tagged
 
 from odoo.addons.l10n_br_account.tests.common import AccountMoveBRCommon
 
@@ -395,7 +395,7 @@ class TestImportPurchase(AccountMoveBRCommon):
             self._layer_value(order, self.seal_kit), 7634.91, delta=1.0
         )
 
-    def _bill(self, order):
+    def _bill(self, order, number="3983"):
         order.action_create_invoice()
         bill = order.invoice_ids
         # what the user fills in on the screen
@@ -404,7 +404,7 @@ class TestImportPurchase(AccountMoveBRCommon):
                 "invoice_date": bill.date,
                 "issuer": "partner",
                 "document_serie": "1",
-                "document_number": "3983",
+                "document_number": number,
             }
         )
         return bill
@@ -461,6 +461,92 @@ class TestImportPurchase(AccountMoveBRCommon):
         )
         self.assertEqual(len(order.order_line.move_ids.stock_valuation_layer_ids), 2)
 
+    def test_import_bill_leaves_only_the_goods_to_the_supplier(self):
+        """RAM: note of 169,541.28, of which 95,681.11 is owed to the supplier;
+        taxes, Siscomex and freight are written off against the advances."""
+        advance = self._account("Adiantamentos p/ importacao", "99167", "asset_current")
+        usd = self.env.ref("base.USD")
+        usd.active = True
+        self.env["res.currency.rate"].create(
+            {
+                "currency_id": usd.id,
+                "company_id": self.company.id,
+                "name": "2020-09-21",
+                "inverse_company_rate": 5.1575,
+            }
+        )
+
+        def new_bill(number):
+            order = self._ram_order(currency=usd, rate=5.1575)
+            self._receive(order)
+            return self._bill(order, number)
+
+        # no account set: nothing changes
+        bill = new_bill("3983")
+        bill.action_post()
+        self.assertFalse(bill.l10n_br_import_advance_move_id)
+        self.assertAlmostEqual(bill.amount_residual, bill.amount_total, places=2)
+
+        self.company.l10n_br_import_advance_account_id = advance
+        bill = new_bill("3984")
+        before = {line: line.balance for line in bill.line_ids}
+        bill.action_post()
+        entry = bill.l10n_br_import_advance_move_id
+        self.assertEqual(entry.state, "posted")
+        self.assertAlmostEqual(bill.amount_residual, 18551.84, delta=0.02)
+        self.assertAlmostEqual(-bill.amount_residual_signed, 95681.11, delta=0.1)
+        credit = -self._balance(entry, advance)
+        self.assertAlmostEqual(credit, 169541.28 - 95681.11, delta=0.1)
+        self.assertAlmostEqual(sum(entry.line_ids.mapped("balance")), 0.0, places=2)
+        # the bill itself and the cost are the same
+        for line, balance in before.items():
+            self.assertAlmostEqual(line.balance, balance, places=2)
+        self.assertAlmostEqual(self._balance(bill, self.transit), 118819.08, delta=0.1)
+
+        # back to draft, the entry is cancelled; posted again, a new one
+        bill.button_draft()
+        self.assertEqual(entry.state, "cancel")
+        self.assertFalse(bill.l10n_br_import_advance_move_id)
+        bill.action_post()
+        self.assertTrue(bill.l10n_br_import_advance_move_id)
+        self.assertNotEqual(bill.l10n_br_import_advance_move_id, entry)
+        self.assertAlmostEqual(bill.amount_residual, 18551.84, delta=0.02)
+
+        # installments: each one keeps its share of the goods
+        bill = new_bill("3985")
+        bill.invoice_payment_term_id = self.env["account.payment.term"].create(
+            {
+                "name": "50/50",
+                "line_ids": [
+                    Command.create(
+                        {"value": "percent", "value_amount": 50, "nb_days": days}
+                    )
+                    for days in (30, 60)
+                ],
+            }
+        )
+        bill.action_post()
+        residuals = bill.line_ids.filtered(
+            lambda line: line.display_type == "payment_term"
+        ).mapped("amount_residual_currency")
+        self.assertEqual(len(residuals), 2)
+        for residual in residuals:
+            self.assertAlmostEqual(-residual, 9275.92, delta=0.05)
+
+    def test_domestic_bill_has_no_import_advance(self):
+        self.company.l10n_br_import_advance_account_id = self._account(
+            "Adiantamentos p/ importacao", "99167", "asset_current"
+        )
+        order = self._order(
+            self.domestic_vendor,
+            [{"product": self.actuator, "product_qty": 10, "price_unit": 100}],
+        )
+        self._receive(order)
+        bill = self._bill(order)
+        bill.action_post()
+        self.assertFalse(bill.l10n_br_import_advance_move_id)
+        self.assertAlmostEqual(bill.amount_residual, bill.amount_total, places=2)
+
     def test_order_form_shows_rate_and_line_freight(self):
         arch = self.env["purchase.order"].get_view(
             self.env.ref("purchase.purchase_order_form").id, "form"
@@ -491,3 +577,104 @@ class TestImportPurchase(AccountMoveBRCommon):
         self.assertAlmostEqual(bill.amount_total, 1032.50, places=2)
         bill.action_post()
         self.assertAlmostEqual(self._layer_value(order, self.actuator), 760.0, places=2)
+
+    def test_service_invoice_with_iss(self):
+        """NFS-e 143 of TECPORT: R$ 16,780.00, ISS 5% 839.00, PIS 276.87 and
+        COFINS 1,275.28, each one taken out of the revenue and payable. The
+        deductible taxes (-100%) are created as the user does on the screen."""
+        ref = self.env.ref
+        operation = ref("l10n_br_fiscal.fo_venda")
+        operation.with_company(self.company).deductible_taxes = True
+        self.company.tax_issqn_id = ref("l10n_br_fiscal.tax_issqn_5")
+        self.company._onchange_tax_issqn_id()
+        accounts = {}
+        for number, (domain, name) in enumerate(
+            (
+                ("issqn", "tax_issqn_5"),
+                ("pis", "tax_pis_1_65"),
+                ("cofins", "tax_cofins_7_6"),
+            )
+        ):
+            taxes = (
+                ref(f"l10n_br_fiscal.{name}")
+                ._account_taxes(self.company)
+                .filtered(lambda t: t.type_tax_use == "sale")
+            )
+            payable = self._account(
+                f"{domain} a recolher", f"9891{number}", "liability_current"
+            )
+            deduction = self._account(f"{domain} deducao", f"9812{number}", "income")
+            normal = taxes.filtered(lambda t: not t.deductible)[:1]
+            (taxes - normal).active = False
+            normal.write(self._tax_values(payable))
+            lines = [
+                Command.clear(),
+                Command.create({"repartition_type": "base"}),
+                Command.create(
+                    {
+                        "repartition_type": "tax",
+                        "factor_percent": -100,
+                        "account_id": deduction.id,
+                    }
+                ),
+            ]
+            values = {
+                "invoice_repartition_line_ids": lines,
+                "refund_repartition_line_ids": lines,
+            }
+            deductible = normal.copy(
+                {"name": f"{domain} dedutivel", "deductible": True, **values}
+            )
+            deductible.copy({"name": f"{domain} copia"}).active = False
+            with self.assertRaises(ValidationError), self.cr.savepoint():
+                normal.write(values)
+            with self.assertRaises(ValidationError), self.cr.savepoint():
+                deductible.deductible = False
+            accounts[domain] = (payable, deduction)
+        service = self.env["product.product"].create(
+            {
+                "name": "Servico de manutencao",
+                "type": "service",
+                "fiscal_type": "09",
+                "tax_icms_or_issqn": "issqn",
+                "service_type_id": ref("l10n_br_fiscal.service_type_1401").id,
+                "ncm_id": ref("l10n_br_fiscal.ncm_00000000").id,
+                "taxes_id": [Command.clear()],
+            }
+        )
+        serie = self.env["l10n_br_fiscal.document.serie"].create(
+            {
+                "code": "77",
+                "name": "Serie servico",
+                "document_type_id": ref("l10n_br_fiscal.document_SE").id,
+                "company_id": self.company.id,
+            }
+        )
+        with Form(
+            self.env["account.move"]
+            .with_company(self.company)
+            .with_context(default_move_type="out_invoice")
+        ) as form:
+            form.partner_id = self.domestic_vendor
+            form.document_type_id = ref("l10n_br_fiscal.document_SE")
+            form.fiscal_operation_id = operation
+            form.document_serie_id = serie
+            with form.invoice_line_ids.new() as line:
+                line.product_id = service
+                line.price_unit = 16780
+        invoice = form.record
+        self.assertAlmostEqual(invoice.amount_total, 16780.00, places=2)
+        for domain, value in (
+            ("issqn", 839.00),
+            ("pis", 276.87),
+            ("cofins", 1275.28),
+        ):
+            payable, deduction = accounts[domain]
+            self.assertAlmostEqual(
+                self._balance(invoice, payable), -value, places=2, msg=domain
+            )
+            self.assertAlmostEqual(
+                self._balance(invoice, deduction), value, places=2, msg=domain
+            )
+        income = invoice.line_ids.filtered(lambda x: x.display_type == "product")
+        self.assertAlmostEqual(sum(income.mapped("balance")), -16780.00, places=2)

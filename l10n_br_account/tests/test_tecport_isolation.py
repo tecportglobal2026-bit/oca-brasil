@@ -268,6 +268,8 @@ class TestTecportIsolation(AccountTestInvoicingCommon):
                 self.assertTrue(nodes)
                 for node in nodes:
                     self.assertEqual(not node.get("column_invisible"), shown, name)
+            for node in arch.xpath("//button[@name='open_fiscal_document']"):
+                self.assertEqual(not node.get("column_invisible"), shown)
             # the native columns stay
             self.assertTrue(arch.xpath("//field[@name='amount_total_in_currency_signed']"))
 

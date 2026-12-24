@@ -92,3 +92,11 @@ Quando nenhuma empresa brasileira está selecionada, deixam de aparecer:
 - `l10n_br_base` 18.0.2.6.5: a coluna CNPJ/CPF, na lista de contatos.
 
 Com uma empresa brasileira selecionada (sozinha ou junto com outras), tudo continua como antes. Nenhum cálculo, dado ou lançamento muda.
+
+## v15 (24/12/2026) – conta do fornecedor estrangeiro só com a mercadoria (só empresas BR)
+
+- `l10n_br_account` 18.0.4.4.0: configuração por empresa "Conta de adiantamentos de importação" (Definições → Fiscal; a filial sem conta usa a da matriz). Ao confirmar a fatura de fornecedor em que todas as linhas são CFOP 3xxx, um lançamento baixa impostos, Siscomex e frete da conta do fornecedor contra essa conta e é conciliado com a fatura, cujo saldo passa a ser só a mercadoria. A fatura e o custo não mudam. Voltar a fatura para rascunho cancela o lançamento. Conta vazia = nada muda.
+- Correção: fatura com operação fiscal, moeda estrangeira e condição de pagamento era recusada ("not balanced"), porque as parcelas usavam o valor em moeda estrangeira como valor em reais.
+- Tela: "Situação do documento" e "Import Declaration to Entry NF-e" (menu Ações) só para usuários com o grupo Fiscal brasileiro; a lista de faturas não tem mais o espaço vazio do ícone fiscal sem empresa BR selecionada.
+- Imposto "dedutível" de empresa BR pode ter só a linha de -100% (criar, editar e duplicar pela tela). Antes o Odoo recusava e era preciso usar o shell. Impostos normais e de outros países continuam com a regra do Odoo.
+- Testes: 39/39 em `tecport_isolation` (RAM em USD: saldo do fornecedor 95.681,11; parcelas; compra nacional sem baixa; NFS-e 143: ISS 839,00, PIS 276,87, COFINS 1.275,28).

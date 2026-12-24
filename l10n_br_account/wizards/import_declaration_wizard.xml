@@ -105,6 +105,8 @@
         <field name="view_mode">form</field>
         <field name="target">new</field>
         <field name="binding_model_id" ref="account.model_account_move" />
+        <!-- TECPORT: only for users of the Brazilian fiscal module -->
+        <field name="groups_id" eval="[Command.link(ref('l10n_br_fiscal.group_user'))]" />
         <field name="binding_view_types">form,list</field>
     </record>
 </odoo>
