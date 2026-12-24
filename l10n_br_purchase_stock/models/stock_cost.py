@@ -37,7 +37,23 @@ def l10n_br_stock_unit_cost(line, taxes, price_unit, quantity, currency, partner
         uot_id=line.uot_id,
         icms_origin=line.icms_origin,
         ind_final=line.ind_final,
+        ii_declared_value=line.ii_declared_value,
     )
+    if line.cfop_id.code and line.cfop_id.code[:1] == "3":
+        # Import entry: every tax is paid on top of the supplier price, so the
+        # cost is the total of the entry (goods, freight, insurance, customs
+        # expenses and taxes) less the taxes the company recovers (account tax
+        # with an account). Same amount as the goods item of the bill plus its
+        # taxes without account (_fiscal_unsigned_amount_currency).
+        recovered = sum(
+            tax["amount"]
+            for tax in result["taxes"]
+            if not tax.get("deductible")
+            and not tax.get("tax_withholding")
+            and tax.get("account_id")
+        )
+        total = line.fiscal_amount_total + line.amount_tax_withholding
+        return (total - recovered) / quantity
     cost = result["total_excluded"]
     for tax in result["taxes"]:
         if tax.get("deductible"):

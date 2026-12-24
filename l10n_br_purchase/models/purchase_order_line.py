@@ -109,15 +109,17 @@ class PurchaseOrderLine(models.Model):
         return result
 
     def _compute_tax_id(self):
+        # TECPORT: every line, not only the first one of the order
+        res = super()._compute_tax_id()
         for line in self:
-            res = super()._compute_tax_id()
-            if line.fiscal_operation_line_id:
+            if line.fiscal_operation_line_id and is_br_record(line):
                 line.taxes_id = line.fiscal_tax_ids.account_taxes(
                     user_type="purchase",
                     fiscal_operation=line.fiscal_operation_id,
                     company=line.company_id,
+                    cfop=line.cfop_id,
                 )
-            return res
+        return res
 
     @api.onchange("fiscal_tax_ids")
     def _onchange_fiscal_tax_ids(self):
@@ -126,6 +128,7 @@ class PurchaseOrderLine(models.Model):
                 user_type="purchase",
                 fiscal_operation=self.fiscal_operation_id,
                 company=self.company_id,
+                cfop=self.cfop_id,
             )
 
     def _prepare_account_move_line(self, move=False):

@@ -72,3 +72,12 @@ Testes: `test_br_footer_amounts_follow_draft_lines` (matriz, como a LTDA) e `...
 ## v13.2 (23/12/2026)
 
 - `l10n_br_purchase_stock` 18.0.1.1.0: no TEST o recebimento continuou em R$ 110/un porque a valoração do recebimento no Odoo 18 lê `purchase.order.line._get_gross_price_unit()` (não `_get_stock_move_price_unit()`). Agora o custo fiscal está em `_get_gross_price_unit()` (pedido) e em `account.move.line._get_gross_unit_price()` (fatura de compra, para não gerar diferença de preço falsa), com a regra num só lugar (`models/stock_cost.py`). Testes 7/7.
+
+## v14 (24/12/2026) – compra importada (CFOP 3xxx, só empresas BR)
+
+- `l10n_br_fiscal` 18.0.12.5.0: na entrada de importação, PIS, COFINS e despesas aduaneiras (Siscomex) somam no total, como II e ICMS já somavam (corrige `test_typed_import_entry_counts_the_ipi_once`); frete e seguro entram na base do II; IPI sempre na base do ICMS. Alíquotas novas: COFINS-Importação 10,25% e 14,97%, PIS-Importação 3,12%.
+- `l10n_br_account` 18.0.4.3.0: campo "Somente importação" (`account.tax.l10n_br_import_only`): o imposto marcado substitui os do mesmo grupo no CFOP 3xxx e nunca é usado em outra operação (IPI recuperável). Item da mercadoria na fatura = total menos os impostos com imposto contábil. Taxa de câmbio real na fatura.
+- `l10n_br_purchase` 18.0.2.2.0: taxa de câmbio real (R$ por unidade) no pedido; colunas Frete, Seguro, Siscomex e CFOP na linha; `_compute_tax_id` passa a tratar todas as linhas, não só a primeira.
+- `l10n_br_purchase_stock` 18.0.1.2.0: custo do recebimento de importação = total da entrada menos os impostos recuperáveis.
+- Testes: caso real RAM (DUIMP 26BR0001792400-7): impostos, total 169.541,27, custo 111.184,17 e 7.634,91, IPI recuperado, fatura zera a conta em trânsito, pedido em USD; compra nacional sem mudança (760,00 / 1.032,50). 34/34 em `tecport_isolation`.
+- Fora desta versão: ICMS diferido de SC (TTD 409); dívida do fornecedor estrangeiro limitada ao valor da mercadoria (hoje a fatura lança o total da NF).

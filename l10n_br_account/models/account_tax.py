@@ -17,6 +17,14 @@ class AccountTax(models.Model):
         string="Fiscal Taxes",
     )
 
+    l10n_br_import_only = fields.Boolean(
+        string="Somente importação",
+        help="TECPORT: this tax replaces the other taxes of the same group on "
+        "import entries (CFOP 3xxx), and is never used on other operations. "
+        "E.g. the IPI of an import is recovered, the IPI of a domestic "
+        "purchase of a reseller is not.",
+    )
+
     def compute_all(
         self,
         price_unit,
@@ -47,6 +55,7 @@ class AccountTax(models.Model):
         icmssn_range=None,  # no longer used, kept for compatibility
         icms_origin=None,
         ind_final=FINAL_CUSTOMER_NO,
+        ii_declared_value=None,
     ):
         """Returns all information required to apply taxes
             (in self + their children in case of a tax goup).
@@ -121,6 +130,7 @@ class AccountTax(models.Model):
             operation_line=operation_line,
             icms_origin=icms_origin or product.icms_origin,
             ind_final=ind_final,
+            ii_declared_value=ii_declared_value,
         )
 
         taxes_results["amount_tax_included"] = fiscal_taxes_results["amount_included"]
@@ -297,6 +307,7 @@ class AccountTax(models.Model):
             icmssn_range=record.icmssn_range_id,
             icms_origin=record.icms_origin,
             ind_final=record.ind_final,
+            ii_declared_value=record.ii_declared_value,
         )
 
         # Override totals with Brazilian computation

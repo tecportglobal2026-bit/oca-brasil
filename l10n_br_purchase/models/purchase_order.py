@@ -82,6 +82,28 @@ class PurchaseOrder(models.Model):
         "visibility of every Brazilian element of the form.",
     )
 
+    l10n_br_exchange_rate = fields.Float(
+        string="Taxa de câmbio (R$)",
+        digits=(16, 6),
+        compute="_compute_l10n_br_exchange_rate",
+        help="TECPORT: company currency per unit of the document currency, the "
+        "way the rate is quoted in Brazil (Odoo stores its inverse). 0 when the "
+        "document is in the company currency.",
+    )
+
+    @api.depends("currency_rate", "currency_id", "company_id.currency_id")
+    def _compute_l10n_br_exchange_rate(self):
+        for record in self:
+            rate = 0.0
+            if (
+                is_br_company(record.company_id)
+                and record.currency_id
+                and record.currency_id != record.company_id.currency_id
+                and record.currency_rate
+            ):
+                rate = 1.0 / record.currency_rate
+            record.l10n_br_exchange_rate = rate
+
     @api.depends("company_id.account_fiscal_country_id", "company_id.country_id")
     def _compute_l10n_br_is_br(self):
         for order in self:

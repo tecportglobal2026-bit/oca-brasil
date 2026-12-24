@@ -305,6 +305,13 @@
                     </page>
                 </notebook>
             </xpath>
+            <xpath expr="//div[@name='currency_conversion_div']" position="after">
+                <!-- TECPORT: the real rate (R$ per unit), not its inverse -->
+                <div name="l10n_br_exchange_rate_div" class="d-flex gap-1" invisible="(not l10n_br_is_br) or (not l10n_br_exchange_rate)">
+                    <span>Taxa de câmbio (R$):</span>
+                    <field name="l10n_br_exchange_rate" class="w-auto"/>
+                </div>
+            </xpath>
             <field name="fiscal_position_id" position="after">
                 <field name="fiscal_document_id" placeholder="Fiscal Document to import..." domain="[('partner_id', '=', partner_id), ('company_id', '=', company_id)]" readonly="0" invisible="(state != 'draft') or (not l10n_br_is_br)"/>
                 <button name="button_import_fiscal_document" type="object" class="oe_highlight" invisible="(not fiscal_document_id or state != 'draft') or (not l10n_br_is_br)" string="Import Fiscal Document"/>

@@ -7,7 +7,9 @@ from odoo import Command, api, fields, models
 class FiscalTax(models.Model):
     _inherit = "l10n_br_fiscal.tax"
 
-    def account_taxes(self, user_type="sale", fiscal_operation=False, company=False):
+    def account_taxes(
+        self, user_type="sale", fiscal_operation=False, company=False, cfop=False
+    ):
         account_taxes = self.env["account.tax"]
         # `deductible_taxes` is company dependent, so reading it off the record
         # as it comes answers for whatever company sits in the environment, not
@@ -19,6 +21,13 @@ class FiscalTax(models.Model):
             fiscal_operation = fiscal_operation.with_company(company)
         for fiscal_tax in self:
             taxes = fiscal_tax._account_taxes(company)
+            # TECPORT: an import entry takes the import taxes of the group, when
+            # it has any; every other operation never takes them.
+            import_taxes = taxes.filtered(
+                lambda t: t.l10n_br_import_only and t.type_tax_use == user_type
+            )
+            is_import = bool(cfop) and cfop.code[:1] == "3"
+            taxes = import_taxes if is_import and import_taxes else taxes - import_taxes
             # Atualiza os impostos contábeis relacionados aos impostos fiscais
             account_taxes |= taxes.filtered(
                 lambda t: t.type_tax_use == user_type and t.active and not t.deductible

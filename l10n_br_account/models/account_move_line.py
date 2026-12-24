@@ -290,6 +290,24 @@ class AccountMoveLine(models.Model):
             return amount_total
         if not self.tax_ids:
             return self.currency_id.round(amount_total)
+        if self.cfop_id.code and self.cfop_id.code[:1] == "3":
+            # TECPORT: import entry. The taxes with an accounting tax get their
+            # own journal item; the others (e.g. the Import Tax) stay in the
+            # goods, instead of vanishing from the entry.
+            domains = set(
+                self.tax_ids.filtered(lambda t: not t.deductible).mapped(
+                    "tax_group_id.fiscal_tax_group_id.tax_domain"
+                )
+            )
+            fiscal_tax = self.env["l10n_br_fiscal.tax"]
+            booked = sum(
+                self[f"{domain}_value"]
+                for domain in domains
+                if domain
+                and f"{domain}_value" in self._fields
+                and not fiscal_tax._is_informative_tax_domain(domain)
+            )
+            return self.currency_id.round(amount_total - booked)
         return self.currency_id.round(
             amount_total - self.amount_tax_included - self.amount_tax_not_included
         )
@@ -454,6 +472,7 @@ class AccountMoveLine(models.Model):
                     uot_id=line.uot_id,
                     icms_origin=line.icms_origin,
                     ind_final=line.ind_final,
+                ii_declared_value=line.ii_declared_value,
                 )
 
                 line.price_subtotal = taxes_res["total_excluded"]
@@ -635,6 +654,7 @@ class AccountMoveLine(models.Model):
                 uot_id=line.uot_id,
                 icms_origin=line.icms_origin,
                 ind_final=line.ind_final,
+                ii_declared_value=line.ii_declared_value,
             )
             rate = (
                 line.amount_currency / line.balance
@@ -758,6 +778,7 @@ class AccountMoveLine(models.Model):
             user_type=user_type,
             fiscal_operation=self.fiscal_operation_id,
             company=self.company_id,
+            cfop=self.cfop_id,
         )
 
     @api.constrains("product_uom_id")

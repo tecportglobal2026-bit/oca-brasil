@@ -412,10 +412,19 @@ class Tax(models.Model):
         agree to the cent.
         """
         declared = kwargs.get("ii_declared_value") or 0.00
+        tax_dict = taxes_dict.get(tax.tax_domain)
+        if (
+            self._is_import_entry(**kwargs)
+            and not tax.tax_group_id.base_with_additional_values
+        ):
+            # TECPORT: the base of the Import Tax is the customs value (CIF),
+            # so the international freight and the insurance are part of it.
+            tax_dict["add_to_base"] += (kwargs.get("freight_value") or 0.00) + (
+                kwargs.get("insurance_value") or 0.00
+            )
         if not declared:
             return self._compute_tax(tax, taxes_dict, **kwargs)
 
-        tax_dict = taxes_dict.get(tax.tax_domain)
         # Seeding the rate before the base is what makes the base exist at all:
         # a tax of zero percent and zero amount gets a base of zero, and a
         # declaration charging over a classification the product file keeps at
@@ -534,8 +543,11 @@ class Tax(models.Model):
         # Get Computed IPI Tax
         tax_dict_ipi = taxes_dict.get("ipi", {})
 
-        if partner.ind_ie_dest in (NFE_IND_IE_DEST_2, NFE_IND_IE_DEST_9) or (
-            ind_final == FINAL_CUSTOMER_YES
+        if (
+            partner.ind_ie_dest in (NFE_IND_IE_DEST_2, NFE_IND_IE_DEST_9)
+            or ind_final == FINAL_CUSTOMER_YES
+            # TECPORT: LC 87/1996, art. 13, V: always in the base of an import
+            or self._is_import_entry(**kwargs)
         ):
             # Add IPI in ICMS Base
             tax_dict["add_to_base"] += tax_dict_ipi.get("tax_value", 0.00)

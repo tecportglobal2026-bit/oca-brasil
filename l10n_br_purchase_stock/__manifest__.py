@@ -7,7 +7,7 @@
     "category": "Localisation",
     "author": "TECPORT, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/l10n-brazil",
-    "version": "18.0.1.1.0",
+    "version": "18.0.1.2.0",
     "depends": ["l10n_br_purchase", "purchase_stock"],
     "data": [],
     "installable": True,

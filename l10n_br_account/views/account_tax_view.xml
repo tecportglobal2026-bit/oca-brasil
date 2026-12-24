@@ -24,6 +24,9 @@
                 groups="l10n_br_fiscal.group_user"
             >
                 <page name="brazilian_tax" string="Brazilian Tax">
+                    <group>
+                        <field name="l10n_br_import_only" />
+                    </group>
                     <field name="fiscal_tax_ids" />
                 </page>
             </xpath>

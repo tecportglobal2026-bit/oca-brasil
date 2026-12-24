@@ -18,6 +18,9 @@
                 <field name="fiscal_operation_id" invisible="not l10n_br_is_br" readonly="state != 'draft'"/>
                 <field name="ind_final" invisible="(not fiscal_operation_id) or (not l10n_br_is_br)"/>
             </xpath>
+            <xpath expr="//field[@name='currency_id'][@force_save='1']" position="after">
+                <field name="l10n_br_exchange_rate" invisible="(not l10n_br_is_br) or (not l10n_br_exchange_rate)"/>
+            </xpath>
             <xpath expr="//field[@name='order_line']" position="attributes">
                 <attribute name="context">{'default_state': 'draft', 'default_fiscal_operation_id': fiscal_operation_id, 'default_company_id': company_id, 'default_partner_id': partner_id}</attribute>
             </xpath>
@@ -37,6 +40,12 @@
             </xpath>
             <xpath expr="//field[@name='order_line']/list/field[@name='discount']" position="after">
                 <field name="discount_value" widget="monetary" options="{'currency_field': 'currency_id'}" optional="hide" column_invisible="not parent.l10n_br_is_br"/>
+                <!-- TECPORT: costs of each line (the DUIMP apportions the freight by weight) -->
+                <field name="delivery_costs" column_invisible="1"/>
+                <field name="freight_value" string="Frete" optional="show" readonly="delivery_costs == 'total'" column_invisible="(not parent.fiscal_operation_id) or (not parent.l10n_br_is_br)"/>
+                <field name="insurance_value" string="Seguro" optional="hide" readonly="delivery_costs == 'total'" column_invisible="(not parent.fiscal_operation_id) or (not parent.l10n_br_is_br)"/>
+                <field name="ii_customhouse_charges" string="Siscomex" optional="hide" column_invisible="(not parent.fiscal_operation_id) or (not parent.l10n_br_is_br)"/>
+                <field name="cfop_id" optional="hide" column_invisible="(not parent.fiscal_operation_id) or (not parent.l10n_br_is_br)" options="{'no_create': True}"/>
             </xpath>
             <!-- Edit order_line Form view -->
             <xpath expr="//field[@name='order_line']/form" position="inside">

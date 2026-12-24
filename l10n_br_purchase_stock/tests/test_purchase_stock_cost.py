@@ -22,7 +22,9 @@ class TestPurchaseStockCost(TransactionCase):
         cls.us_company = cls.env["res.company"].create(
             {"name": "TECPORT Cost US", "country_id": cls.env.ref("base.us").id}
         )
-        cls.partner = cls.env["res.partner"].create({"name": "Cost vendor"})
+        cls.partner = cls.env["res.partner"].create(
+            {"name": "Cost vendor", "country_id": cls.env.ref("base.br").id}
+        )
         cls.product = cls.env["product.product"].create(
             {
                 "name": "Cost part",
