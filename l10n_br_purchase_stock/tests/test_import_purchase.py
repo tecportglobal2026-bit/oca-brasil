@@ -146,8 +146,8 @@ class TestImportPurchase(AccountMoveBRCommon):
                 .id,
             }
         )
-        cls.actuator = cls._product("TEST-2H03-00011", "ncm_85308090")
-        cls.seal_kit = cls._product("TEST-2H10-00101", "ncm_84849000")
+        cls.actuator = cls._product("TEST-2H03-00011", "8530.80.90")
+        cls.seal_kit = cls._product("TEST-2H10-00101", "8484.90.00")
         # rates of the declaration, whatever the tables of the database hold
         cls.actuator.ncm_id.write(
             {
@@ -170,6 +170,17 @@ class TestImportPurchase(AccountMoveBRCommon):
         return taxes.filtered(lambda t: abs(t.percent_amount - percent) < 0.001)[:1]
 
     @classmethod
+    def _ncm(cls, code):
+        """The NCM table is trimmed in databases with demo data: the code is
+        created when the database does not have it."""
+        # sudo: only the fiscal data maintenance group creates NCMs
+        ncm_model = cls.env["l10n_br_fiscal.ncm"].sudo()
+        ncm = ncm_model.search([("code", "=", code)], limit=1) or ncm_model.create(
+            {"code": code, "name": f"NCM {code} TEST"}
+        )
+        return ncm.sudo(False)
+
+    @classmethod
     def _product(cls, code, ncm):
         product = cls.env["product.product"].create(
             {
@@ -177,7 +188,7 @@ class TestImportPurchase(AccountMoveBRCommon):
                 "default_code": code,
                 "is_storable": True,
                 "categ_id": cls.category.id,
-                "ncm_id": cls.env.ref(f"l10n_br_fiscal.{ncm}").id,
+                "ncm_id": cls._ncm(ncm).id,
                 "purchase_method": "receive",
             }
         )
