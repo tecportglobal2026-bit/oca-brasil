@@ -25,6 +25,27 @@ class Partner(models.Model):
         # not "names +=": that would extend the parent class attribute in place
         return names + ["cnpj_cpf_stripped", "legal_name", "l10n_br_ie_code"]
 
+    @api.model
+    def _l10n_br_has_br_company(self):
+        """TECPORT isolation: is any of the selected companies Brazilian?"""
+        return "BR" in self.env.companies.sudo().mapped("country_id.code")
+
+    @api.model
+    def _get_view_cache_key(self, view_id=None, view_type="form", **options):
+        key = super()._get_view_cache_key(view_id, view_type, **options)
+        if view_type == "list":
+            return key + (self._l10n_br_has_br_company(),)
+        return key
+
+    @api.model
+    def _get_view(self, view_id=None, view_type="form", **options):
+        """TECPORT isolation: no CNPJ/CPF column without a Brazilian company."""
+        arch, view = super()._get_view(view_id, view_type, **options)
+        if view_type == "list" and not self._l10n_br_has_br_company():
+            for node in arch.xpath("//field[@name='vat_formatted_cnpj']"):
+                node.set("column_invisible", "1")
+        return arch, view
+
     def _inverse_street_data(self):
         """In Brazil the address format is street_name, street_number
         (comma instead of space)"""

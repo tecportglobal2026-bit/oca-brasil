@@ -26,6 +26,11 @@ def is_br_company(company):
     )
 
 
+def has_br_company(companies):
+    """True when at least one of the selected ``companies`` is Brazilian."""
+    return any(is_br_company(company) for company in companies)
+
+
 def is_br_record(record):
     """True when the document owning ``record`` belongs to a BR company.
 

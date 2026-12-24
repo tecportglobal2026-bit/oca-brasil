@@ -20,7 +20,7 @@ from odoo.addons.l10n_br_fiscal.constants.fiscal import (
     SITUACAO_EDOC_DENEGADA,
 )
 
-from ..isolation import is_br_company, is_br_record, split_br
+from ..isolation import has_br_company, is_br_company, is_br_record, split_br
 from .constants import (
     MOVE_TO_OPERATION,
 )
@@ -358,6 +358,9 @@ class AccountMove(models.Model):
         group (and the forcing context key) change the arch.
         """
         key = super()._get_view_cache_key(view_id, view_type, **options)
+        if view_type == "list":
+            # TECPORT isolation: see _get_view
+            return key + (has_br_company(self.env.companies),)
         if view_type != "form":
             return key
         return key + (
@@ -375,6 +378,14 @@ class AccountMove(models.Model):
         elements (totals widget, tax selector) are kept for non-BR moves.
         """
         arch, view = super()._get_view(view_id, view_type, **options)
+        if view_type == "list" and not has_br_company(self.env.companies):
+            # TECPORT isolation: header buttons and column titles have no
+            # per-row condition, so they are dropped when no Brazilian company
+            # is selected.
+            for node in arch.xpath("//header/button[@name='action_check_status']"):
+                node.getparent().remove(node)
+            for node in arch.xpath("//field[@name='document_number']"):
+                node.set("column_invisible", "1")
         if view_type != "form":
             return arch, view
         arch = self.env["l10n_br_fiscal.document.line"].inject_fiscal_fields(arch)

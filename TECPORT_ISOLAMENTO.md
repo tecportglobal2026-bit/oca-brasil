@@ -81,3 +81,14 @@ Testes: `test_br_footer_amounts_follow_draft_lines` (matriz, como a LTDA) e `...
 - `l10n_br_purchase_stock` 18.0.1.2.0: custo do recebimento de importação = total da entrada menos os impostos recuperáveis.
 - Testes: caso real RAM (DUIMP 26BR0001792400-7): impostos, total 169.541,27, custo 111.184,17 e 7.634,91, IPI recuperado, fatura zera a conta em trânsito, pedido em USD; compra nacional sem mudança (760,00 / 1.032,50). 34/34 em `tecport_isolation`.
 - Fora desta versão: ICMS diferido de SC (TTD 409); dívida do fornecedor estrangeiro limitada ao valor da mercadoria (hoje a fatura lança o total da NF).
+
+## v14.2 (24/12/2026) – listas sem elementos brasileiros nas outras empresas (só tela)
+
+Achado no TEST (lista de faturas do Chile): botão "Consultar situação na SEFAZ" e coluna vazia "Número do documento".
+Quando nenhuma empresa brasileira está selecionada, deixam de aparecer:
+
+- `l10n_br_account` 18.0.4.3.1: o botão e a coluna, nas listas de faturas;
+- `l10n_br_sale` 18.0.2.1.6: a coluna de operação fiscal, nas listas de cotações e pedidos;
+- `l10n_br_base` 18.0.2.6.5: a coluna CNPJ/CPF, na lista de contatos.
+
+Com uma empresa brasileira selecionada (sozinha ou junto com outras), tudo continua como antes. Nenhum cálculo, dado ou lançamento muda.

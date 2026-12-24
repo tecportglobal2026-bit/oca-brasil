@@ -4,7 +4,7 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
-from odoo.addons.l10n_br_account.isolation import is_br_company
+from odoo.addons.l10n_br_account.isolation import has_br_company, is_br_company
 
 
 class SaleOrder(models.Model):
@@ -128,6 +128,9 @@ class SaleOrder(models.Model):
         ``l10n_br_is_br``.
         """
         key = super()._get_view_cache_key(view_id, view_type, **options)
+        if view_type == "list":
+            # TECPORT isolation: see _get_view
+            return key + (has_br_company(self.env.companies),)
         if view_type != "form":
             return key
         return key + (
@@ -138,6 +141,11 @@ class SaleOrder(models.Model):
     @api.model
     def _get_view(self, view_id=None, view_type="form", **options):
         arch, view = super()._get_view(view_id, view_type, **options)
+        if view_type == "list" and not has_br_company(self.env.companies):
+            # TECPORT isolation: no Brazilian column when no Brazilian company
+            # is selected.
+            for node in arch.xpath("//field[@name='fiscal_operation_id']"):
+                node.set("column_invisible", "1")
         if view_type != "form":
             return arch, view
         arch = self.env["sale.order.line"].inject_fiscal_fields(arch)

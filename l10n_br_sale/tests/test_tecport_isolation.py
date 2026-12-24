@@ -82,6 +82,31 @@ class TestTecportSaleIsolation(AccountTestInvoicingCommon):
         )
         self.assertFalse(order.l10n_br_is_br)
 
+    def test_fisc_007_order_list_without_br_column_for_foreign_companies(self):
+        """The fiscal operation column needs a Brazilian company selected."""
+        from lxml import etree
+
+        company_pe = self.company_data["company"]
+        company_br = self.env["res.company"].create(
+            {"name": "BR lista", "country_id": self.env.ref("base.br").id}
+        )
+        self.env.user.company_ids |= company_br
+        company_pe.country_id = self.env.ref("base.pe")
+        company_pe.account_fiscal_country_id = self.env.ref("base.pe")
+        for view in ("sale.view_quotation_tree", "sale.view_order_tree"):
+            for allowed, shown in (
+                (company_pe.ids, False),
+                (company_pe.ids + company_br.ids, True),
+            ):
+                orders = self.env["sale.order"].with_context(allowed_company_ids=allowed)
+                arch = etree.fromstring(
+                    orders.get_view(self.env.ref(view).id, "list")["arch"]
+                )
+                nodes = arch.xpath("//field[@name='fiscal_operation_id']")
+                self.assertTrue(nodes)
+                for node in nodes:
+                    self.assertEqual(not node.get("column_invisible"), shown)
+
     def test_fisc_005_sale_pdf_independent_of_active_company(self):
         """The printed Peruvian quotation keeps the native taxes cell."""
         company_br = self.env["res.company"].create(

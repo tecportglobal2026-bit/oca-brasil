@@ -243,6 +243,34 @@ class TestTecportIsolation(AccountTestInvoicingCommon):
         for node in nodes:
             self.assertIn("l10n_br_is_br", node.get("invisible") or "")
 
+    def test_fisc_007_lists_without_br_elements_for_foreign_companies(self):
+        """No Brazilian button or column when no Brazilian company is selected;
+        everything is there as soon as one is."""
+        from lxml import etree
+
+        both = [self.company_pe.id, self.company_br.id]
+        cases = (([self.company_pe.id], False), (both, True), (both[::-1], True))
+        # Twice: the second round reads the cached views
+        for allowed, shown in cases * 2:
+            env = self.env(context=dict(self.env.context, allowed_company_ids=allowed))
+            arch = etree.fromstring(env["account.move"].get_view(view_type="list")["arch"])
+            self.assertEqual(
+                bool(arch.xpath("//header/button[@name='action_check_status']")), shown
+            )
+            partner_arch = etree.fromstring(
+                env["res.partner"].get_view(view_type="list")["arch"]
+            )
+            for tree, name in (
+                (arch, "document_number"),
+                (partner_arch, "vat_formatted_cnpj"),
+            ):
+                nodes = tree.xpath(f"//field[@name='{name}']")
+                self.assertTrue(nodes)
+                for node in nodes:
+                    self.assertEqual(not node.get("column_invisible"), shown, name)
+            # the native columns stay
+            self.assertTrue(arch.xpath("//field[@name='amount_total_in_currency_signed']"))
+
     # FISC-005 (PDF) -------------------------------------------------------
     def test_fisc_005_invoice_pdf_independent_of_active_company(self):
         """The printed Peruvian invoice is the same whatever the active
