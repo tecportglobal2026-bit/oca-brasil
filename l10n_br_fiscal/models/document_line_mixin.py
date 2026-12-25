@@ -317,12 +317,14 @@ class FiscalDocumentLineMixin(models.AbstractModel):
             return {f"default_{k}": vals[k] for k in vals.keys()}
         return vals
 
-    @api.depends("fiscal_operation_id", "partner_id", "product_id")
+    @api.depends("fiscal_operation_id", "partner_id", "product_id", "ind_final")
     def _compute_fiscal_operation_line_id(self):
         for line in self:
             if line.fiscal_operation_id:
                 line.fiscal_operation_line_id = (
-                    line.fiscal_operation_id.line_definition(
+                    line.fiscal_operation_id.with_context(
+                        l10n_br_ind_final=line.ind_final
+                    ).line_definition(
                         company=line._get_company(),
                         partner=line.partner_id,
                         product=line.product_id,

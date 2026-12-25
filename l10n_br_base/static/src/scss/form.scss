@@ -20,3 +20,18 @@
         }
     }
 }
+
+// TECPORT: company of the order on the lists. Same colors as on the form:
+// highlighter orange for the head office, highlighter blue for the branch.
+.o_l10n_br_company .badge,
+.o_l10n_br_company.badge {
+    font-size: 0.8rem;
+    color: #000000 !important;
+
+    &.text-bg-warning {
+        background-color: #ff9a1f !important;
+    }
+    &.text-bg-info {
+        background-color: #45cfff !important;
+    }
+}

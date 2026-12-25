@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 TECPORT
+     License AGPL-3 - See http://www.gnu.org/licenses/agpl-3.0.html -->
+<odoo>
+    <record id="st_agreement_list" model="ir.ui.view">
+        <field name="model">l10n_br_fiscal.st.agreement</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="not is_current">
+                <field name="name" />
+                <field name="segment" />
+                <field name="state_from_ids" widget="many2many_tags" />
+                <field name="state_to_ids" widget="many2many_tags" />
+                <field name="date_start" />
+                <field name="date_end" />
+                <field name="is_current" />
+            </list>
+        </field>
+    </record>
+
+    <record id="st_agreement_form" model="ir.ui.view">
+        <field name="model">l10n_br_fiscal.st.agreement</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_view_products_to_check"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-search"
+                        >
+                            <field
+                                name="product_to_check_count"
+                                widget="statinfo"
+                                string="Produtos a conferir"
+                            />
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="segment" />
+                            <field name="active" widget="boolean_toggle" />
+                        </group>
+                        <group>
+                            <field name="date_start" />
+                            <field name="date_end" />
+                            <field name="is_current" />
+                        </group>
+                    </group>
+                    <group>
+                        <field
+                            name="state_from_ids"
+                            widget="many2many_tags"
+                            options="{'no_create': True}"
+                        />
+                        <field
+                            name="state_to_ids"
+                            widget="many2many_tags"
+                            options="{'no_create': True}"
+                        />
+                        <field
+                            name="cest_excluded_ids"
+                            widget="many2many_tags"
+                            options="{'no_create': True}"
+                            domain="[('segment', '=', segment)]"
+                        />
+                        <field
+                            name="cest_by_ncm_ids"
+                            widget="many2many_tags"
+                            options="{'no_create': True}"
+                            domain="[('segment', '=', segment)]"
+                        />
+                        <field name="note" />
+                    </group>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="st_agreement_action" model="ir.actions.act_window">
+        <field name="name">Acordos de ST entre estados</field>
+        <field name="res_model">l10n_br_fiscal.st.agreement</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Cadastre um acordo de ST</p>
+            <p>
+                O acordo diz quais mercadorias têm ST, de qual estado para qual
+                estado e até quando. O pedido de venda usa o acordo em vigor no dia.
+            </p>
+        </field>
+    </record>
+
+    <record id="difal_st_rate_list" model="ir.ui.view">
+        <field name="model">l10n_br_fiscal.difal.st.rate</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="state_id" options="{'no_create': True}" />
+                <field name="icmsst_tax_id" options="{'no_create': True}" />
+                <field name="icmsfcpst_tax_id" options="{'no_create': True}" />
+            </list>
+        </field>
+    </record>
+
+    <record id="difal_st_rate_action" model="ir.actions.act_window">
+        <field name="name">Alíquotas do DIFAL ST</field>
+        <field name="res_model">l10n_br_fiscal.difal.st.rate</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="product_template_st_check_list" model="ir.ui.view">
+        <field name="name">product.template.st.check.list</field>
+        <field name="model">product.template</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list multi_edit="1" create="0">
+                <field name="default_code" readonly="1" />
+                <field name="name" readonly="1" />
+                <field name="ncm_id" readonly="1" />
+                <field name="cest_id" options="{'no_create': True}" />
+                <field name="l10n_br_st_checked" />
+            </list>
+        </field>
+    </record>
+
+    <menuitem
+        id="st_agreement_menu"
+        action="st_agreement_action"
+        groups="l10n_br_fiscal.group_manager"
+        parent="tax_icms_config_menu"
+        sequence="30"
+    />
+    <menuitem
+        id="difal_st_rate_menu"
+        action="difal_st_rate_action"
+        groups="l10n_br_fiscal.group_manager"
+        parent="tax_icms_config_menu"
+        sequence="40"
+    />
+</odoo>

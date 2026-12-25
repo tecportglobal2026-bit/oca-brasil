@@ -17,6 +17,7 @@ from ..constants.fiscal import (
     TAX_DOMAIN_ICMS_ST,
 )
 from ..constants.icms import ICMS_ORIGIN_TAX_IMPORTED
+from .st_agreement import DIFAL_FISCAL_TYPES
 
 VIEW = """
 <page name="uf_{0}" string="{1}">
@@ -340,6 +341,15 @@ class ICMSRegulation(models.Model):
         tax_definitions = self._tax_definition_search(
             domain, ncm, nbm, cest, product, ind_final
         )
+        if (
+            ind_final == FINAL_CUSTOMER_YES
+            and self.env["l10n_br_fiscal.st.agreement"]._in_use()
+        ):
+            # TECPORT: a sale for consumption does not bear the ST of a resale;
+            # only a rule made for the final consumer applies.
+            tax_definitions = tax_definitions.filtered(
+                lambda d: d.ind_final == FINAL_CUSTOMER_YES
+            )
         return tax_definitions
 
     def map_tax_def_icms_difal(
@@ -471,6 +481,23 @@ class ICMSRegulation(models.Model):
         )
 
         icms_taxes |= icms_def_taxes.mapped("tax_id")
+
+        # TECPORT: DIFAL ST of the sales for consumption to another state
+        if (
+            operation_line
+            and operation_line.fiscal_operation_id.fiscal_type in DIFAL_FISCAL_TYPES
+        ):
+            difal_taxes, _message = self.env[
+                "l10n_br_fiscal.st.agreement"
+            ]._get_difal_st(company, partner, product, ncm, cest, ind_final)
+            if difal_taxes:
+                icms_taxes = (
+                    icms_taxes.filtered(
+                        lambda t: t.tax_domain
+                        not in (TAX_DOMAIN_ICMS_ST, TAX_DOMAIN_ICMS_FCP_ST)
+                    )
+                    | difal_taxes
+                )
 
         return icms_taxes, icms_def_taxes
 

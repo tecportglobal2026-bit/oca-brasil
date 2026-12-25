@@ -14,6 +14,7 @@ from ..constants.fiscal import (
     OPERATION_STATE,
     OPERATION_STATE_DEFAULT,
 )
+from .st_agreement import DIFAL_FISCAL_TYPES
 
 
 class Operation(models.Model):
@@ -272,14 +273,25 @@ class Operation(models.Model):
         if not company.icms_regulation_id or not product:
             return False
 
+        # TECPORT: the line of the document knows if it is for consumption;
+        # without it, what counts is the register of the customer.
+        ind_final = self.env.context.get("l10n_br_ind_final") or partner.ind_final
+        if self.fiscal_type in DIFAL_FISCAL_TYPES:
+            difal_taxes, _message = self.env[
+                "l10n_br_fiscal.st.agreement"
+            ]._get_difal_st(company, partner, product, ind_final=ind_final)
+            if difal_taxes:
+                return True
+
         return bool(
-            company.icms_regulation_id._map_tax_def_icmsst(
+            company.icms_regulation_id.sudo()._map_tax_def_icmsst(
                 company,
                 partner,
                 product,
                 ncm=product.ncm_id,
                 nbm=product.nbm_id,
                 cest=product.cest_id,
+                ind_final=ind_final,
             )
         )
 

@@ -9,6 +9,10 @@ from odoo import Command, _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import frozendict
 
+from odoo.addons.l10n_br_base.list_columns import (
+    is_br_main_company,
+    set_default_columns,
+)
 from odoo.addons.l10n_br_fiscal.constants.fiscal import (
     DOCUMENT_ISSUER_COMPANY,
     DOCUMENT_ISSUER_PARTNER,
@@ -19,6 +23,8 @@ from odoo.addons.l10n_br_fiscal.constants.fiscal import (
     MODELO_FISCAL_NFE,
     SITUACAO_EDOC_DENEGADA,
 )
+
+from odoo.addons.l10n_br_fiscal.view_lock import FISCAL_GROUP, lock_fiscal_fields
 
 from ..isolation import has_br_company, is_br_company, is_br_record, split_br
 from .constants import (
@@ -369,12 +375,16 @@ class AccountMove(models.Model):
         key = super()._get_view_cache_key(view_id, view_type, **options)
         if view_type == "list":
             # TECPORT isolation: see _get_view
-            return key + (has_br_company(self.env.companies),)
+            return key + (
+                has_br_company(self.env.companies),
+                is_br_main_company(self.env),
+            )
         if view_type != "form":
             return key
         return key + (
             self.env.user.has_group("l10n_br_account.group_line_fiscal_detail"),
             bool(self.env.context.get("force_line_fiscal_detail")),
+            self.env.user.has_group(FISCAL_GROUP),
         )
 
     @api.model
@@ -397,6 +407,22 @@ class AccountMove(models.Model):
                 node.set("column_invisible", "1")
             for node in arch.xpath("//button[@name='open_fiscal_document']"):
                 node.set("column_invisible", "1")
+        if (
+            view_type == "list"
+            and is_br_main_company(self.env)
+            and arch.xpath("./field[@name='status_in_payment']")
+        ):
+            set_default_columns(
+                arch,
+                {
+                    "document_number",
+                    "invoice_date",
+                    "invoice_date_due",
+                    "amount_total_in_currency_signed",
+                    "status_in_payment",
+                },
+                fixed_to_hide={"fiscal_operation_id"},
+            )
         if view_type != "form":
             return arch, view
         arch = self.env["l10n_br_fiscal.document.line"].inject_fiscal_fields(arch)
@@ -416,6 +442,19 @@ class AccountMove(models.Model):
         ):
             for sub_tree_node in arch.xpath("//field[@name='invoice_line_ids']/list"):
                 sub_tree_node.attrib["editable"] = ""
+
+        if not self.env.user.has_group(FISCAL_GROUP):
+            # TECPORT: on the invoices of customers only the fiscal team
+            # changes the taxes; the bills of suppliers are not affected.
+            sale_types = "('out_invoice', 'out_refund')"
+            lock_fiscal_fields(
+                arch,
+                self.env,
+                ["//field[@name='invoice_line_ids']"],
+                f"parent.l10n_br_is_br and parent.move_type in {sale_types}",
+                ["ind_final"],
+                f"l10n_br_is_br and move_type in {sale_types}",
+            )
 
         return arch, view
 
@@ -1008,7 +1047,38 @@ class AccountMove(models.Model):
             move.ensure_one_doc()
             return move.fiscal_document_id.action_view_invoice()
 
+    def _l10n_br_check_st_accounting(self):
+        """TECPORT: the ST and the FCP ST charged on the note must be booked.
+
+        Without an accounting tax the value would be on the NF-e and neither on
+        the receivable nor on the tax to pay, with no error anywhere.
+        """
+        for move in self:
+            if not is_br_record(move) or move.move_type not in (
+                "out_invoice",
+                "out_refund",
+            ):
+                continue
+            for line in move.invoice_line_ids.filtered("fiscal_operation_line_id"):
+                for tax in line.fiscal_tax_ids:
+                    if tax.tax_domain not in ("icmsst", "icmsfcpst"):
+                        continue
+                    if line[f"{tax.tax_domain}_value"] and not (
+                        tax._account_taxes(move.company_id) & line.tax_ids
+                    ):
+                        raise UserError(
+                            _(
+                                "O valor de %(tax)s do produto %(product)s não tem "
+                                "imposto contábil. Em Impostos > Grupos de impostos, "
+                                "ligue um grupo contábil ao grupo fiscal %(group)s.",
+                                tax=tax.name,
+                                product=line.product_id.display_name,
+                                group=tax.tax_group_id.name,
+                            )
+                        )
+
     def _post(self, soft=True):
+        self._l10n_br_check_st_accounting()
         for move in self.with_context(skip_post=True):
             move.fiscal_document_ids.filtered(
                 lambda d: d.document_type_id

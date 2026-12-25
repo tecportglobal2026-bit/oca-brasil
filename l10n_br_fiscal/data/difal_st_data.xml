@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 TECPORT
+     License AGPL-3 - See http://www.gnu.org/licenses/agpl-3.0.html -->
+<odoo>
+    <record id="tax_difal_st_12" model="l10n_br_fiscal.tax">
+        <field name="name">DIFAL ST 12%</field>
+        <field name="tax_base_type">percent</field>
+        <field name="percent_amount">12</field>
+        <field name="tax_group_id" ref="tax_group_icmsst" />
+        <field name="cst_in_id" ref="cst_icms_10" />
+        <field name="cst_out_id" ref="cst_icms_10" />
+        <field name="percent_reduction">0</field>
+        <field name="icmsst_mva_percent">0</field>
+        <field name="percent_debit_credit">0</field>
+        <field name="value_amount">0</field>
+        <field name="icmsst_value">0</field>
+        <field name="icmsst_base_type">6</field>
+        <field name="is_difal_st" eval="True" />
+    </record>
+    <record id="tax_difal_st_17" model="l10n_br_fiscal.tax">
+        <field name="name">DIFAL ST 17%</field>
+        <field name="tax_base_type">percent</field>
+        <field name="percent_amount">17</field>
+        <field name="tax_group_id" ref="tax_group_icmsst" />
+        <field name="cst_in_id" ref="cst_icms_10" />
+        <field name="cst_out_id" ref="cst_icms_10" />
+        <field name="percent_reduction">0</field>
+        <field name="icmsst_mva_percent">0</field>
+        <field name="percent_debit_credit">0</field>
+        <field name="value_amount">0</field>
+        <field name="icmsst_value">0</field>
+        <field name="icmsst_base_type">6</field>
+        <field name="is_difal_st" eval="True" />
+    </record>
+    <record id="tax_difal_st_18" model="l10n_br_fiscal.tax">
+        <field name="name">DIFAL ST 18%</field>
+        <field name="tax_base_type">percent</field>
+        <field name="percent_amount">18</field>
+        <field name="tax_group_id" ref="tax_group_icmsst" />
+        <field name="cst_in_id" ref="cst_icms_10" />
+        <field name="cst_out_id" ref="cst_icms_10" />
+        <field name="percent_reduction">0</field>
+        <field name="icmsst_mva_percent">0</field>
+        <field name="percent_debit_credit">0</field>
+        <field name="value_amount">0</field>
+        <field name="icmsst_value">0</field>
+        <field name="icmsst_base_type">6</field>
+        <field name="is_difal_st" eval="True" />
+    </record>
+    <record id="tax_difal_st_19" model="l10n_br_fiscal.tax">
+        <field name="name">DIFAL ST 19%</field>
+        <field name="tax_base_type">percent</field>
+        <field name="percent_amount">19</field>
+        <field name="tax_group_id" ref="tax_group_icmsst" />
+        <field name="cst_in_id" ref="cst_icms_10" />
+        <field name="cst_out_id" ref="cst_icms_10" />
+        <field name="percent_reduction">0</field>
+        <field name="icmsst_mva_percent">0</field>
+        <field name="percent_debit_credit">0</field>
+        <field name="value_amount">0</field>
+        <field name="icmsst_value">0</field>
+        <field name="icmsst_base_type">6</field>
+        <field name="is_difal_st" eval="True" />
+    </record>
+    <record id="tax_difal_st_19_5" model="l10n_br_fiscal.tax">
+        <field name="name">DIFAL ST 19,5%</field>
+        <field name="tax_base_type">percent</field>
+        <field name="percent_amount">19.5</field>
+        <field name="tax_group_id" ref="tax_group_icmsst" />
+        <field name="cst_in_id" ref="cst_icms_10" />
+        <field name="cst_out_id" ref="cst_icms_10" />
+        <field name="percent_reduction">0</field>
+        <field name="icmsst_mva_percent">0</field>
+        <field name="percent_debit_credit">0</field>
+        <field name="value_amount">0</field>
+        <field name="icmsst_value">0</field>
+        <field name="icmsst_base_type">6</field>
+        <field name="is_difal_st" eval="True" />
+    </record>
+    <record id="tax_difal_st_20" model="l10n_br_fiscal.tax">
+        <field name="name">DIFAL ST 20%</field>
+        <field name="tax_base_type">percent</field>
+        <field name="percent_amount">20</field>
+        <field name="tax_group_id" ref="tax_group_icmsst" />
+        <field name="cst_in_id" ref="cst_icms_10" />
+        <field name="cst_out_id" ref="cst_icms_10" />
+        <field name="percent_reduction">0</field>
+        <field name="icmsst_mva_percent">0</field>
+        <field name="percent_debit_credit">0</field>
+        <field name="value_amount">0</field>
+        <field name="icmsst_value">0</field>
+        <field name="icmsst_base_type">6</field>
+        <field name="is_difal_st" eval="True" />
+    </record>
+    <record id="tax_difal_st_20_5" model="l10n_br_fiscal.tax">
+        <field name="name">DIFAL ST 20,5%</field>
+        <field name="tax_base_type">percent</field>
+        <field name="percent_amount">20.5</field>
+        <field name="tax_group_id" ref="tax_group_icmsst" />
+        <field name="cst_in_id" ref="cst_icms_10" />
+        <field name="cst_out_id" ref="cst_icms_10" />
+        <field name="percent_reduction">0</field>
+        <field name="icmsst_mva_percent">0</field>
+        <field name="percent_debit_credit">0</field>
+        <field name="value_amount">0</field>
+        <field name="icmsst_value">0</field>
+        <field name="icmsst_base_type">6</field>
+        <field name="is_difal_st" eval="True" />
+    </record>
+    <record id="tax_difal_st_21" model="l10n_br_fiscal.tax">
+        <field name="name">DIFAL ST 21%</field>
+        <field name="tax_base_type">percent</field>
+        <field name="percent_amount">21</field>
+        <field name="tax_group_id" ref="tax_group_icmsst" />
+        <field name="cst_in_id" ref="cst_icms_10" />
+        <field name="cst_out_id" ref="cst_icms_10" />
+        <field name="percent_reduction">0</field>
+        <field name="icmsst_mva_percent">0</field>
+        <field name="percent_debit_credit">0</field>
+        <field name="value_amount">0</field>
+        <field name="icmsst_value">0</field>
+        <field name="icmsst_base_type">6</field>
+        <field name="is_difal_st" eval="True" />
+    </record>
+    <record id="tax_difal_st_22" model="l10n_br_fiscal.tax">
+        <field name="name">DIFAL ST 22%</field>
+        <field name="tax_base_type">percent</field>
+        <field name="percent_amount">22</field>
+        <field name="tax_group_id" ref="tax_group_icmsst" />
+        <field name="cst_in_id" ref="cst_icms_10" />
+        <field name="cst_out_id" ref="cst_icms_10" />
+        <field name="percent_reduction">0</field>
+        <field name="icmsst_mva_percent">0</field>
+        <field name="percent_debit_credit">0</field>
+        <field name="value_amount">0</field>
+        <field name="icmsst_value">0</field>
+        <field name="icmsst_base_type">6</field>
+        <field name="is_difal_st" eval="True" />
+    </record>
+    <record id="tax_difal_st_22_5" model="l10n_br_fiscal.tax">
+        <field name="name">DIFAL ST 22,5%</field>
+        <field name="tax_base_type">percent</field>
+        <field name="percent_amount">22.5</field>
+        <field name="tax_group_id" ref="tax_group_icmsst" />
+        <field name="cst_in_id" ref="cst_icms_10" />
+        <field name="cst_out_id" ref="cst_icms_10" />
+        <field name="percent_reduction">0</field>
+        <field name="icmsst_mva_percent">0</field>
+        <field name="percent_debit_credit">0</field>
+        <field name="value_amount">0</field>
+        <field name="icmsst_value">0</field>
+        <field name="icmsst_base_type">6</field>
+        <field name="is_difal_st" eval="True" />
+    </record>
+    <record id="tax_difal_st_23" model="l10n_br_fiscal.tax">
+        <field name="name">DIFAL ST 23%</field>
+        <field name="tax_base_type">percent</field>
+        <field name="percent_amount">23</field>
+        <field name="tax_group_id" ref="tax_group_icmsst" />
+        <field name="cst_in_id" ref="cst_icms_10" />
+        <field name="cst_out_id" ref="cst_icms_10" />
+        <field name="percent_reduction">0</field>
+        <field name="icmsst_mva_percent">0</field>
+        <field name="percent_debit_credit">0</field>
+        <field name="value_amount">0</field>
+        <field name="icmsst_value">0</field>
+        <field name="icmsst_base_type">6</field>
+        <field name="is_difal_st" eval="True" />
+    </record>
+    <!-- Editable by the fiscal team: never overwritten by an update -->
+    <data noupdate="1">
+        <record id="difal_st_rate_rj" model="l10n_br_fiscal.difal.st.rate">
+            <field name="state_id" ref="base.state_br_rj" />
+            <field name="icmsst_tax_id" ref="tax_difal_st_20" />
+            <field name="icmsfcpst_tax_id" ref="tax_icmsfcp_st_2" />
+        </record>
+        <record id="st_agreement_41_2008" model="l10n_br_fiscal.st.agreement">
+            <field name="name">Protocolo ICMS 41/2008 (autopeças)</field>
+            <field name="segment">01</field>
+            <field name="state_from_ids" eval="[Command.set([ref('base.state_br_sp')])]" />
+            <field name="state_to_ids" eval="[Command.set([ref('base.state_br_ac'), ref('base.state_br_al'), ref('base.state_br_am'), ref('base.state_br_ap'), ref('base.state_br_ba'), ref('base.state_br_ma'), ref('base.state_br_mt'), ref('base.state_br_mg'), ref('base.state_br_pa'), ref('base.state_br_pb'), ref('base.state_br_pi'), ref('base.state_br_pr'), ref('base.state_br_rj'), ref('base.state_br_rr'), ref('base.state_br_df')])]" />
+            <field name="date_end">2026-09-30</field>
+            <field name="cest_excluded_ids" eval="[Command.set([ref('cest_101900'), ref('cest_106201'), ref('cest_111200'), ref('cest_112700'), ref('cest_112800'), ref('cest_199900')])]" />
+            <field name="note">São Paulo saiu do acordo em 01/10/2026 (Protocolo ICMS 93/2026).</field>
+        </record>
+    </data>
+</odoo>

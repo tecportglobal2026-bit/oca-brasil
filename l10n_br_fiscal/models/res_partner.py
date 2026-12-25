@@ -9,6 +9,7 @@ from odoo import api, fields, models
 from ..constants.fiscal import (
     FINAL_CUSTOMER,
     FINAL_CUSTOMER_NO,
+    FINAL_CUSTOMER_YES,
     NFE_IND_IE_DEST,
     NFE_IND_IE_DEST_2,
     NFE_IND_IE_DEST_9,
@@ -23,10 +24,39 @@ class ResPartner(models.Model):
     _inherit = "res.partner"
 
     @api.model
+    def _l10n_br_is_new_customer(self):
+        """TECPORT: a customer registered by a Brazilian company.
+
+        Only when it is known to be a customer (Customers menus, sales orders,
+        customer invoices, opportunities). A supplier marked as final consumer
+        would change the ICMS base, hence the cost, of the purchases.
+        """
+        context = self.env.context
+        return self.env.company.country_id.code == "BR" and bool(
+            context.get("res_partner_search_mode") == "customer"
+            or context.get("default_customer_rank")
+        )
+
+    @api.model
+    def _default_ind_final(self):
+        return (
+            FINAL_CUSTOMER_YES
+            if self._l10n_br_is_new_customer()
+            else FINAL_CUSTOMER_NO
+        )
+
+    @api.model
     def _default_fiscal_profile_id(self, is_company=False):
         """Define o valor padão para o campo tipo fiscal, por padrão pega
         o tipo fiscal para não contribuinte já que quando é criado um novo
         parceiro o valor do campo is_company é false"""
+        if is_company and self._l10n_br_is_new_customer():
+            # TECPORT: the rule is a taxpayer; anything else is an exception
+            profile = self.env.ref(
+                "l10n_br_fiscal.partner_fiscal_profile_cnt", raise_if_not_found=False
+            )
+            if profile:
+                return profile
         return self.env["l10n_br_fiscal.partner.profile"].search(
             [("default", "=", True), ("is_company", "=", is_company)], limit=1
         )
@@ -85,10 +115,18 @@ class ResPartner(models.Model):
         string="Tipo de Entidade Governamental",
     )
 
+    l10n_br_difal_requested = fields.Boolean(
+        string="Recolher o DIFAL pelo cliente",
+        tracking=True,
+        help="O cliente, contribuinte de outro estado, pede que a empresa recolha "
+        "o DIFAL e cobre na nota. Marcado, o DIFAL ST é calculado em todos os "
+        "produtos vendidos para consumo, mesmo com NCM sem ST.",
+    )
+
     ind_final = fields.Selection(
         selection=FINAL_CUSTOMER,
         string="Final Consumption Operation",
-        default=FINAL_CUSTOMER_NO,
+        default=lambda self: self._default_ind_final(),
         tracking=True,
     )
 
@@ -203,6 +241,7 @@ class ResPartner(models.Model):
             "ind_ie_dest",
             "fiscal_profile_id",
             "ind_final",
+            "l10n_br_difal_requested",
             "l10n_br_ie_code",
             "l10n_br_im_code",
         ]

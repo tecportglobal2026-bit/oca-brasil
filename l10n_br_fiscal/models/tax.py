@@ -244,6 +244,12 @@ class Tax(models.Model):
         default=ICMS_ST_BASE_TYPE_DEFAULT,
     )
 
+    is_difal_st = fields.Boolean(
+        string="DIFAL ST",
+        help="TECPORT: diferencial de alíquotas retido na nota, com a base "
+        "por dentro, na venda para consumo a contribuinte de outro estado.",
+    )
+
     icmsst_mva_percent = fields.Float(
         string="MVA Percent",
         digits="Fiscal Tax Percent",
@@ -707,7 +713,52 @@ class Tax(models.Model):
         return self._compute_tax(tax, taxes_dict, **kwargs)
 
     @api.model
+    def _compute_difal_st(self, tax, taxes_dict, **kwargs):
+        """TECPORT: DIFAL withheld by the seller (sale for consumption).
+
+        base = (operation - own ICMS) / (1 - (internal rate + FCP))
+        value = base x internal rate - own ICMS
+
+        Base "por dentro", as in the answer 31/2026 of the SEFAZ-RJ; the FCP
+        belongs to the internal burden and has its own line.
+        """
+        company = kwargs.get("company")
+        currency = kwargs.get("currency") or company.currency_id
+        tax_dict = taxes_dict[tax.tax_domain]
+        icms_dict = taxes_dict.get("icms", {})
+        icms_value = icms_dict.get("tax_value", 0.00)
+        operation_type = self._fiscal_operation_type(kwargs.get("operation_line"))
+        icms_dict["cst_id"] = tax.cst_from_tax(operation_type)
+        operation = (
+            currency.round(
+                kwargs.get("fiscal_price", 0.00) * kwargs.get("fiscal_quantity", 0.00)
+            )
+            + taxes_dict.get("ipi", {}).get("tax_value", 0.00)
+            + (kwargs.get("freight_value") or 0.00)
+            + (kwargs.get("insurance_value") or 0.00)
+            + (kwargs.get("other_value") or 0.00)
+            - (kwargs.get("discount_value") or 0.00)
+        )
+        fcp = sum(
+            self.filtered(lambda t: t.tax_domain == "icmsfcpst").mapped(
+                "percent_amount"
+            )
+        )
+        tax_dict["base"] = currency.round(
+            (operation - icms_value) / (1 - (tax.percent_amount + fcp) / 100)
+        )
+        tax_dict["icmsst_mva_percent"] = 0.00
+        tax_dict["percent_amount"] = tax.percent_amount
+        tax_dict = self._compute_tax(tax, taxes_dict, **kwargs)
+        tax_dict["tax_value"] = max(
+            currency.round(tax_dict["tax_value"] - icms_value), 0.00
+        )
+        return tax_dict
+
+    @api.model
     def _compute_icmsst(self, tax, taxes_dict, **kwargs):
+        if tax.is_difal_st:
+            return self._compute_difal_st(tax, taxes_dict, **kwargs)
         company = kwargs.get("company")
         currency = kwargs.get("currency", company.currency_id)
         operation_line = kwargs.get("operation_line")

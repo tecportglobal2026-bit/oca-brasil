@@ -100,3 +100,21 @@ Com uma empresa brasileira selecionada (sozinha ou junto com outras), tudo conti
 - Tela: "Situação do documento" e "Import Declaration to Entry NF-e" (menu Ações) só para usuários com o grupo Fiscal brasileiro; a lista de faturas não tem mais o espaço vazio do ícone fiscal sem empresa BR selecionada.
 - Imposto "dedutível" de empresa BR pode ter só a linha de -100% (criar, editar e duplicar pela tela). Antes o Odoo recusava e era preciso usar o shell. Impostos normais e de outros países continuam com a regra do Odoo.
 - Testes: 39/39 em `tecport_isolation` (RAM em USD: saldo do fornecedor 95.681,11; parcelas; compra nacional sem baixa; NFS-e 143: ISS 839,00, PIS 276,87, COFINS 1.275,28).
+
+## v16 (25/12/2026) – DIFAL ST automático e campos fiscais bloqueados (só empresas BR)
+
+- `l10n_br_fiscal` 18.0.12.6.0:
+  - tabela "Acordos de ST entre estados" (Fiscal → Configuração → ICMS): segmento (lista de CEST/NCM do Convênio ICMS 142/2018, já no módulo), estados de origem e destino, vigência e exceções. Vem com o Protocolo ICMS 41/2008 (autopeças), encerrado para São Paulo em 30/09/2026 (Protocolo ICMS 93/2026). As edições feitas na tela não são sobrescritas por atualização;
+  - tabela "Alíquotas do DIFAL ST" por estado de destino (vem com RJ: 20% + FCP 2%);
+  - cliente: campo "Recolher o DIFAL pelo cliente" (só o grupo fiscal vê): calcula em todos os NCM;
+  - cliente novo cadastrado por empresa brasileira pelo menu Clientes, pedido de venda, fatura de cliente ou oportunidade: perfil "Contribuinte" e "Operação com consumidor final" = Sim. Fornecedores e outros países mantêm o padrão anterior;
+  - cálculo com base por dentro: base = (operação − ICMS próprio) ÷ (1 − alíquota interna − FCP);
+  - vale só na venda para consumo (e na devolução dela), para contribuinte de outro estado. A venda para consumo deixa de usar a ST de revenda (MVA). Linha com CFOP de ST (6403) escolhida automaticamente.
+- `l10n_br_base` 18.0.2.7.0: não deixa salvar duas empresas brasileiras ativas com o mesmo Nome, cidade e estado (sem diferenciar acento, maiúscula ou pontuação); o usuário diferencia no Nome, e a Razão Social fica como registrada, porque sai na NF-e. Ao digitar o Nome, a Razão Social em branco recebe o mesmo texto (sem " - FILIAL/MATRIZ/UNIDADE ..." e sem o que vier depois de "LTDA - ", "S/A - " ou "EIRELI - ", salvo ME/EPP/EM ...); mudar o Nome depois não a altera, e ela nunca é salva em branco. Só com empresa BR ativa e contato do Brasil. A lista tem uma só coluna CNPJ/CPF, e a do Odoo vira "Documento (todos os países)". O cartão do contato mostra o CNPJ/CPF (retirado da tela sem empresa BR ativa). Cadastros antigos só são conferidos quando alterados.
+- `l10n_br_sale` 18.0.2.2.0 e `l10n_br_account` 18.0.4.5.0: quem não é do grupo fiscal vê, mas não altera, a linha da operação, CFOP, impostos e consumidor final, no pedido de venda e na fatura de cliente. Faturas de fornecedor não mudam. O pedido avisa quando falta CEST ou alíquota.
+- `l10n_br_account`: FCP-ST ligado ao imposto contábil no plano padrão; a fatura com ST ou FCP-ST sem imposto contábil não é confirmada (antes o valor sumia do lançamento).
+- Testes: NF 4015 (157,30), NF 3954 (487,53) e NF 4044 (176.744,61) iguais às notas emitidas; vendedor sem grupo fiscal; acordo vencido; fatura lançada. 57/57 em `tecport_isolation`.
+
+## v16: colunas padrão e lista no lugar dos cartões
+
+Com empresa PRINCIPAL brasileira, as listas de contatos, pedidos de venda, pedidos de compra e faturas abrem só com as colunas combinadas (as outras ficam opcionais), e contatos e produtos abrem em lista. É calculado na leitura (`_get_view` e `_get_action_dict`): nada é gravado nas telas nem nas ações, que são compartilhadas. Com empresa principal de outro país, mesmo com uma brasileira também marcada, nada muda. Nos pedidos de venda e de compra, o nome da empresa aparece no topo em destaque (laranja = matriz, azul = filial), só em pedidos de empresa brasileira. Testes: `test_list_columns.py`.

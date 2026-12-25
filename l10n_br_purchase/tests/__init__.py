@@ -8,3 +8,4 @@ from . import test_purchase_order_edition
 from . import test_purchase_report
 from . import test_search_filters
 from . import test_tecport_isolation
+from . import test_list_columns

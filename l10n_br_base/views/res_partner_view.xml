@@ -27,13 +27,24 @@
                     optional="show"
                     invisible="not show_br_vat_format"
                 />
-                <field
-                    name="vat"
-                    string="VAT"
-                    optional="hide"
-                    invisible="show_br_vat_format"
-                />
             </field>
+        </field>
+    </record>
+
+    <!-- TECPORT: units of a company have the same name: the CNPJ on the card
+         tells them apart. Taken out by _get_view when no BR company is active -->
+    <record id="l10n_br_base_res_partner_kanban" model="ir.ui.view">
+        <field name="name">l10n_br_base.res.partner.kanban</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.res_partner_kanban_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='display_name']/.." position="after">
+                <field
+                    name="vat_formatted_cnpj"
+                    class="text-muted"
+                    invisible="not show_br_vat_format"
+                />
+            </xpath>
         </field>
     </record>
 

@@ -6,6 +6,7 @@ from . import res_country
 from . import party_mixin
 from . import res_partner_bank
 from . import res_partner
+from . import ir_actions_act_window
 from . import state_tax_numbers
 from . import res_company
 from . import res_config_settings

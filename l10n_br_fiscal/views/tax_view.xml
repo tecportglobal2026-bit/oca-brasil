@@ -58,6 +58,7 @@
                             name="icmsst_base_type"
                             invisible="tax_domain != 'icmsst'"
                         />
+                        <field name="is_difal_st" invisible="tax_domain != 'icmsst'" />
                         <field
                             name="icmsst_mva_percent"
                             invisible="tax_domain != 'icmsst' and icmsst_base_type != '4'"

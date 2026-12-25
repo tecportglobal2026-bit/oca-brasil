@@ -41,10 +41,13 @@ class TestSaleOrderEdition(TransactionCase):
         cls.product = cls.env.ref("product.product_product_27")
         cls.fiscal_operation = cls.env.ref("l10n_br_fiscal.fo_venda")
         cls.fiscal_operation_line = cls.env.ref("l10n_br_fiscal.fo_venda_venda")
+        # TECPORT: only the fiscal team picks the line of the operation by hand
+        # (the lock itself is tested in test_difal_st.py)
+        cls.env.user.groups_id += cls.env.ref("l10n_br_fiscal.group_user")
         new_test_user(
             cls.env,
             login="l10n_br_sale_salesman",
-            groups="sales_team.group_sale_salesman",
+            groups="sales_team.group_sale_salesman,l10n_br_fiscal.group_user",
             company_id=cls.company.id,
         )
         # Ensure the company has a warehouse when stock is installed.

@@ -1,10 +1,16 @@
 # Copyright (C) 2009  Renato Lima - Akretion
 # Copyright (C) 2012  Raphaël Valyi - Akretion
 # License AGPL-3 - See http://www.gnu.org/licenses/agpl-3.0.html
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.l10n_br_base.list_columns import (
+    highlight_company,
+    is_br_main_company,
+    set_default_columns,
+)
 from odoo.addons.l10n_br_account.isolation import has_br_company, is_br_company
+from odoo.addons.l10n_br_fiscal.view_lock import FISCAL_GROUP, lock_fiscal_fields
 
 
 class SaleOrder(models.Model):
@@ -114,10 +120,72 @@ class SaleOrder(models.Model):
         "visibility of every Brazilian element of the form.",
     )
 
+    l10n_br_company_name = fields.Char(
+        string="Empresa do pedido",
+        related="company_id.name",
+        help="TECPORT: highlighted on the order, to see at once which company "
+        "it belongs to.",
+    )
+
+    l10n_br_is_branch = fields.Boolean(
+        string="Pedido de filial",
+        compute="_compute_l10n_br_is_branch",
+    )
+
+    @api.depends("company_id")
+    def _compute_l10n_br_is_branch(self):
+        for order in self:
+            order.l10n_br_is_branch = bool(order.company_id.sudo().parent_id)
+
     @api.depends("company_id.account_fiscal_country_id", "company_id.country_id")
     def _compute_l10n_br_is_br(self):
         for order in self:
             order.l10n_br_is_br = is_br_company(order.company_id)
+
+    l10n_br_st_warning = fields.Text(compute="_compute_l10n_br_st_warning")
+
+    @api.depends(
+        "partner_id",
+        "ind_final",
+        "company_id",
+        "fiscal_operation_id",
+        "order_line.product_id",
+        "order_line.fiscal_operation_line_id",
+    )
+    def _compute_l10n_br_st_warning(self):
+        """TECPORT: tell what is missing for the DIFAL ST to be computed."""
+        agreement = self.env["l10n_br_fiscal.st.agreement"]
+        for order in self:
+            messages = []
+            if (
+                is_br_company(order.company_id)
+                and order.fiscal_operation_id.fiscal_type == "sale"
+                and order.state in ("draft", "sent")
+            ):
+                no_rule = order.order_line.filtered(
+                    lambda ln: ln.product_id
+                    and ln.fiscal_operation_id
+                    and not ln.fiscal_operation_line_id
+                ).product_id
+                for product in no_rule:
+                    messages.append(
+                        _(
+                            "%s: nenhuma regra fiscal serve para este produto e "
+                            "este cliente. O fiscal precisa conferir o Tipo fiscal "
+                            "do produto e o Perfil fiscal do cliente.",
+                            product.display_name,
+                        )
+                    )
+                for product in order.order_line.product_id:
+                    _taxes, message = agreement._get_difal_st(
+                        order.company_id,
+                        order.partner_id,
+                        product,
+                        ind_final=order.ind_final,
+                    )
+                    if message:
+                        messages.append(message)
+            order.l10n_br_st_warning = "\n".join(messages) or False
 
     @api.model
     def _get_view_cache_key(self, view_id=None, view_type="form", **options):
@@ -130,12 +198,17 @@ class SaleOrder(models.Model):
         key = super()._get_view_cache_key(view_id, view_type, **options)
         if view_type == "list":
             # TECPORT isolation: see _get_view
-            return key + (has_br_company(self.env.companies),)
+            return key + (
+                has_br_company(self.env.companies),
+                is_br_main_company(self.env),
+                len(self.env.companies) > 1,
+            )
         if view_type != "form":
             return key
         return key + (
             self.env.user.has_group("l10n_br_sale.group_line_fiscal_detail"),
             bool(self.env.context.get("force_line_fiscal_detail_edition")),
+            self.env.user.has_group(FISCAL_GROUP),
         )
 
     @api.model
@@ -146,6 +219,13 @@ class SaleOrder(models.Model):
             # is selected.
             for node in arch.xpath("//field[@name='fiscal_operation_id']"):
                 node.set("column_invisible", "1")
+        if view_type == "list" and is_br_main_company(self.env):
+            set_default_columns(
+                arch,
+                {"date_order", "create_date", "user_id", "amount_total", "state"},
+                fixed_to_hide={"fiscal_operation_id", "company_id"},
+            )
+            highlight_company(arch, show=len(self.env.companies) > 1)
         if view_type != "form":
             return arch, view
         arch = self.env["sale.order.line"].inject_fiscal_fields(arch)
@@ -163,6 +243,16 @@ class SaleOrder(models.Model):
             for sub_tree_node in arch.xpath("//field[@name='order_line']/list"):
                 sub_tree_node.attrib["editable"] = ""
 
+        if not self.env.user.has_group(FISCAL_GROUP):
+            # TECPORT: the salesperson picks the operation; the rest is fiscal
+            lock_fiscal_fields(
+                arch,
+                self.env,
+                ["//field[@name='order_line']"],
+                "parent.l10n_br_is_br",
+                ["ind_final", "ind_pres"],
+                "l10n_br_is_br",
+            )
         return arch, view
 
     @api.onchange("fiscal_operation_id")

@@ -12,3 +12,5 @@ from . import test_sale_report_taxes
 from . import test_search_filters
 from . import test_sale_portal_taxes
 from . import test_tecport_isolation
+from . import test_difal_st
+from . import test_list_columns

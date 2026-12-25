@@ -121,6 +121,10 @@
                                 options="{'no_create': True, 'no_create_edit': True}"
                             />
                             <field
+                                name="l10n_br_st_checked"
+                                invisible="fiscal_type == '09' or cest_id"
+                            />
+                            <field
                                 name="nbm_id"
                                 invisible="fiscal_type == '09'"
                                 options="{'no_create': True, 'no_create_edit': True}"

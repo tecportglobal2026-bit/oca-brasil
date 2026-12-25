@@ -4,6 +4,8 @@
 # License AGPL-3 - See http://www.gnu.org/licenses/agpl-3.0.html
 
 
+import re
+import unicodedata
 from collections import defaultdict
 
 from erpbrasil.base.fiscal import cnpj_cpf
@@ -12,7 +14,31 @@ from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.osv import expression
 
+from ..list_columns import is_br_main_company, set_default_columns
 from ..tools import check_cnpj_cpf, check_ie
+
+# TECPORT: what comes after " - " may only tell the users which unit it is, as in
+# "PORTO S/A - FILIAL 0002" or, after the legal form, "PORTO LTDA. - PORTO RJ".
+# "LTDA - ME" and the like are part of the registered name.
+UNIT_SUFFIX = re.compile(r"\s+-\s+(FILIAL|MATRIZ|UNIDADE)\b.*$", re.IGNORECASE)
+AFTER_LEGAL_FORM = re.compile(
+    r"^(.*?\b(?:LTDA|EIRELI|S\.?/?A)\.?)\s+-\s+(?!ME\b|EPP\b|EM\s).+$",
+    re.IGNORECASE,
+)
+# registration data: whoever saves any of them leaves the legal name filled
+LEGAL_NAME_TRIGGERS = {
+    "name",
+    "legal_name",
+    "is_company",
+    "country_id",
+    "state_id",
+    "city_id",
+    "city",
+    "street",
+    "zip",
+    "vat",
+    "l10n_br_ie_code",
+}
 
 
 class Partner(models.Model):
@@ -33,17 +59,37 @@ class Partner(models.Model):
     @api.model
     def _get_view_cache_key(self, view_id=None, view_type="form", **options):
         key = super()._get_view_cache_key(view_id, view_type, **options)
-        if view_type == "list":
-            return key + (self._l10n_br_has_br_company(),)
+        if view_type in ("list", "kanban"):
+            return key + (
+                self._l10n_br_has_br_company(),
+                is_br_main_company(self.env),
+            )
         return key
 
     @api.model
     def _get_view(self, view_id=None, view_type="form", **options):
-        """TECPORT isolation: no CNPJ/CPF column without a Brazilian company."""
+        """TECPORT isolation: no CNPJ/CPF on lists and cards without a BR company."""
         arch, view = super()._get_view(view_id, view_type, **options)
         if view_type == "list" and not self._l10n_br_has_br_company():
             for node in arch.xpath("//field[@name='vat_formatted_cnpj']"):
                 node.set("column_invisible", "1")
+        elif view_type == "list":
+            # the column of Odoo has the document of the other countries too
+            for node in arch.xpath("//field[@name='vat']"):
+                node.set("string", "Documento (todos os países)")
+        if (
+            view_type == "list"
+            and view == self.env.ref("base.view_partner_tree", raise_if_not_found=False)
+            and is_br_main_company(self.env)
+        ):
+            set_default_columns(
+                arch,
+                {"vat_formatted_cnpj", "city", "state_id"},
+                fixed_to_hide={"company_id"},
+            )
+        if view_type == "kanban" and not self._l10n_br_has_br_company():
+            for node in arch.xpath("//field[@name='vat_formatted_cnpj']"):
+                node.getparent().remove(node)
         return arch, view
 
     def _inverse_street_data(self):
@@ -214,6 +260,113 @@ class Partner(models.Model):
                             name=matches[0].name,
                             partner_id=matches[0].id,
                             vat=matches[0].vat,
+                        )
+                    )
+
+    def _l10n_br_needs_legal_name(self):
+        """TECPORT: a company of a Brazilian register without legal name."""
+        self.ensure_one()
+        return (
+            self.env.company.country_id.code == "BR"
+            and self.is_company
+            and self.country_id.code in ("BR", False)
+            and bool((self.name or "").strip())
+            and not (self.legal_name or "").strip()
+        )
+
+    @api.model
+    def _l10n_br_legal_name_from(self, name):
+        """The name, without what only tells the units of a company apart."""
+        name = name.strip()
+        name = UNIT_SUFFIX.sub("", name) or name
+        return AFTER_LEGAL_FORM.sub(r"\1", name)
+
+    def _l10n_br_fill_legal_name(self):
+        """TECPORT: the legal name goes to the NF-e, so it is never blank."""
+        for record in self:
+            if record._l10n_br_needs_legal_name():
+                record.legal_name = record._l10n_br_legal_name_from(record.name)
+
+    @api.onchange("name", "is_company")
+    def _onchange_l10n_br_legal_name(self):
+        """Only fills a blank legal name: changing the name later keeps it."""
+        self._l10n_br_fill_legal_name()
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        partners = super().create(vals_list)
+        partners._l10n_br_fill_legal_name()
+        return partners
+
+    def write(self, vals):
+        result = super().write(vals)
+        if LEGAL_NAME_TRIGGERS.intersection(vals):
+            self._l10n_br_fill_legal_name()
+        return result
+
+    @api.model
+    def _l10n_br_normalize(self, text):
+        """TECPORT: compare without accents, case, punctuation and spaces."""
+        text = unicodedata.normalize("NFKD", text or "")
+        return "".join(char for char in text if char.isalnum()).upper()
+
+    def _l10n_br_same_place(self, other):
+        """Same state and city; what is not informed cannot tell them apart."""
+        self.ensure_one()
+        if self.state_id and other.state_id and self.state_id != other.state_id:
+            return False
+        city, other_city = (
+            self._l10n_br_normalize(p.city_id.name or p.city) for p in (self, other)
+        )
+        return not city or not other_city or city == other_city
+
+    @api.constrains(
+        "name", "city", "city_id", "state_id", "country_id", "is_company", "active"
+    )
+    def _check_l10n_br_same_name(self):
+        """TECPORT: two companies cannot look the same to who picks them.
+
+        The Name is what the user sees on the orders, so it is the Name that has
+        to differ. The legal name stays as registered: it goes to the NF-e.
+        Only for the Brazilian contacts edited in a Brazilian company.
+        """
+        if self.env.company.country_id.code != "BR":
+            return
+        for record in self:
+            if (
+                not record.active
+                or not record.is_company
+                or record.parent_id
+                or record.country_id.code != "BR"
+                or not (record.name or "").strip()
+            ):
+                continue
+            key = self._l10n_br_normalize(record.name)
+            candidates = self.search(
+                [
+                    ("id", "!=", record.id),
+                    ("is_company", "=", True),
+                    ("parent_id", "=", False),
+                    ("country_id", "=", record.country_id.id),
+                    ("name", "ilike", record.name.split()[0]),
+                ]
+            )
+            for other in candidates:
+                if self._l10n_br_normalize(
+                    other.name
+                ) == key and record._l10n_br_same_place(other):
+                    raise ValidationError(
+                        self.env._(
+                            "Já existe a empresa %(name)s em %(city)s (CNPJ "
+                            "%(vat)s).\n\nSe for a mesma, use o cadastro que já "
+                            "existe. Se for outra unidade, diferencie no campo "
+                            "Nome, por exemplo: %(name)s - FILIAL 0002. Não mude "
+                            "a Razão Social, que sai na nota fiscal.",
+                            name=other.name,
+                            city=other.city_id.name
+                            or other.city
+                            or self.env._("cidade não informada"),
+                            vat=other.vat or self.env._("não informado"),
                         )
                     )
 

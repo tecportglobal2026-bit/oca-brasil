@@ -8,6 +8,11 @@ from odoo import api, fields, models
 from odoo.tools import float_is_zero
 from odoo.tools.misc import formatLang
 
+from odoo.addons.l10n_br_base.list_columns import (
+    highlight_company,
+    is_br_main_company,
+    set_default_columns,
+)
 from odoo.addons.l10n_br_account.isolation import is_br_company
 
 
@@ -104,6 +109,23 @@ class PurchaseOrder(models.Model):
                 rate = 1.0 / record.currency_rate
             record.l10n_br_exchange_rate = rate
 
+    l10n_br_company_name = fields.Char(
+        string="Empresa do pedido",
+        related="company_id.name",
+        help="TECPORT: highlighted on the order, to see at once which company "
+        "it belongs to.",
+    )
+
+    l10n_br_is_branch = fields.Boolean(
+        string="Pedido de filial",
+        compute="_compute_l10n_br_is_branch",
+    )
+
+    @api.depends("company_id")
+    def _compute_l10n_br_is_branch(self):
+        for order in self:
+            order.l10n_br_is_branch = bool(order.company_id.sudo().parent_id)
+
     @api.depends("company_id.account_fiscal_country_id", "company_id.country_id")
     def _compute_l10n_br_is_br(self):
         for order in self:
@@ -118,6 +140,11 @@ class PurchaseOrder(models.Model):
         ``l10n_br_is_br``.
         """
         key = super()._get_view_cache_key(view_id, view_type, **options)
+        if view_type == "list":
+            return key + (
+                is_br_main_company(self.env),
+                len(self.env.companies) > 1,
+            )
         if view_type != "form":
             return key
         return key + (
@@ -128,6 +155,18 @@ class PurchaseOrder(models.Model):
     @api.model
     def _get_view(self, view_id=None, view_type="form", **options):
         arch, view = super()._get_view(view_id, view_type, **options)
+        if view_type == "list" and is_br_main_company(self.env):
+            for node in arch.xpath("./field[@name='state'][@column_invisible='True']"):
+                # the list of confirmed orders only had the billing status
+                del node.attrib["column_invisible"]
+                node.set("optional", "show")
+                node.set("widget", "badge")
+            set_default_columns(
+                arch,
+                {"date_approve", "date_order", "user_id", "amount_total", "state"},
+                fixed_to_hide={"fiscal_operation_id", "company_id"},
+            )
+            highlight_company(arch, show=len(self.env.companies) > 1)
         if view_type != "form":
             return arch, view
         arch = self.env["purchase.order.line"].inject_fiscal_fields(arch)

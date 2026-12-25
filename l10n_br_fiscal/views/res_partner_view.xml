@@ -61,6 +61,11 @@
                     />
                     <field name="ind_final" />
                     <field
+                        name="l10n_br_difal_requested"
+                        groups="l10n_br_fiscal.group_user"
+                        invisible="ind_ie_dest != '1' or ind_final != '1'"
+                    />
+                    <field
                         name="nif_motive_absence"
                         invisible="country_id == %(base.br)d"
                     />

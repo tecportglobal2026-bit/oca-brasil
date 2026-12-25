@@ -124,6 +124,12 @@ class ProductTemplate(models.Model):
         "set. Can still be selected manually when the NBS has none.",
     )
 
+    l10n_br_st_checked = fields.Boolean(
+        string="Sem CEST (conferido)",
+        help="O fiscal conferiu: o produto não se enquadra em nenhum CEST, "
+        "então o NCM sozinho não gera aviso de ST.",
+    )
+
     cest_id = fields.Many2one(
         comodel_name="l10n_br_fiscal.cest",
         index=True,

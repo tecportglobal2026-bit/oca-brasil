@@ -23,3 +23,4 @@ from . import test_import_declaration_wizard
 from . import test_import_declaration_file
 from . import test_tecport_isolation
 from . import test_tecport_scenario
+from . import test_list_columns
