@@ -66,6 +66,7 @@ from ..constants.nfe import (
     NFE_DANFE_LAYOUTS,
     NFE_ENVIRONMENTS,
     NFE_PAYMENT_INDICATOR_CASH,
+    NFE_PAYMENT_INDICATOR_TERM,
     NFE_PAYMENT_TYPE_NO_PAYMENT,
     NFE_TRANSMISSIONS,
     NFE_VERSIONS,
@@ -2247,6 +2248,10 @@ class NFe(spec_models.StackedModel):
                         }
                     )
                 ]
+                # TECPORT: SEFAZ refuses installments in a cash payment (853)
+                values["nfe40_detPag"][0][2]["nfe40_indPag"] = (
+                    NFE_PAYMENT_INDICATOR_TERM
+                )
             rec.sudo().write(values)
 
     def action_danfe_nfce_report(self):

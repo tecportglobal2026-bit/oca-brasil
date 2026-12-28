@@ -118,3 +118,15 @@ Com uma empresa brasileira selecionada (sozinha ou junto com outras), tudo conti
 ## v16: colunas padrão e lista no lugar dos cartões
 
 Com empresa PRINCIPAL brasileira, as listas de contatos, pedidos de venda, pedidos de compra e faturas abrem só com as colunas combinadas (as outras ficam opcionais), e contatos e produtos abrem em lista. É calculado na leitura (`_get_view` e `_get_action_dict`): nada é gravado nas telas nem nas ações, que são compartilhadas. Com empresa principal de outro país, mesmo com uma brasileira também marcada, nada muda. Nos pedidos de venda e de compra, o nome da empresa aparece no topo em destaque (laranja = matriz, azul = filial), só em pedidos de empresa brasileira. Testes: `test_list_columns.py`.
+
+## v17 (28/12/2026) – parcelas e forma de pagamento da NF-e automáticas (só empresas BR)
+
+Achado na PRODUÇÃO (v14.2): sem o módulo de ligação entre fatura e NF-e, toda NF-e saía "à vista" com parcela vencendo no dia, e a SEFAZ rejeita (853).
+
+- Módulo novo `l10n_br_account_nfe_tecport` 18.0.1.0.0 (precisa ser INSTALADO: atualizar a lista de aplicativos e instalar):
+  - NF-e de fatura de cliente: parcelas (001, 002...), vencimentos e valores vêm da condição de pagamento da fatura; pagamento a prazo; meio de pagamento 15 (boleto), que pode ser trocado na fatura no campo "Meio de pagamento na NF-e". Refeito a cada confirmação, então mudar a fatura muda a nota;
+  - fatura à vista: sem parcelas e sem grupo de cobrança; devolução, remessa e nota de entrada própria: sem pagamento (90);
+  - NF-e de venda criada direto no app Fiscal: usa a condição de pagamento do cliente (28 dias) e mantém o que o usuário digitar.
+- `l10n_br_nfe` 18.0.7.14.0: sem o módulo acima, nota com parcela passa a sair "a prazo".
+- `l10n_br_fiscal` 18.0.12.7.0: NCM 8504.50.90 (vigente desde 01/07/2024, faltava na tabela); CFOP 1933 passa a aparecer na operação de compras, como o 2933.
+- Testes: 9 novos (`tecport_payment`); 79/79 em `tecport_isolation`. Falta validar com nota em homologação.
