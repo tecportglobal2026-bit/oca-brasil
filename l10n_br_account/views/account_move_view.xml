@@ -247,7 +247,10 @@
                 <attribute name="domain">context.get('default_move_type') in ('out_invoice', 'out_refund', 'out_receipt') and [('sale_ok', '=', True), '|', ('company_id', '=', False), ('company_id', '=', parent.company_id)] or [('purchase_ok', '=', True), '|', ('company_id', '=', False), ('company_id', '=', parent.company_id)]</attribute>
             </xpath>
             <xpath expr="//field[@name='invoice_line_ids']/form/sheet/group/field[@name='discount']" position="attributes">
-                <attribute name="invisible">1</attribute>
+                <attribute name="invisible">parent.l10n_br_is_br</attribute>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='discount']" position="attributes">
+                <attribute name="readonly">parent.l10n_br_is_br</attribute>
             </xpath>
             <xpath expr="//field[@name='invoice_line_ids']/form/sheet/group/field[@name='price_unit']" position="after">
                 <field name="discount_value" invisible="not parent.l10n_br_is_br"/>

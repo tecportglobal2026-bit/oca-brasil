@@ -4,7 +4,7 @@
 
 from odoo import api, fields, models
 
-from odoo.addons.l10n_br_account.isolation import is_br_record
+from odoo.addons.l10n_br_account.isolation import is_br_record, split_br
 
 
 class SaleOrderLine(models.Model):
@@ -89,7 +89,7 @@ class SaleOrderLine(models.Model):
     discount_fixed = fields.Boolean(string="Fixed Discount?")
 
     discount = fields.Float(
-        compute="_compute_discounts",
+        compute="_compute_discount",
         inverse="_inverse_discount",
         store=True,
         precompute=True,
@@ -255,6 +255,18 @@ class SaleOrderLine(models.Model):
             self.user_total_discount and not self.discount_fixed
         )
 
+    @api.depends("order_id.discount_rate", "discount_fixed")
+    def _compute_discount(self):
+        """Native (pricelist) discount, except in the Brazilian companies."""
+        br, others = split_br(self)
+        res = super(SaleOrderLine, others)._compute_discount()
+        for line in br:
+            if not line.discount_fixed and line.user_total_discount:
+                line.discount = line.order_id.discount_rate
+            else:
+                line.discount = line.discount
+        return res
+
     @api.depends(
         "order_id",
         "order_id.discount_rate",
@@ -266,16 +278,27 @@ class SaleOrderLine(models.Model):
     )
     def _compute_discounts(self):
         for line in self:
-            if not line.discount_fixed and line.user_total_discount:
-                line.discount = line.order_id.discount_rate
-            elif not line.need_change_discount_value():
+            is_br = is_br_record(line)
+            if is_br and not line.need_change_discount_value():
+                # The user types the amount: the percentage follows it
                 line.discount = (line.discount_value * 100) / (
                     line.product_uom_qty * line.price_unit or 1
                 )
-            if line.need_change_discount_value():
+            else:
                 line.discount_value = (line.product_uom_qty * line.price_unit) * (
                     line.discount / 100
                 )
+
+    def write(self, vals):
+        res = super().write(vals)
+        if {"price_unit", "product_uom_qty"} & set(vals):
+            # BR, amount typed by the user: the percentage follows the new
+            # price or quantity (discount can't depend on them, or the native
+            # compute would reset the manual discount of the other countries)
+            split_br(self)[0].filtered(
+                lambda line: not line.need_change_discount_value()
+            ).mapped("discount_value")
+        return res
 
     def _inverse_discount(self):
         for line in self:

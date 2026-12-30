@@ -7,7 +7,7 @@
     "category": "Localisation",
     "author": "TECPORT",
     "website": "https://github.com/OCA/l10n-brazil",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.0.1",
     "depends": ["l10n_br_account", "l10n_br_nfe"],
     "data": ["views/account_move_view.xml"],
     "installable": True,

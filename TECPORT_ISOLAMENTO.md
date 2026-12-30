@@ -130,3 +130,13 @@ Achado na PRODUÇÃO (v14.2): sem o módulo de ligação entre fatura e NF-e, to
 - `l10n_br_nfe` 18.0.7.14.0: sem o módulo acima, nota com parcela passa a sair "a prazo".
 - `l10n_br_fiscal` 18.0.12.7.0: NCM 8504.50.90 (vigente desde 01/07/2024, faltava na tabela); CFOP 1933 passa a aparecer na operação de compras, como o 2933.
 - Testes: 9 novos (`tecport_payment`); 79/79 em `tecport_isolation`. Falta validar com nota em homologação.
+
+## v18 (30/12/2026) – desconto nativo nas empresas que não são do Brasil
+
+Caso da produção: V:26-0242 (Peru), 131,36 com 30% e IGV = 108,50; a fatura saiu sem desconto (155,00).
+
+- Causa: `l10n_br_account/models/account_move_line.py`, `_compute_discounts`, sem condição de empresa. O campo nativo `discount` era sempre recalculado a partir de `discount_value`, do documento fiscal brasileiro. Sem documento fiscal, o resultado era zero. Atingia também fatura manual, fatura de fornecedor, cópia, nota de crédito e mudança de quantidade ou preço.
+- `l10n_br_account` 18.0.4.5.1: fora do Brasil o desconto é o nativo (gravável, nunca recalculado). No Brasil continua vindo de `discount_value`. Na tela, só é ocultado ou bloqueado em documento BR.
+- `l10n_br_sale` 18.0.2.2.1: fora do Brasil voltam o desconto da lista de preços e o cálculo nativo; os grupos brasileiros de desconto do usuário não alteram pedidos de outros países; colunas Desconto e Impostos só são ocultadas em pedido BR.
+- `l10n_br_account_nfe_tecport` 18.0.1.0.1: o meio de pagamento "15 - Boleto Bancário" só é preenchido em empresa BR. Os registros já gravados não são alterados.
+- Nenhuma fatura existente é recalculada pela atualização.

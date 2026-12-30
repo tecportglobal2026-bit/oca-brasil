@@ -46,9 +46,13 @@ class AccountMoveLine(models.Model):
         string="Fiscal Document Type",
     )
 
+    # readonly=False keeps the native behavior of the field (a value given in
+    # create/write or typed by the user is kept) in the companies of the other
+    # countries. In a Brazilian company it's driven by discount_value.
     discount = fields.Float(
         compute="_compute_discounts",
         store=True,
+        readonly=False,
     )
 
     payment_term_number = fields.Char(
@@ -117,6 +121,10 @@ class AccountMoveLine(models.Model):
     )
     def _compute_discounts(self):
         for line in self:
+            if not is_br_record(line):
+                # Native field: there is no Brazilian fiscal line to read from
+                line.discount = line.discount
+                continue
             line.discount = (line.discount_value * 100) / (
                 line.quantity * line.price_unit or 1
             )
@@ -159,6 +167,17 @@ class AccountMoveLine(models.Model):
         self._sync_proxy_fields_vals(values)
         res = super().write(values)
         return res
+
+    @api.model
+    def _add_missing_default_values(self, values):
+        """BR: discount always comes from discount_value. Given a value, even
+        the default 0.0 of the native field, the ORM would not compute it.
+        """
+        values = super()._add_missing_default_values(values)
+        move = self.env["account.move"].browse(values.get("move_id"))
+        if is_br_record(move):
+            values = {k: v for k, v in values.items() if k != "discount"}
+        return values
 
     @api.model_create_multi
     def create(self, vals_list):

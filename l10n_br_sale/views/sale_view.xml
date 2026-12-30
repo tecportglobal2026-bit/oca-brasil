@@ -126,10 +126,10 @@
                 <field name="other_value" column_invisible="1"/>
             </xpath>
             <xpath expr="//field[@name='order_line']/list/field[@name='discount']" position="attributes">
-                <attribute name="column_invisible">parent.fiscal_operation_id</attribute>
+                <attribute name="column_invisible">parent.l10n_br_is_br and parent.fiscal_operation_id</attribute>
             </xpath>
             <xpath expr="//field[@name='order_line']/list/field[@name='tax_id']" position="attributes">
-                <attribute name="column_invisible">parent.fiscal_operation_id</attribute>
+                <attribute name="column_invisible">parent.l10n_br_is_br and parent.fiscal_operation_id</attribute>
             </xpath>
             <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="after">
                 <field name="discount" groups="!l10n_br_sale.group_discount_per_value" column_invisible="(not parent.fiscal_operation_id) or (not parent.l10n_br_is_br)"/>
@@ -151,7 +151,7 @@
                 <field name="discount_fixed" groups="l10n_br_sale.group_total_discount" invisible="not parent.l10n_br_is_br"/>
             </xpath>
             <xpath expr="//field[@name='order_line']/form//field[@name='discount']" position="attributes">
-                <attribute name="readonly">user_discount_value or (user_total_discount and not discount_fixed)</attribute>
+                <attribute name="readonly">parent.l10n_br_is_br and (user_discount_value or (user_total_discount and not discount_fixed))</attribute>
             </xpath>
             <xpath expr="//field[@name='order_line']/form//div[@name='discount']" position="after">
                 <label for="discount_value" invisible="not parent.l10n_br_is_br"/>
