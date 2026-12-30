@@ -13,10 +13,11 @@ from odoo.tests.common import tagged
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
 from ..isolation import is_br_company, is_br_record, split_br
+from .product_code import ProductCodeMixin
 
 
 @tagged("post_install", "-at_install", "tecport_isolation")
-class TestTecportIsolation(AccountTestInvoicingCommon):
+class TestTecportIsolation(ProductCodeMixin, AccountTestInvoicingCommon):
     # Odoo 18: the main test company is created by _create_company with the
     # class country; setup_company_data no longer exists.
     country_code = "PE"

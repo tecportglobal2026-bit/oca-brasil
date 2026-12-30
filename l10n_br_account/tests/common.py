@@ -8,10 +8,12 @@ from odoo.tests import Form
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
+from .product_code import ProductCodeMixin
+
 _logger = logging.getLogger(__name__)
 
 
-class AccountMoveBRCommon(AccountTestInvoicingCommon):
+class AccountMoveBRCommon(ProductCodeMixin, AccountTestInvoicingCommon):
     """
     This is the base test suite for l10n_br_account with proper Brazilian
     Charts of Accounts and Brazilian data.

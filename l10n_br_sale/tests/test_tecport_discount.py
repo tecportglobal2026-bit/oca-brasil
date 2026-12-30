@@ -4,10 +4,11 @@ from odoo import SUPERUSER_ID, Command
 from odoo.tests.common import tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
+from odoo.addons.l10n_br_account.tests.product_code import ProductCodeMixin
 
 
 @tagged("post_install", "-at_install", "tecport_isolation")
-class TestTecportSaleDiscount(AccountTestInvoicingCommon):
+class TestTecportSaleDiscount(ProductCodeMixin, AccountTestInvoicingCommon):
     country_code = "PE"
 
     @classmethod
@@ -60,7 +61,8 @@ class TestTecportSaleDiscount(AccountTestInvoicingCommon):
     def test_order_discount_reaches_the_invoice(self):
         """V:26-0242: the invoice keeps the list price and the 30%."""
         order = self._order(price_unit=131.36, discount=30)
-        order.action_confirm()
+        # Not action_confirm: other modules of the database add rules to it
+        order.write({"state": "sale"})
         invoice = order._create_invoices()
         self._refresh()
         line = invoice.invoice_line_ids

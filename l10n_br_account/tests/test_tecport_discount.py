@@ -13,9 +13,11 @@ from odoo.tests.common import tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
+from .product_code import ProductCodeMixin
+
 
 @tagged("post_install", "-at_install", "tecport_isolation")
-class TestTecportDiscount(AccountTestInvoicingCommon):
+class TestTecportDiscount(ProductCodeMixin, AccountTestInvoicingCommon):
     country_code = "PE"
 
     @classmethod
@@ -103,13 +105,16 @@ class TestTecportDiscount(AccountTestInvoicingCommon):
     def test_discount_kept_on_copy_and_reversal(self):
         move = self._move()
         self._check(move.copy(), 30, 91.95, 108.50)
-        move.action_post()
-        wizard = (
-            self.env["account.move.reversal"]
-            .with_context(active_model="account.move", active_ids=move.ids)
-            .create({"journal_id": move.journal_id.id})
+        # The invoice is not posted: the EDI of Peru asks for documents. The
+        # credit note needs its own LATAM document type.
+        credit_type = self.env["l10n_latam.document.type"].search(
+            [
+                ("internal_type", "=", "credit_note"),
+                ("country_id", "=", self.env.ref("base.pe").id),
+            ],
+            limit=1,
         )
-        refund = self.env["account.move"].browse(wizard.refund_moves()["res_id"])
+        refund = move._reverse_moves([{"l10n_latam_document_type_id": credit_type.id}])
         self._check(refund, 30, 91.95, 108.50)
 
     def test_discount_editable_in_the_form(self):

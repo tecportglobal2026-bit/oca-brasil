@@ -339,7 +339,8 @@ class TestDifalSt(AccountMoveBRCommon):
     def test_invoice(self):
         """The invoice keeps the values and its entry is balanced."""
         order = self._order(self.customer, self.nut)
-        order.action_confirm()
+        # Not action_confirm: other modules of the database add rules to it
+        order.write({"state": "sale"})
         order.order_line.qty_delivered = 2
         invoice = order._create_invoices()
         line = invoice.invoice_line_ids
@@ -382,7 +383,8 @@ class TestDifalSt(AccountMoveBRCommon):
             ]
         ).fiscal_tax_group_id = False
         order = self._order(self.customer, self.nut)
-        order.action_confirm()
+        # Not action_confirm: other modules of the database add rules to it
+        order.write({"state": "sale"})
         order.order_line.qty_delivered = 2
         invoice = order._create_invoices()
         with self.assertRaisesRegex(UserError, "FCP ST"):

@@ -3,10 +3,11 @@
 from odoo.tests.common import tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
+from odoo.addons.l10n_br_account.tests.product_code import ProductCodeMixin
 
 
 @tagged("post_install", "-at_install", "tecport_isolation")
-class TestPaymentMethodIsolation(AccountTestInvoicingCommon):
+class TestPaymentMethodIsolation(ProductCodeMixin, AccountTestInvoicingCommon):
     country_code = "PE"
 
     def test_no_payment_method_in_foreign_companies(self):

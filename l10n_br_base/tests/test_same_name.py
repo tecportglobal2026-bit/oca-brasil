@@ -24,7 +24,35 @@ class TestSameName(TransactionCase):
             {"name": "PE same name", "country_id": cls.env.ref("base.pe").id}
         )
         cls.env.user.company_ids |= cls.company_br | cls.company_pe
+        cls._set_default_accounts()
         cls.first = cls._new()
+
+    @classmethod
+    def _set_default_accounts(cls):
+        """The accounts are required in the form, and the company of the test
+        has no chart of accounts."""
+        if "account.account" not in cls.env:
+            return
+        for field, account_type, code in (
+            ("property_account_receivable_id", "asset_receivable", "TST1"),
+            ("property_account_payable_id", "liability_payable", "TST2"),
+        ):
+            account = (
+                cls.env["account.account"]
+                .with_company(cls.company_br)
+                .create(
+                    {
+                        "name": field,
+                        "code": code,
+                        "account_type": account_type,
+                        "reconcile": True,
+                        "company_ids": [(6, 0, cls.company_br.ids)],
+                    }
+                )
+            )
+            cls.env["ir.default"].set(
+                "res.partner", field, account.id, company_id=cls.company_br.id
+            )
 
     @classmethod
     def _new(cls, company=None, **vals):

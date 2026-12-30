@@ -58,7 +58,10 @@ class TestListColumns(TransactionCase):
             {"vat_formatted_cnpj", "city", "state_id"},
         )
         found = self._columns("res.partner", "base.view_partner_tree", self.company_br)
-        self.assertEqual({n for n, o in found.items() if not o}, {"complete_name"})
+        # The name is display_name in the databases with other modules
+        fixed = {n for n, o in found.items() if not o}
+        self.assertEqual(len(fixed), 1)
+        self.assertLessEqual(fixed, {"complete_name", "display_name"})
 
     def test_list_instead_of_cards(self):
         action = self.env["ir.actions.act_window"].create(

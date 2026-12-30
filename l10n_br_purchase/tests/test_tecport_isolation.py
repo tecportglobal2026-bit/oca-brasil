@@ -5,10 +5,11 @@ from lxml import etree
 from odoo.tests.common import tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
+from odoo.addons.l10n_br_account.tests.product_code import ProductCodeMixin
 
 
 @tagged("post_install", "-at_install", "tecport_isolation")
-class TestTecportPurchaseIsolation(AccountTestInvoicingCommon):
+class TestTecportPurchaseIsolation(ProductCodeMixin, AccountTestInvoicingCommon):
     country_code = "PE"
 
     def test_fisc_005_purchase_form_independent_of_active_company(self):

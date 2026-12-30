@@ -54,6 +54,12 @@ class TestImportPurchase(AccountMoveBRCommon):
         cls.operation_line = cls.env.ref(
             "l10n_br_fiscal.fo_compras_compras_comercializacao"
         )
+        # The Brazilian journals have no LATAM documents (the fiscal document of
+        # the localization is used); a new test company may get them.
+        if "l10n_latam_use_documents" in cls.env["account.journal"]:
+            cls.env["account.journal"].search(
+                [("company_id", "=", cls.company.id)]
+            ).l10n_latam_use_documents = False
         cls._configure_account_taxes()
         cls._configure_stock()
         cls._configure_partners()
