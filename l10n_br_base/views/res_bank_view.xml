@@ -6,11 +6,21 @@
         <field name="inherit_id" ref="base.view_res_bank_form" />
         <field name="priority">999</field>
         <field name="arch" type="xml">
-            <xpath expr="//group[2]/group[1]" position="replace" />
+            <!-- TECPORT: the address of the bank stays, and the Brazilian codes
+                 are hidden in the banks of the other countries -->
             <field name="bic" position="before">
-                <field name="code_bc" />
-                <field name="ispb_number" />
-                <field name="compe_member" />
+                <field
+                    name="code_bc"
+                    invisible="country and country != %(base.br)d"
+                />
+                <field
+                    name="ispb_number"
+                    invisible="country and country != %(base.br)d"
+                />
+                <field
+                    name="compe_member"
+                    invisible="country and country != %(base.br)d"
+                />
             </field>
             <field name="name" position="after">
                 <field name="short_name" />

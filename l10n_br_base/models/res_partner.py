@@ -458,6 +458,10 @@ class Partner(models.Model):
 
     @api.onchange("city_id")
     def _onchange_city_id(self):
+        if self.country_id.code != "BR":
+            # TECPORT isolation: native rule, that keeps the city typed or
+            # brought from the company when there is no city_id
+            return super()._onchange_city_id()
         self.city = self.city_id.name
 
     def create_company(self):

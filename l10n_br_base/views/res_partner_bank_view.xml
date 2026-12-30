@@ -9,17 +9,24 @@
             <!--field name="acc_type" position="after">
                 <field name="bank_account_type" />
             </field-->
-            <field name="acc_number" position="replace">
+            <!-- TECPORT: the native number stays in place (and required) for
+                 the accounts of the other countries -->
+            <field name="acc_number" position="attributes">
+                <attribute name="required">not show_l10n_br</attribute>
+            </field>
+            <field name="acc_number" position="after">
+                <field name="acc_number_dig" invisible="not show_l10n_br" />
                 <newline />
-                <field name="acc_number" />
-                <field name="acc_number_dig" />
-                <newline />
-                <field name="bra_number" />
-                <field name="bra_number_dig" />
+                <field name="bra_number" invisible="not show_l10n_br" />
+                <field name="bra_number_dig" invisible="not show_l10n_br" />
             </field>
             <field name="bank_id" position="after">
-                <label for="bank_bic" string="BIC/Swift Code" />
-                <div>
+                <label
+                    for="bank_bic"
+                    string="BIC/Swift Code"
+                    invisible="not show_l10n_br"
+                />
+                <div invisible="not show_l10n_br">
                     <field name="bank_bic" class="oe_inline" readonly="True" />
                     <field name="bra_bank_bic" class="oe_inline" />
                 </div>
@@ -52,8 +59,7 @@
         <field name="priority">999</field>
         <field name="inherit_id" ref="base.view_partner_bank_tree" />
         <field name="arch" type="xml">
-            <field name="acc_number" position="replace">
-                <field name="acc_number" />
+            <field name="acc_number" position="after">
                 <field name="acc_number_dig" />
                 <field name="bra_number" />
                 <field name="bra_number_dig" />

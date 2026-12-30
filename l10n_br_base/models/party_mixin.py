@@ -190,11 +190,15 @@ class PartyMixin(models.AbstractModel):
     #  chamado, por isso aqui está sendo adicionado o final _id
     @api.onchange("state_id")
     def _onchange_state_id(self):
-        self.city_id = None
+        # TECPORT isolation: only in Brazilian addresses
+        if self.country_id.code == "BR":
+            self.city_id = None
 
     @api.onchange("city_id")
     def _onchange_city_id(self):
-        self.city = self.city_id.name
+        # TECPORT isolation: elsewhere the city is a text, without city_id
+        if self.country_id.code == "BR":
+            self.city = self.city_id.name
 
     @api.onchange("vat")
     def _onchange_vat(self):

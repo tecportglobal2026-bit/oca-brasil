@@ -150,8 +150,13 @@
         <field name="priority">9999</field>
         <field name="inherit_id" ref="base.view_partner_form" />
         <field name="arch" type="xml">
-            <xpath expr="//div[@name='div_address']" position="replace">
-                <div class="o_address_format">
+            <!-- TECPORT: the native address stays for the contacts of the other
+                 countries; only the Brazilian ones are filled in by the zip -->
+            <xpath expr="//div[@name='div_address']" position="attributes">
+                <attribute name="invisible">show_l10n_br</attribute>
+            </xpath>
+            <xpath expr="//div[@name='div_address']" position="after">
+                <div class="o_address_format" invisible="not show_l10n_br">
                     <!-- street is kept hidden: the core "Address" label for=street
                          survives this xpath and its target must stay in the view
                          (labels are not auto-added by the framework) -->

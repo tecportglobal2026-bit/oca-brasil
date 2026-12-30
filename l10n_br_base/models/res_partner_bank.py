@@ -79,6 +79,38 @@ class ResPartnerBank(models.Model):
         related="company_id.country_id",
     )
 
+    show_l10n_br = fields.Boolean(compute="_compute_show_l10n_br")
+
+    @api.depends("company_id.country_id", "partner_id.country_id")
+    @api.depends_context("company")
+    def _compute_show_l10n_br(self):
+        """TECPORT isolation: is it an account of Brazil? Its company or its
+        holder tells; without them, the main company of the user."""
+        for bank in self:
+            country = bank.company_id.country_id or bank.partner_id.country_id
+            bank.show_l10n_br = (country or self.env.company.country_id).code == "BR"
+
+    @api.model
+    def _l10n_br_has_br_company(self):
+        return "BR" in self.env.companies.sudo().mapped("country_id.code")
+
+    @api.model
+    def _get_view_cache_key(self, view_id=None, view_type="form", **options):
+        key = super()._get_view_cache_key(view_id, view_type, **options)
+        if view_type == "list":
+            return key + (self._l10n_br_has_br_company(),)
+        return key
+
+    @api.model
+    def _get_view(self, view_id=None, view_type="form", **options):
+        """TECPORT isolation: no Brazilian columns without a BR company."""
+        arch, view = super()._get_view(view_id, view_type, **options)
+        if view_type == "list" and not self._l10n_br_has_br_company():
+            for name in ("acc_number_dig", "bra_number", "bra_number_dig"):
+                for node in arch.xpath(f"//field[@name='{name}']"):
+                    node.set("column_invisible", "1")
+        return arch, view
+
     @api.constrains("bra_number")
     def _check_bra_number(self):
         for bank in self:

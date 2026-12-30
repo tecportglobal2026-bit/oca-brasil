@@ -21,7 +21,7 @@
             </t>
             <span
                 t-else=""
-                t-out="', '.join(map(lambda x: (x.description or x.name), line.tax_id))"
+                t-out="', '.join(map(lambda x: (x.name), line.tax_id))"
             />
         </xpath>
     </template>
