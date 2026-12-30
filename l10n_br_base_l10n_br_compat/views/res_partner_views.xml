@@ -8,11 +8,15 @@
         <field name="active">False</field>
     </record>
 
+    <!-- TECPORT isolation: OCA turns these two off for every company. They are
+         the native screen of the other countries (and the parents of the views
+         of l10n_cl, for example), so they stay on and are hidden only in the
+         Brazilian contacts, by view_partner_form_latam_id_type. -->
     <record id="l10n_latam_base.view_partner_latam_form" model="ir.ui.view">
-        <field name="active">False</field>
+        <field name="active" eval="True" />
     </record>
 
     <record id="base_vat.view_partner_base_vat_form" model="ir.ui.view">
-        <field name="active">False</field>
+        <field name="active" eval="True" />
     </record>
 </odoo>

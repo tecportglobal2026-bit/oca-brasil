@@ -140,3 +140,8 @@ Caso da produção: V:26-0242 (Peru), 131,36 com 30% e IGV = 108,50; a fatura sa
 - `l10n_br_sale` 18.0.2.2.1: fora do Brasil voltam o desconto da lista de preços e o cálculo nativo; os grupos brasileiros de desconto do usuário não alteram pedidos de outros países; colunas Desconto e Impostos só são ocultadas em pedido BR.
 - `l10n_br_account_nfe_tecport` 18.0.1.0.1: o meio de pagamento "15 - Boleto Bancário" só é preenchido em empresa BR. Os registros já gravados não são alterados.
 - Nenhuma fatura existente é recalculada pela atualização.
+
+## v19 (30/12/2026) – telas de contato e de empresa nativas fora do Brasil
+
+- `l10n_br_base` 18.0.2.7.1: em contato que não é do Brasil, o campo VAT nativo fica no lugar original; contato filho volta a receber todos os valores nativos (endereço, país, idioma, vendedor, tipo); a cidade nativa da empresa volta a aparecer.
+- `l10n_br_base_l10n_br_compat` 18.0.2.1.2: as telas nativas de identificação (`l10n_latam_base` e `base_vat`), que o OCA desligava para todas as empresas, voltam a ficar ativas e só são ocultadas em contato do Brasil.

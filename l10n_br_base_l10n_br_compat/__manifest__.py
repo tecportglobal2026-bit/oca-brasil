@@ -10,7 +10,7 @@
     "maintainers": ["rvalyi"],
     "website": "https://github.com/OCA/l10n-brazil",
     "depends": ["l10n_br_base", "l10n_br", "l10n_latam_base"],
-    "version": "18.0.2.1.1",
+    "version": "18.0.2.1.2",
     "data": [
         "views/res_partner_views.xml",
         "views/res_partner_latam_views.xml",

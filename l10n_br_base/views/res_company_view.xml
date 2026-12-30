@@ -58,10 +58,11 @@
                     class="o_address_city"
                     placeholder="City"
                     options='{"no_open": True}'
+                    invisible="not show_l10n_br"
                 />
             </field>
             <field name="city" position="attributes">
-                <attribute name="invisible">1</attribute>
+                <attribute name="invisible">show_l10n_br</attribute>
             </field>
         </field>
     </record>

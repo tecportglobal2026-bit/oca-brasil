@@ -54,8 +54,10 @@
         <field name="priority">99</field>
         <field name="inherit_id" ref="base.view_partner_form" />
         <field name="arch" type="xml">
+            <!-- The native field stays in place for the contacts of the other
+                 countries; the Brazilian ones use the formatted CNPJ/CPF -->
             <field name="vat" position="attributes">
-                <attribute name="invisible">1</attribute>
+                <attribute name="invisible">show_l10n_br</attribute>
             </field>
             <xpath expr="//h1" position="after">
                 <!-- city_id is auto-added by the framework since it is used
@@ -77,7 +79,6 @@
                         invisible="not is_company"
                     />
                 </div>
-                <field name="vat" nolabel="1" invisible="show_l10n_br" />
                 <field
                     name="vat_formatted_cnpj"
                     nolabel="1"
@@ -102,7 +103,7 @@
                     colspan="4"
                     name="l10n_br_ie_code"
                     nolabel="1"
-                    invisible="not is_company and parent_id and not show_l10n_br"
+                    invisible="not show_l10n_br or (not is_company and parent_id)"
                 />
             </xpath>
             <page position="after" name="sales_purchases">
@@ -138,7 +139,7 @@
                 <!-- tracking_disable allow user to zip search on child_ids without save the child -->
                 <attribute
                     name="context"
-                >{'tracking_disable': True, 'default_city_id': city_id}</attribute>
+                >{'default_parent_id': id, 'default_street': street, 'default_street2': street2, 'default_city': city, 'default_state_id': state_id, 'default_zip': zip, 'default_country_id': country_id, 'default_lang': lang, 'default_user_id': user_id, 'default_type': 'other', 'tracking_disable': show_l10n_br, 'default_city_id': city_id}</attribute>
             </xpath>
         </field>
     </record>
