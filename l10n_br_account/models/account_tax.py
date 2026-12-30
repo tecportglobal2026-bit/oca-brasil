@@ -218,6 +218,13 @@ class AccountTax(models.Model):
                     sign = -1
                     fiscal_tax["base"] = -fiscal_tax.get("base")
 
+                if fiscal_taxes._is_informative_tax_domain(
+                    account_taxes_by_domain.get(tax.id)
+                ):
+                    # TECPORT: informative IBS/CBS (e.g. picked by hand, or in a
+                    # draft made before the rule) are not charged
+                    fiscal_tax = dict(fiscal_tax, tax_value=0.0)
+
                 if not fiscal_tax.get("tax_include") and not tax.deductible:
                     taxes_results["total_included"] += fiscal_tax.get("tax_value")
 

@@ -105,6 +105,89 @@ class TestTecportBrazilScenario(AccountMoveBRCommon):
             "journal entry must contain tax lines",
         )
 
+    # Informative IBS/CBS --------------------------------------------------
+    def _ibs_cbs_invoice(self, move_type):
+        """Invoice made on the screen, with the operation line of TECPORT (tax
+        classification 000001) and accounting taxes for IBS and CBS."""
+        ref = self.env.ref
+        operation, line = (
+            ("fo_venda", "fo_venda_revenda")
+            if move_type == "out_invoice"
+            else ("fo_compras", "fo_compras_compras_comercializacao")
+        )
+        operation_line = ref(f"l10n_br_fiscal.{line}")
+        operation_line.sudo().tax_classification_id = self.env[
+            "l10n_br_fiscal.tax.classification"
+        ].search([("code", "=", "000001")], limit=1)
+        self._request_toolbar_in_form_views()
+        move = self.init_invoice(
+            move_type,
+            products=[self.product_a],
+            document_type=ref("l10n_br_fiscal.document_55"),
+            fiscal_operation=ref(f"l10n_br_fiscal.{operation}"),
+            fiscal_operation_lines=[operation_line],
+            document_number="77" if move_type == "in_invoice" else None,
+            document_serie="1" if move_type == "in_invoice" else None,
+        )
+        line = move.invoice_line_ids
+        # always stated in the fiscal document
+        self.assertGreater(line.cbs_value, 0)
+        self.assertGreater(line.ibs_value, 0)
+        self.assertAlmostEqual(sum(move.line_ids.mapped("balance")), 0, 2)
+        return move
+
+    def _ibs_cbs_items(self, move):
+        return move.line_ids.filtered(
+            lambda ln: ln.tax_group_id.fiscal_tax_group_id.tax_domain
+            in ("ibs", "cbs")
+        )
+
+    def _set_informative(self, value):
+        self.env["ir.config_parameter"].sudo().set_param(
+            "l10n_br_fiscal.ibs_cbs_informative", value
+        )
+
+    def test_informative_ibs_cbs_not_in_the_entry(self):
+        self._set_informative("True")
+        for move_type in ("out_invoice", "in_invoice"):
+            with self.subTest(move_type=move_type):
+                move = self._ibs_cbs_invoice(move_type)
+                self.assertFalse(self._ibs_cbs_items(move))
+                term = move.line_ids.filtered(
+                    lambda ln: ln.display_type == "payment_term"
+                )
+                self.assertAlmostEqual(
+                    abs(sum(term.mapped("balance"))), move.amount_total, 2
+                )
+
+    def test_informative_ibs_cbs_picked_by_hand(self):
+        self._set_informative("True")
+        move = self._ibs_cbs_invoice("in_invoice")
+        total = move.amount_total
+        taxes = self.env["account.tax"].search(
+            [
+                ("company_id", "=", self.company.id),
+                ("type_tax_use", "=", "purchase"),
+                ("tax_group_id.fiscal_tax_group_id.tax_domain", "in", ("ibs", "cbs")),
+            ]
+        )
+        self.assertTrue(taxes)
+        move.invoice_line_ids.tax_ids |= taxes
+        self.assertAlmostEqual(sum(self._ibs_cbs_items(move).mapped("balance")), 0, 2)
+        term = move.line_ids.filtered(lambda ln: ln.display_type == "payment_term")
+        self.assertAlmostEqual(abs(sum(term.mapped("balance"))), total, 2)
+
+    def test_charged_ibs_cbs_in_the_entry(self):
+        """When the taxes start being charged the parameter is turned off."""
+        self._set_informative("False")
+        move = self._ibs_cbs_invoice("out_invoice")
+        line = move.invoice_line_ids
+        self.assertAlmostEqual(
+            abs(sum(self._ibs_cbs_items(move).mapped("balance"))),
+            line.cbs_value + line.ibs_value,
+            2,
+        )
+
     # Live footer --------------------------------------------------------
     def test_br_footer_amounts_follow_draft_lines(self):
         self._check_br_footer_live(self.company)

@@ -298,6 +298,12 @@ class TestDifalSt(AccountMoveBRCommon):
             company_id=self.company.id,
             company_ids=[fields.Command.set(self.company.ids)],
         )
+        # A module of the group shows purchase orders in the sale order form
+        purchase_group = self.env.ref(
+            "purchase.group_purchase_user", raise_if_not_found=False
+        )
+        if purchase_group:
+            user.sudo().groups_id |= purchase_group
         arch = etree.fromstring(
             self.env["sale.order"].with_user(user).get_view(view_type="form")["arch"]
         )

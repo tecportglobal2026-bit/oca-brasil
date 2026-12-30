@@ -589,6 +589,12 @@ class AccountMoveLine(models.Model):
                 tax["base"] = 0.0
                 continue
             field_names = self._IMPORTED_TAX_FIELD_MAP.get(fiscal_group.tax_domain)
+            if self.env["l10n_br_fiscal.tax"]._is_informative_tax_domain(
+                fiscal_group.tax_domain
+            ):
+                # TECPORT: informative IBS/CBS are not charged
+                tax["amount"] = 0.0
+                continue
             if field_names:
                 tax["amount"] = sign * (getattr(fiscal_line, field_names[0]) or 0.0)
                 tax["base"] = sign * (getattr(fiscal_line, field_names[1]) or 0.0)

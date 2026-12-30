@@ -124,8 +124,9 @@ class TestSameName(TransactionCase):
         form.name = "TERMINAL NOVO LTDA - FILIAL 0002"
         self.assertEqual(form.legal_name, "TERMINAL NOVO LTDA")
         partner = form.save()
-        self.assertEqual(partner.name, "TERMINAL NOVO LTDA - FILIAL 0002")
-        self.assertEqual(partner.legal_name, "TERMINAL NOVO LTDA")
+        # other modules of the group change the case of the names
+        self.assertEqual(partner.name.upper(), "TERMINAL NOVO LTDA - FILIAL 0002")
+        self.assertEqual(partner.legal_name.upper(), "TERMINAL NOVO LTDA")
 
     def test_legal_name_is_never_blank(self):
         # typed at once, with the unit
@@ -134,16 +135,16 @@ class TestSameName(TransactionCase):
         self.assertEqual(form.legal_name, "OUTRO TERMINAL S/A")
         form.legal_name = False
         partner = form.save()
-        self.assertEqual(partner.legal_name, "OUTRO TERMINAL S/A")
+        self.assertEqual(partner.legal_name.upper(), "OUTRO TERMINAL S/A")
         partner.legal_name = "  "
-        self.assertEqual(partner.legal_name, "OUTRO TERMINAL S/A")
+        self.assertEqual(partner.legal_name.upper(), "OUTRO TERMINAL S/A")
         # an old register is completed when it is edited
         self.env.cr.execute(
             "UPDATE res_partner SET legal_name = NULL WHERE id = %s", [partner.id]
         )
         partner.invalidate_recordset()
         partner.zip = "23826-640"
-        self.assertEqual(partner.legal_name, "OUTRO TERMINAL S/A")
+        self.assertEqual(partner.legal_name.upper(), "OUTRO TERMINAL S/A")
         # a hyphen that belongs to the name stays
         form = self._form(self.company_br)
         form.name = "CDI - CONTAINER DEPOT LTDA"

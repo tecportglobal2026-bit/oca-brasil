@@ -20,6 +20,10 @@ class FiscalTax(models.Model):
         if fiscal_operation and company:
             fiscal_operation = fiscal_operation.with_company(company)
         for fiscal_tax in self:
+            if self._is_informative_tax_domain(fiscal_tax.tax_domain):
+                # TECPORT: informative IBS/CBS stay in the fiscal document and
+                # never get a journal item
+                continue
             taxes = fiscal_tax._account_taxes(company)
             # TECPORT: an import entry takes the import taxes of the group, when
             # it has any; every other operation never takes them.

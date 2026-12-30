@@ -3,6 +3,7 @@
 """TECPORT databases have product_unique_code, that requires a unique code in
 every product. The products created by the test classes of Odoo have no code.
 """
+from unittest.mock import patch
 from uuid import uuid4
 
 from odoo import api
@@ -17,12 +18,25 @@ class ProductCodeMixin:
     @classmethod
     def setUpClass(cls):
         registry = Registry(get_db_name())
-        for model in ("product.template", "product.product"):
-            cls._fill_product_code(registry[model])
-        super().setUpClass()
+        patchers = [
+            cls._product_code_patcher(registry[model])
+            for model in ("product.template", "product.product")
+        ]
+        for patcher in patchers:
+            patcher.start()
+        try:
+            super().setUpClass()
+        except BaseException:
+            for patcher in patchers:
+                patcher.stop()
+            raise
+        # After super: the cleanups run backwards, and Odoo warns about the
+        # patchers still active when its own cleanup runs.
+        for patcher in patchers:
+            cls.addClassCleanup(patcher.stop)
 
     @classmethod
-    def _fill_product_code(cls, model_class):
+    def _product_code_patcher(cls, model_class):
         original = model_class.create
 
         @api.model_create_multi
@@ -40,4 +54,4 @@ class ProductCodeMixin:
                 ]
             return original(self, vals_list)
 
-        cls.classPatch(model_class, "create", create)
+        return patch.object(model_class, "create", create)

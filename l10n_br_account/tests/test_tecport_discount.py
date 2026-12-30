@@ -105,7 +105,10 @@ class TestTecportDiscount(ProductCodeMixin, AccountTestInvoicingCommon):
     def test_discount_kept_on_copy_and_reversal(self):
         move = self._move()
         self._check(move.copy(), 30, 91.95, 108.50)
-        # The invoice is not posted: the EDI of Peru asks for documents. The
+        # The invoice is not posted: the EDI of Peru asks for documents. It
+        # gets a number because the Peruvian modules read it in the credit note
+        move.name = "F F001-00000001"
+        # The
         # credit note needs its own LATAM document type.
         credit_type = self.env["l10n_latam.document.type"].search(
             [

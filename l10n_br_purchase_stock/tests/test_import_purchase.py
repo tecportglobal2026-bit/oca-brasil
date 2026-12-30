@@ -656,6 +656,14 @@ class TestImportPurchase(AccountMoveBRCommon):
                 "company_id": self.company.id,
             }
         )
+        # mblz_cl_in_invoice_report reads the toolbar, that Form does not ask for
+        Move = type(self.env["account.move"])
+        original = Move.get_views
+
+        def get_views(model, views, options=None):
+            return original(model, views, dict(options or {}, toolbar=True))
+
+        self.patch(Move, "get_views", get_views)
         with Form(
             self.env["account.move"]
             .with_company(self.company)
