@@ -83,9 +83,12 @@ class TestContactScreens(TransactionCase):
                 child.type = "delivery"
                 child.name = "Entrega"
                 self.assertEqual(child.show_l10n_br, brazilian)
-                self.assertEqual(child.street, "Avenida 2474")
                 self.assertEqual(child.country_id, country)
-                if not brazilian:
+                if brazilian:
+                    # the street may be rebuilt as "street, number"
+                    self.assertEqual(child.street.replace(",", ""), "Avenida 2474")
+                else:
+                    self.assertEqual(child.street, "Avenida 2474")
                     self.assertEqual(child.city, "Providencia")
                 self.assertEqual(child.state_id, state)
                 shown = not child._get_modifier("country_id", "invisible")
